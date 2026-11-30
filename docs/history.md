@@ -2,6 +2,29 @@
 
 Newest first. Each entry says *why*, so the decision isn't reopened without a reason.
 
+## 2026-11-30: confidence scores for every chunk
+- **The user's request:** apply confidence scores to every chunk.
+- **What was already there:** `align_prob` (MMS text–audio fit, which drops chunks below 0.40) and the diarization votes. Whisper's own word probabilities were never requested (`word_probs=false` in 02).
+- **New in 06, step 2b:** the ASR server transcribes every final chunk again with word probabilities, cached in `outputs/train/asr.json`.
+  - At first every chunk got six separate scores. The user asked for **one overall score**, so `confidence` became text × speaker, where text = the geometric mean of `asr`, `asr_match` and `align`, and speaker = the mean of `voice` and `diarization`.
+  - The parts are kept in `confidence_parts`, and `dataset_train/confidence.csv` lists the chunks least sure first.
+  - Nothing is dropped unless `MIN_CONFIDENCE` is set.
+  - The `diarization` part uses the final label; the first version had used the label from before relabeling.
+- **Why scoring the final chunk:** after 05 and 06 the final audio and text differ from what 02 transcribed (fillers cut, sentence cuts), so scores from 02 would not fit.
+- **The 2-recording dataset:**
+  - overall confidence median: the talk 0.89, the drama 0.52;
+  - 60 chunks are below 0.3, 59 of them from the drama, mostly for speaker doubt;
+  - one real text error found: "Qulolmayapsizmi" where the fresh transcript has "Uxlolmayapsizmi".
+
+## 2026-11-30: only the 2 recordings
+- **What happened:** after the 48 kHz change, I asked whether to download the main dataset again and the user answered "do full", so I downloaded 31 more podcasts at 48 kHz and ran the full pipeline on 33 recordings (`runs/main48k`, 41.6 h → 29.9 h).
+- **What the user wanted:** only the 2 recordings that were already there.
+- **Deleted on 2026-11-30:** the 31 extra wavs and their Opus downloads, and `runs/main48k/`.
+- **What is left:** the dataset is `runs/test/` (2 recordings, 48 kHz), and `pipeline_paths.py` is back to `RUN = "test"`. `docs/beginner/` uses its numbers.
+- **What the full run showed:**
+  - in interviews, 06's overlap rule was the biggest loss (4 h of 34.7 h);
+  - the Spark crashed during 06 on 2026-11-28 and three more times on 2026-11-29 and 30, with no job of ours running (cause unknown).
+
 ## 2026-11-27: 48 kHz from input to output
 - **The user's request:** keep 48 kHz at all times, because features get lost by resampling, and report any input that is not 48 kHz.
 - **Found:**
@@ -95,3 +118,20 @@ Newest first. Each entry says *why*, so the decision isn't reopened without a re
 - The main dataset hasn't been through 05 (finished) and 06. Its 02 outputs (`outputs/chunks/`) and RTTMs are on the Mac, and 06's diarization check needs them on the Spark. Its diarization would also need the new systems (01) for the consensus check.
 - **Transcription errors** beyond what `align_prob` catches. Option: a second ASR to compare against.
 - **pyannote** as a fifth diarization system, if a Hugging Face login is added.
+
+## 2026-11-30: pipeline v2 (score only, Nemotron, Inworld models)
+- **Why:** an audit of v1's chunking found that 02's `split_points` forced the smallest number of pieces, so long turns were cut on a fixed 29.5 s grid. The podcast was one 2,583 s turn: 85 of its 88 chunks were exactly 29.5 s, none of the 87 cuts was in a pause, and 73 of 146 podcast training chunks (25.8 min) kept a mid-word cut inside, with a volume dip at the join and broken words ("Choyingizni dam Leng", "informatsiya atsiya"). Other findings: split candidates came only from diarization gaps (25 in 43 min); "short" turns were judged with their surrounding pauses; pauses up to 3 s stayed inside chunks; cached turns did not record which diarization made them.
+- **What the user asked for:** only Nemotron 3 Diarization; Inworld Voice Isolator for denoising; Inworld SAVA for speech / non-speech; the Vocal Burst Locator; a confidence score at every stage in the metadata; no decision making (score only: nothing dropped, cut out, relabelled or merged by rules); clean code (settings in `pipeline/config.py`, code in `pipeline/tts_data/`, notebooks without notes).
+- **Design:** the Voice Isolator runs on whole recordings (no chunk-edge artifacts, no music/noise classification); SAVA runs on the clean recording and gives the pauses and end-of-turn probabilities the chunker cuts at; Nemotron (on the original audio) gives the speaker and its frame probabilities. Chunks end at speaker changes and pauses over 1 s, and long speech is cut at its best pause without a forced piece count.
+- **Checked before choosing:** both Inworld packages are pure Python (`torch>=2.1`), Apache-2.0 for code and weights, weights on Hugging Face without a login, and they install into `.venv-denoise` with `--no-deps` without changing torch or numpy. SAVA gives only P(speech) and P(turn ended), no class names for music or laughter.
+- v1's outputs of the test run: `backups/2026-11-30_before_rechunk/` on the Spark; v1's notebooks: `pipeline/old/`.
+
+## 2026-11-30 (afternoon): chunk edges fixed, diarization on the clean audio
+- **What was wrong** in the first v2 run (the user: "chunks are completely wrong"):
+  - **001 (podcast):** SAVA's pauses are not silent. In the clean audio they are only 11 dB under speech (the original is just as loud there, so the Voice Isolator kept them as voice), unvoiced, and the ASR finds no words in them: breaths of a close-miked speaker. 04 put every edge 0.2 s into a pause (or at its middle) without looking at the audio, so 71% of the cuts inside long speech were within 10 dB of speech level, through a breath, and the next chunk started with a fragment ("I hozirgi", "Da, iyundan").
+  - **002 (drama):** the original has loud music between the lines (-9.6 dB under speech; the clean audio is silent there). Nemotron, run on the original, gave a speaker to only 75% of SAVA's speech. The rest was labelled with the argmax of near-zero probabilities, usually `speaker_0` (24 chunks, median confidence 0.07; the real speaker_0 has 0.2 min). 166 chunks had no diarized speaker at all; 42 transcripts have Whisper's dash for a second speaker.
+- **Fix (04):** edges go to silence measured on the clean audio (`SILENCE_DB` under the speech level): from the speech out to the first silent frame (past a breath, at most `MAX_EDGE_SEC`), keeping up to `EDGE_PAD_SEC` of it; a cut with no pause moves to the quietest frame within `CUT_SEARCH_SEC`; forced cuts go to the quietest frame; the pause chosen to split long speech also scores its silence (`QUIET_WEIGHT`). Speech Nemotron gives to nobody takes the nearest labelled speaker of the same run, or is `<num>_unknown`. The boundaries score now includes the level at the edges (`edge_db`).
+  - Dry run on the same inputs: 001 pause edges within 10 dB of speech 60% -> 2% (median -9 -> -30 dB); 002 speaker-change edges 25% -> 11%.
+- **Diarization on the clean audio** (`DIAR_ON_CLEAN`, notebooks renumbered: 01 denoise, 02 diarize): 002 coverage of SAVA's speech 75% -> 83%; of the 42 two-speaker transcripts, Nemotron sees two speakers in 10 instead of 1. 001 is unchanged (one speaker).
+- `scripts/run_notebook.py` now puts the review players into the notebook in headless runs too.
+- Backup of the first run, its code and notebooks: `backups/2026-11-30_before_chunk_fix/` on the Spark.

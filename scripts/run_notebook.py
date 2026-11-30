@@ -1,15 +1,15 @@
 """Run a notebook's code cells in order without Jupyter, e.g. on the DGX Spark inside tmux.
 
-    python scripts/run_notebook.py pipeline/03_denoise.ipynb
-    python scripts/run_notebook.py pipeline/03_denoise.ipynb --set 'USE={"music": "dfn3", "noisy": "dfn3"}'
-    python scripts/run_notebook.py --save pipeline/06_finalize.ipynb
+    python scripts/run_notebook.py pipeline/04_chunk.ipynb
+    python scripts/run_notebook.py --save pipeline/07_finalize.ipynb
 
---set NAME=VALUE replaces the line `NAME = ...` of the cell that first assigns NAME (the config cell) before that cell
-runs, so the cell's own checks see the new value. VALUE is Python, e.g. --set 'ONLY=["030"]'.
+The pipeline's settings are in pipeline/config.py: edit that file before a run. --set NAME=VALUE only replaces a line
+`NAME = ...` inside a notebook cell (the pipeline notebooks have none).
 --save writes what every cell prints into the notebook as that cell's output, after each cell, so the notebook shows
-the run when you open it (the code itself is not changed; reload the notebook in VS Code if it is open).
+the run when you open it (the code itself is not changed; reload the notebook in VS Code if it is open). The review
+players of tts_data/review.py go in too: Page.show() writes their HTML into the folder RUN_NOTEBOOK_HTML names.
 The working directory is the notebook's folder, as in Jupyter, and that folder is on sys.path, so the notebook can
-import the modules next to it (pipeline_paths.py). Figures are saved, not shown (MPLBACKEND=Agg).
+import the modules next to it (config.py, tts_data/). Figures are saved, not shown (MPLBACKEND=Agg).
 """
 import argparse
 import io
@@ -17,6 +17,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 import traceback
 from pathlib import Path
@@ -60,18 +61,26 @@ class Tee(io.TextIOBase):
         self.out.flush()
 
 
-def save(k, text, n, error=None):
+def save(k, text, n, error=None, pages=()):
     cell = book["cells"][where[k]]
     cell["execution_count"] = n
     cell["outputs"] = []
     if text:
         cell["outputs"].append(dict(output_type="stream", name="stdout", text=text.splitlines(keepends=True)))
+    for page in pages:                # HTML the cell displayed (the review players)
+        cell["outputs"].append(dict(output_type="display_data", metadata={},
+                                    data={"text/html": page.splitlines(keepends=True)}))
     if error:
         cell["outputs"].append(dict(output_type="error", ename=type(error).__name__, evalue=str(error),
                                     traceback=traceback.format_exception(error)))
     tmp = nb.with_name(nb.name + ".tmp")
     tmp.write_text(json.dumps(book, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     os.replace(tmp, nb)
+
+
+def pages(folder):
+    """The HTML the review players of a cell wrote into folder, in order."""
+    return [p.read_text(encoding="utf-8") for p in sorted(Path(folder).glob("*.html"))]
 
 
 def stamp(msg):
@@ -89,15 +98,18 @@ for i, src in enumerate(cells, 1):
     stamp(f"cell {i}/{len(cells)}: {first[:80]}")
     tee = Tee(sys.stdout)
     real, sys.stdout = sys.stdout, tee
+    shown = tempfile.TemporaryDirectory()
+    os.environ["RUN_NOTEBOOK_HTML"] = shown.name
     try:
         exec(compile(src, f"{nb.name} cell {i}", "exec"), g)
     except BaseException as e:
         sys.stdout = real
         if args.save:
-            save(i - 1, tee.buf.getvalue(), i, e)
+            save(i - 1, tee.buf.getvalue(), i, e, pages(shown.name))
         raise
     finally:
         sys.stdout = real
     if args.save:
-        save(i - 1, tee.buf.getvalue(), i)
+        save(i - 1, tee.buf.getvalue(), i, pages=pages(shown.name))
+    shown.cleanup()
 stamp(f"all cells done in {(time.time() - t0) / 60:.1f} min")

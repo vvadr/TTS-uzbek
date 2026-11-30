@@ -1,9 +1,8 @@
 # Results of the runs
 
-## Full run `runs/main48k`: 33 audios, 41.6 h of raw audio at 48 kHz
-The 30 podcasts of the main dataset, downloaded again at 48 kHz, plus `OyQOvi9Qhxs` and the 2 test audios. Started 2026-11-27 16:36; results are added here when it finishes.
-
-## Test run `runs/test`: 2 audios, 110.8 min of raw audio
+## The dataset: `runs/test`, 2 recordings, 110.8 min of raw audio
+**The current result is pipeline v2 (2026-11-30), at the end of this file:** `runs/test/dataset_train/` on the Spark, 952 chunks, 77.9 min, 48 kHz, score only (nothing dropped). Versions 1-3 below are pipeline v1.
+A full run of 33 recordings (`runs/main48k`, 41.6 h → 29.9 h) was made on 2026-11-27/30 and deleted on 2026-11-30: the user wants only these 2 recordings.
 - `neyrobiologiya_va_qaysi_kunlik` (43.1 min): a podcast monologue, 1 speaker, clean.
 - `shaytanat_qism_milliy_serial` (67.7 min): a TV drama episode with 8+ actors, a music bed and sound effects.
 
@@ -110,3 +109,25 @@ The same two videos, downloaded again as YouTube's Opus at 48 kHz (content up to
 - In 06, 0.9 min less: 55 uncertain speakers instead of 34.
 - 69 chunks were relabeled (4.2 min), against 66.
 - `002_speaker_4` stays its own speaker: the voices were not merged this time.
+
+## Pipeline v2 (2026-11-30, 14:29-14:37 on the Spark, with the chunk-edge fix)
+01 denoise and 03 SAVA were the user's run of 13:08-13:56 (Voice Isolator 3x real time: 828 s for 001, 1301 s for 002).
+02 Nemotron on the clean audio, 04-07 rerun after the fix (see history.md). Score only: every chunk is kept, with its scores.
+
+| | 001 podcast | 002 drama | total |
+|---|---|---|---|
+| SAVA speech | 38.3 of 43.1 min | 26.9 of 67.7 min | |
+| chunks (first v2 run, broken edges) | 211 | 792 | 1003, 77.7 min |
+| **chunks now** | **226, 42.4 min** | **726, 35.5 min** | **952, 77.9 min** |
+| length 10/50/90 % | 3.8 / 11.9 / 17.8 s | 0.8 / 2.0 / 6.5 s | longest 19.4 s |
+| edges at a pause within 10 dB of speech (first run → now) | 60% → 2% | speaker changes 25% → 9% | |
+| speakers | 1 (+1 `unknown` chunk) | 8 + `002_unknown` (87 chunks, 2.6 min) | |
+| empty transcripts (not in the manifests) | 0 | 70 (83 before) | |
+| transcripts with a dash (two people) | 0 | 36 (42 before) | |
+
+- `train.txt` 865, `val.txt` 17 chunks; all 952 wavs 48 kHz 16-bit at -23 LUFS.
+- Medians of the stage confs: diarization 0.79, speech 0.97, boundaries 0.79 (now measures the level at the edges, so it
+  is stricter than the first run's 0.91), denoise 0.98, asr 0.96, align 0.76, bursts 0.79, speaker 0.51; confidence
+  median 0.72 (`unknown` chunks: 0.16-0.18).
+- Time: 02 0.4 min, 04 0.1 min, 05 4.1 min (all 952 by 8201), 06 2.9 min, 07 0.2 min.
+- The first v2 run (1003 chunks) and its code are in `backups/2026-11-30_before_chunk_fix/` on the Spark.

@@ -1,5 +1,7 @@
 # Data: folders and file formats
 
+> **This page describes pipeline v1 (until 2026-11-30).** The current pipeline (Nemotron only, Inworld Voice Isolator and SAVA, score only) is in `pipeline/README.md`; v1's notebooks are in `pipeline/old/`.
+
 ## Sample rate: 48 kHz from input to output
 - Every wav that is kept, from `data/raw_audios/` to `dataset_train/`, is 48 kHz mono 16-bit, and no step resamples it. Models that need 16 kHz (diarization, Silero, MMS, TitaNet, AST) get a temporary copy, and the stored audio stays as it is.
 - **Input check:** 01 and 02 stop with a list of the wavs that are not 48 kHz (`pipeline_paths.check_sample_rate`). An upsampled 24 kHz file has nothing above 12 kHz, so resampling would not give real 48 kHz audio.
@@ -7,12 +9,11 @@
   - Its audio stream is Opus at 48 kHz (format 251, about 105–140 kbps), with content up to 20 kHz; nothing above 20 kHz is there to begin with.
   - Get it with `scripts/download_48k.py`.
   - The `stt_data_collection` downloader turns the same stream into 24 kHz on purpose, for its own corpus, and deletes the original.
-- **What is 48 kHz now (2026-11-27):** on the Spark, `data/raw_audios/` holds 33 wavs at 48 kHz (41.6 h):
-  - the 30 podcasts of the main dataset (links in `data/podcasts.md`) and `OyQOvi9Qhxs`, downloaded again with `scripts/download_48k.py --opus-only`;
-  - the 2 test audios.
+- **What is 48 kHz now:** on the Spark, `data/raw_audios/` holds only the 2 recordings of the dataset, at 48 kHz:
+  - `neyrobiologiya_va_qaysi_kunlik_WqD84GbTcBM`;
+  - `shaytanat_qism_milliy_serial_AsthRnnwvD4`.
 
-  The Opus originals are kept in `data/source_opus/` (2 GB), so they never need downloading again.
-- **Not available at 48 kHz:** `abuser.wav` (69 s, no link) and `signal-2026-11-20-224446.wav` (24 s, from Signal). The Mac's `data/raw_audios/` still has the old 24 kHz and 44.1 kHz files.
+  The user wants only these two. 31 more podcasts were downloaded at 48 kHz and processed on 2026-11-27, then deleted on 2026-11-30.
 
 ## Run folders
 `pipeline/pipeline_paths.py` decides where everything goes:
@@ -22,7 +23,6 @@
 The input audio always comes from `data/raw_audios/`, and `AUDIOS` picks which files.
 
 ```
-data/source_opus/<audio>.webm       the YouTube downloads (Opus, 48 kHz): the originals of the raw wavs
 data/raw_audios/<audio>.wav          input: 48 kHz mono, one file per podcast or episode (01 and 02 stop on another rate)
 <run>/outputs/
   diarization/<audio>/<system>/      01: <audio>.rttm, stats.json, timeline.png; systems nemotron, sortformer_v2,
@@ -67,7 +67,7 @@ Each stage adds fields:
 | 04 | top level: `speech_check` settings. Removed chunks are listed in `no_speech.json`. |
 | 05 `dataset_nofillers/` | `fillers`: `{cuts: [[start, end, type]], text_before}` for edited chunks. Top level: `fillers` settings. |
 | 05 `dataset_final/` | `sources`: `[[dataset_nofillers file, from s, to s], ...]`, what the chunk was made of. Top level: `sentence_chunks` settings. |
-| 06 `dataset_train/` | `speaker` (final id), `speaker_label`, `speaker_label_before` (when relabeled), `split`, `diarization` ("agree/voted"), `text_original` (when numbers were written out), `align_prob`, `overlap_sec`, `gain_db`. Top level: `speakers` (`id → labels, minutes, chunks`), `settings`, `sample_rate` 24000. |
+| 06 `dataset_train/` | `speaker` (final id), `speaker_label`, `speaker_label_before` (when relabeled), `split`, `diarization` ("agree/voted"), `text_original` (when numbers were written out), `align_prob`, `overlap_sec`, `gain_db`, `confidence` (one number, 0–1: text × speaker, see `docs/pipeline.md`), `confidence_parts` (`asr`, `asr_min_word`, `asr_match`, `align`, `voice`, `diarization`). Top level: `speakers` (`id → labels, minutes, chunks`), `settings`, `sample_rate` 48000. Next to it, `confidence.csv` lists every chunk's confidence, least sure first. |
 
 ## Manifests (`dataset_train/`)
 `train.txt` and `val.txt` hold one chunk per line, pipe-separated, in the LJSpeech/VITS style:

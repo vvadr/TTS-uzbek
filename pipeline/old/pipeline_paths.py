@@ -19,8 +19,11 @@ A run numbers its podcasts from 001, like the main dataset, so its chunk names r
 """
 from pathlib import Path
 
-RUN = "main48k"   # the full dataset at 48 kHz (2026-11-27); "test" is the 2-audio test run
-AUDIOS = None     # every wav in data/raw_audios/
+RUN = "test"
+AUDIOS = [
+    "neyrobiologiya_va_qaysi_kunlik_WqD84GbTcBM.wav",
+    "shaytanat_qism_milliy_serial_AsthRnnwvD4.wav",
+]
 
 DIARIZATION = "nemotron"
 SAMPLE_RATE = 48000

@@ -3,9 +3,9 @@
 # server in APIS and returns as soon as a job completes on one of them; prints a line per failed round. For example,
 # inside tmux:
 #
-#   scripts/wait_for_asr.sh runs/test/outputs/chunks/<audio>/short/0003_speaker_0.wav && scripts/run_pipeline.sh 02 03 04 05 06
+#   scripts/wait_for_asr.sh runs/test/dataset/chunks/001_0000_speaker_0.wav && scripts/run_pipeline.sh 05 06 07
 set -u
-APIS=${APIS:-"http://192.168.1.71:8201 http://192.168.1.71:8199"}   # the same servers as API in 02
+APIS=${APIS:-"http://192.168.1.71:8201 http://192.168.1.71:8199"}   # the same servers as ASR_SERVERS in pipeline/config.py
 wav=$1
 every=${2:-300}
 json() { python3 -c "import sys, json; d = json.load(sys.stdin); print($1)" 2>/dev/null; }

@@ -1,5 +1,7 @@
 # The pipeline, step by step
 
+> **This page describes pipeline v1 (until 2026-11-30).** The current pipeline (Nemotron only, Inworld Voice Isolator and SAVA, score only) is in `pipeline/README.md`; v1's notebooks are in `pipeline/old/`.
+
 Notebooks in `pipeline/`. Each one reads its folders from `pipeline_paths.py`, puts every setting in one config cell, prints counts and hours, and resumes where it stopped. To run them headless on the Spark: `scripts/run_pipeline.sh [steps]` (see `AGENTS.md`).
 
 **Principle: 48 kHz from input to output.** The input wavs must be 48 kHz, and no step resamples the audio it keeps (`docs/data.md`).
@@ -92,6 +94,12 @@ Time: about 0.08 s per second of audio for step 1, and 2–3 min per hour for th
 2. **Text:**
    - numbers and symbols become Uzbek words; every possible reading is scored by MMS forced alignment on the chunk's audio, and the best fit wins;
    - `align_prob` (mean letter probability) measures how well the text matches the audio.
+   - **Confidence** (step 2b, since 2026-11-30): the ASR server of 02 transcribes every final chunk again, with word probabilities (cached in `asr.json`). In step 4, every chunk gets **one** `confidence`, 0–1: how sure we are that its text and its final speaker are both right.
+     - **text** = the geometric mean of `asr` (Whisper's mean word probability), `asr_match` (1 − WER of that fresh transcript against our text, before numbers became words) and `align` (`align_prob`); each is floored at 0.01.
+     - **speaker** = the mean of `voice` (cosine to the final speaker's average voice) and `diarization` (the share of the other systems that hear the final speaker).
+     - **confidence** = text × speaker.
+
+     The parts, plus `asr_min_word`, are in `confidence_parts`. Nothing is dropped unless `MIN_CONFIDENCE` is set.
 3. **Speakers:**
    - a TitaNet embedding of every (denoised) chunk;
    - each label's voice is averaged over the chunks the systems confirm;
@@ -109,6 +117,6 @@ Time: about 0.08 s per second of audio for step 1, and 2–3 min per hour for th
      - too close to call → dropped.
    - Small speakers are kept (`MIN_SPEAKER_MIN = 0`).
    - Review: `outputs/train/review/index.html` and `outputs/train/dropped/<reason>/`.
-5. **Build** `dataset_train/`: −23 LUFS (BS.1770, peak ≤ −1 dBFS), 48 kHz (not resampled), `metadata.json`, and the `train.txt` / `val.txt` manifests (2% validation per speaker).
+5. **Build** `dataset_train/`: −23 LUFS (BS.1770, peak ≤ −1 dBFS), 48 kHz (not resampled), `metadata.json`, the `train.txt` / `val.txt` manifests (2% validation per speaker), and `confidence.csv` (every chunk's confidence, least sure first, for a spreadsheet).
 
 Time: roughly 3 min per hour of audio for the alignment, plus about a minute for embeddings and the build.

@@ -2,6 +2,7 @@
 
 Builds a text-to-speech training set in Uzbek (Latin script) from YouTube podcasts and videos: diarization → chunks → transcription → denoising → filler removal → sentence chunks → checks → `dataset_train/` (48 kHz from input to output, one loudness, `train.txt` / `val.txt`).
 
+- **New to this? Read `docs/beginner/` first:** every step explained in simple terms, with its code.
 - **Start here:** `AGENTS.md`, for the overview, machines, environments and rules.
 - **How to run:** `pipeline/README.md`. The notebooks are in `pipeline/`, numbered in run order; they run on the DGX Spark.
 - **Docs:** `docs/pipeline.md` (each step), `docs/data.md` (folders and formats), `docs/environments.md` (venvs, models, the ASR server), `docs/history.md` (decisions), `docs/results.md` (what the runs produced), `docs/changes.md` (the latest changes, in short).

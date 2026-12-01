@@ -1,20 +1,36 @@
-"""07: speaker scores, one overall confidence, loudness and manifests -> C.DATASET_TRAIN.
-
-- TitaNet gives every chunk a voice embedding (cached in C.CACHE_DIR/speakers.npz). A speaker's average voice is the
-  duration-weighted mean of its chunks of at least MIN_EMB_SEC, without the chunk being scored (leave one out).
-  scores.speaker: conf = cosine of the chunk's voice to its speaker's average voice (clipped to 0-1); 0 for the
-                  "unknown" speaker of 04, which is no one voice and has no average;
-                  other = the highest cosine to another speaker of the same recording; nearest = that speaker.
-- confidence = geometric mean of the "conf" of the stages in CONFIDENCE_PARTS (each floored at 0.01).
-- Every chunk is brought to TARGET_LUFS (never above PEAK_DBFS) and written as 16-bit 48 kHz.
-- train.txt / val.txt: "chunks/<file>.wav|text|speaker" for every chunk with text (and confidence >= MIN_CONFIDENCE
-  when it is set); VAL_SHARE of each speaker's chunks of 1.5-15 s go to val.
-- metadata.json keeps every chunk with all its scores; confidence.csv lists them, least sure first.
-Nothing is dropped or relabelled.
 """
+07: speaker scores, one overall confidence, the guardrails, loudness and the manifests -> config.DATASET_TRAIN.
+
+What happens, in order:
+
+    1. TitaNet makes a "voice fingerprint" (an embedding) of every chunk; they are kept in config.CACHE_DIR/speakers.npz.
+       A speaker's average voice = the duration-weighted mean of their chunks of at least MIN_EMB_SEC
+       (without the chunk being scored: "leave one out").
+       scores.speaker:  conf    = how close the chunk's voice is to its speaker's average voice (cosine, 0-1);
+                                  0 for the "unknown" speaker of step 04, which is no one voice and has no average
+                        other   = how close it is to the nearest other speaker of the same recording
+                        nearest = that speaker
+
+    2. confidence = the geometric mean of the "conf" of the stages in CONFIDENCE_PARTS (each counted as at least 0.01).
+
+    3. The guardrails (config.py): a chunk goes into the training set only when it passes every check (guardrails()).
+       A chunk that fails gets its reasons in "excluded", and stays in dataset/ (and in dataset_train/excluded.csv).
+
+    4. dataset_train/ gets only the chunks that pass:
+           chunks/*.wav     brought to TARGET_LUFS (never above PEAK_DBFS), 16-bit, 48 kHz
+           train.txt        "chunks/<file>.wav|text|speaker" (VAL_SHARE of each speaker's chunks of 1.5-15 s go to val)
+           val.txt
+           metadata.json    their scores
+           confidence.csv   least sure first
+           excluded.csv     the chunks left out, and why
+
+    5. dataset/metadata.json keeps every chunk, with its split (train / val / null) and its reasons.
+"""
+
 import csv
 import os
 import random
+import re
 import shutil
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -26,152 +42,436 @@ from tqdm.auto import tqdm
 from . import common
 
 
-# ------------------------------------------------------------------------------------------------- speakers
-def embeddings(C, chunks):
-    """{chunk key: unit voice embedding}, from the cache plus TitaNet on the chunks not in it."""
+# Whisper starts the line of a second speaker with a dash (– or —).
+TWO_SPEAKERS = re.compile(r"(?:^|\s)[–—](?=\s|\w)")
+
+# What a low score of each stage means, in words (used in the reasons).
+MEANING = {
+    "diarization": "Nemotron unsure who speaks",
+    "speech": "SAVA unsure it is speech",
+    "boundaries": "an edge cuts through speech",
+    "denoise": "much noise or music under the speech",
+    "asr": "Whisper unsure of the words",
+    "align": "the text does not match the audio",
+    "speaker": "the voice does not match the speaker",
+}
+
+# The guardrail settings of config.py (saved in metadata.json with the training set).
+GUARDRAILS = [
+    "MIN_TRAIN_SEC", "MAX_OVERLAP_SEC", "MIN_DIAR_CONF", "MIN_SPEECH_CONF", "MIN_BOUNDARY_CONF", "MIN_DENOISE_CONF",
+    "MIN_ASR_CONF", "MIN_ALIGN_CONF", "MAX_BURST_PROB", "MIN_SPEAKER_CONF", "MIN_CONFIDENCE",
+]
+
+
+# ======================================================================================================================
+# The guardrails
+# ======================================================================================================================
+
+def guardrails(config, chunk):
+    """
+    Why a chunk may NOT go into the training set: ["reason: detail", ...].
+    An empty list means it passed every check.
+    """
+    scores = chunk["scores"]
+    reasons = []
+
+    is_unknown = chunk["speaker"].endswith("_" + common.UNKNOWN)
+
+    # ----- always checked -----
+    if not chunk.get("text"):
+        reasons.append("no text: the ASR heard no words")
+
+    if is_unknown:
+        reasons.append("speaker unknown: Nemotron gave this speech to nobody")
+
+    # ----- checks with a setting -----
+    if config.MIN_TRAIN_SEC is not None and chunk["duration"] < config.MIN_TRAIN_SEC:
+        reasons.append(f"too short: {chunk['duration']} s < {config.MIN_TRAIN_SEC} s")
+
+    overlap = scores["diarization"]["overlap_sec"]
+    if config.MAX_OVERLAP_SEC is not None and overlap > config.MAX_OVERLAP_SEC:
+        reasons.append(f"two speakers at once: {overlap} s")
+
+    # ----- always checked -----
+    if TWO_SPEAKERS.search(chunk.get("text") or ""):
+        reasons.append("two speakers in the transcript: a dash")
+
+    if scores.get("asr", {}).get("loop"):
+        reasons.append("Whisper loop: a word or phrase repeats")
+
+    align = scores.get("align", {})
+
+    if align.get("fillers"):
+        reasons.append("filler words: " + " ".join(align["fillers"]))
+
+    if align.get("unreadable"):
+        reasons.append("unreadable characters: " + " ".join(align["unreadable"]))
+
+    # ----- checks with a setting -----
+    bursts = scores.get("bursts", {})
+    if config.MAX_BURST_PROB is not None and bursts.get("max", 0.0) >= config.MAX_BURST_PROB:
+        reasons.append(f"vocal burst left in the speech: probability {bursts['max']}")
+
+    # ----- always checked: the voice is closer to another speaker than to its own -----
+    speaker = scores.get("speaker", {})
+    if not is_unknown and speaker.get("other") is not None and speaker.get("conf") is not None:
+        if speaker["other"] > speaker["conf"]:
+            reasons.append(f"voice closer to another speaker: {speaker['nearest']} {speaker['other']} > own "
+                           f"{speaker['conf']}")
+
+    # ----- the minimum score of every stage -----
+    minimums = [
+        ("diarization", config.MIN_DIAR_CONF),
+        ("speech", config.MIN_SPEECH_CONF),
+        ("boundaries", config.MIN_BOUNDARY_CONF),
+        ("denoise", config.MIN_DENOISE_CONF),
+        ("asr", config.MIN_ASR_CONF),
+        ("align", config.MIN_ALIGN_CONF),
+        ("speaker", config.MIN_SPEAKER_CONF),
+    ]
+
+    for stage, minimum in minimums:
+        if minimum is None:
+            continue
+
+        # For "unknown", these two are 0 by definition, and "speaker unknown" already says why.
+        if is_unknown and stage in ("diarization", "speaker"):
+            continue
+
+        conf = scores.get(stage, {}).get("conf")
+        if conf is None or conf < minimum:
+            reasons.append(f"{MEANING[stage]}: {stage} {conf} < {minimum}")
+
+    if config.MIN_CONFIDENCE is not None and (chunk.get("confidence") or 0.0) < config.MIN_CONFIDENCE:
+        reasons.append(f"low confidence: {chunk.get('confidence')} < {config.MIN_CONFIDENCE}")
+
+    return reasons
+
+
+# ======================================================================================================================
+# Speakers: TitaNet
+# ======================================================================================================================
+
+def embeddings(config, chunks):
+    """{chunk key: voice fingerprint (a unit vector)} of every chunk: from the cache, plus TitaNet for the new ones."""
     import torch
-    path = C.CACHE_DIR / "speakers.npz"
-    have = {}
-    if path.exists() and not C.FORCE:
-        z = np.load(path)
-        have = {str(k): e for k, e in zip(z["keys"], z["embs"])}
-    todo = sorted((c for c in chunks if common.chunk_key(c) not in have), key=lambda c: c["duration"])
-    print(f"voice embeddings: {len(chunks) - len(todo)} cached, {len(todo)} to compute "
-          f"({sum(c['duration'] for c in todo) / 60:.1f} min of audio)")
-    if todo:
+
+    cache_path = config.CACHE_DIR / "speakers.npz"
+
+    known = {}
+    if cache_path.exists() and not config.FORCE:
+        saved = np.load(cache_path)
+        for key, embedding in zip(saved["keys"], saved["embs"]):
+            known[str(key)] = embedding
+
+    # The chunks without a fingerprint yet, shortest first (so a batch holds chunks of similar length).
+    to_do = [chunk for chunk in chunks if common.chunk_key(chunk) not in known]
+    to_do.sort(key=lambda chunk: chunk["duration"])
+
+    minutes_to_do = sum(chunk["duration"] for chunk in to_do) / 60
+    print(f"voice embeddings: {len(chunks) - len(to_do)} cached, {len(to_do)} to compute ({minutes_to_do:.1f} min of audio)")
+
+    if to_do:
         from nemo.collections.asr.models import EncDecSpeakerLabelModel
-        dev = torch.device(C.DEVICE)
-        titanet = EncDecSpeakerLabelModel.from_pretrained(C.SPEAKER_MODEL).eval().to(dev)
-        batches, cur = [], []
-        for c in todo:                         # batches of similar length, up to 64 chunks or 300 s of audio
-            if cur and (len(cur) == 64 or sum(x["duration"] for x in cur) + c["duration"] > 300):
-                batches.append(cur)
-                cur = []
-            cur.append(c)
-        batches.append(cur)
+
+        device = torch.device(config.DEVICE)
+        titanet = EncDecSpeakerLabelModel.from_pretrained(config.SPEAKER_MODEL).eval().to(device)
+
+        # Batches of up to 64 chunks or 300 s of audio.
+        batches = []
+        current = []
+        for chunk in to_do:
+            current_seconds = sum(other["duration"] for other in current)
+            if current and (len(current) == 64 or current_seconds + chunk["duration"] > 300):
+                batches.append(current)
+                current = []
+            current.append(chunk)
+        batches.append(current)
+
         with torch.inference_mode():
             for batch in tqdm(batches, desc="TitaNet"):
-                xs = [common.resample16(*sf.read(str(C.DATASET / c["file"]), dtype="float32")) for c in batch]
-                lens = torch.tensor([max(len(x), 8000) for x in xs], device=dev)   # at least 0.5 s (zeros after)
-                sig = torch.zeros(len(xs), int(lens.max()), device=dev)
-                for i, x in enumerate(xs):
-                    sig[i, :len(x)] = torch.from_numpy(x)
-                _, emb = titanet.forward(input_signal=sig, input_signal_length=lens)
-                emb = torch.nn.functional.normalize(emb.float(), dim=-1).cpu().numpy()
-                for c, e in zip(batch, emb):
-                    have[common.chunk_key(c)] = e
-        keys = sorted(have)
-        tmp = path.with_name("speakers.tmp.npz")
-        np.savez(tmp, keys=np.array(keys), embs=np.stack([have[k] for k in keys]))
-        os.replace(tmp, path)
-    return {common.chunk_key(c): have[common.chunk_key(c)] for c in chunks}
+                audios = []
+                for chunk in batch:
+                    samples, sample_rate = sf.read(str(config.DATASET / chunk["file"]), dtype="float32")
+                    audios.append(common.resample16(samples, sample_rate))
+
+                # All the chunks of the batch in one tensor, padded with zeros (each at least 0.5 s).
+                lengths = torch.tensor([max(len(audio), 8000) for audio in audios], device=device)
+                signal = torch.zeros(len(audios), int(lengths.max()), device=device)
+                for i, audio in enumerate(audios):
+                    signal[i, :len(audio)] = torch.from_numpy(audio)
+
+                _, batch_embeddings = titanet.forward(input_signal=signal, input_signal_length=lengths)
+                batch_embeddings = torch.nn.functional.normalize(batch_embeddings.float(), dim=-1).cpu().numpy()
+
+                for chunk, embedding in zip(batch, batch_embeddings):
+                    known[common.chunk_key(chunk)] = embedding
+
+        # Save the cache (through a temporary file).
+        keys = sorted(known)
+        temporary = cache_path.with_name("speakers.tmp.npz")
+        np.savez(temporary, keys=np.array(keys), embs=np.stack([known[key] for key in keys]))
+        os.replace(temporary, cache_path)
+
+    found = {}
+    for chunk in chunks:
+        found[common.chunk_key(chunk)] = known[common.chunk_key(chunk)]
+    return found
 
 
-def cosine(e, v):
-    """Cosine of unit vector e to the (unnormalized) average voice v; None when v is empty."""
-    norm = float(np.linalg.norm(v))
-    return float(e @ v) / norm if norm > 1e-6 else None
+def cosine(embedding, average):
+    """
+    How close a voice (a unit vector) is to an average voice (not normalized): the cosine of the angle between them.
+    None when the average is empty.
+    """
+    norm = float(np.linalg.norm(average))
+    if norm > 1e-6:
+        return float(embedding @ average) / norm
+    return None
 
 
-def speaker_scores(C, chunks, E):
-    """scores.speaker of every chunk (see the module doc)."""
-    total = defaultdict(float)                 # speaker -> duration-weighted sum of its long chunks' embeddings
-    unknown = {c["speaker"] for c in chunks if c["speaker"].endswith("_" + common.UNKNOWN)}
-    for c in chunks:
-        if c["duration"] >= C.MIN_EMB_SEC and c["speaker"] not in unknown:
-            total[c["speaker"]] = total[c["speaker"]] + E[common.chunk_key(c)] * c["duration"]
-    for c in chunks:
-        e, spk = E[common.chunk_key(c)], c["speaker"]
-        own = 0.0 if spk in unknown else None
-        if spk in total:                       # its own speaker's average, without the chunk itself
-            own = cosine(e, total[spk] - (e * c["duration"] if c["duration"] >= C.MIN_EMB_SEC else 0))
-        others = {s: cosine(e, v) for s, v in total.items() if s != spk and s[:3] == spk[:3]}
-        others = {s: v for s, v in others.items() if v is not None}
-        near = max(others, key=others.get) if others else None
-        c["scores"]["speaker"] = dict(conf=None if own is None else round(min(max(own, 0.0), 1.0), 3),
-                                      other=round(others[near], 3) if near else None, nearest=near)
+def speaker_scores(config, chunks, fingerprints):
+    """Sets scores.speaker of every chunk (see the top of this file)."""
+    # The names of the "unknown" speakers: they are no one voice, so they get no average voice.
+    unknown = {chunk["speaker"] for chunk in chunks if chunk["speaker"].endswith("_" + common.UNKNOWN)}
+
+    # Every speaker's duration-weighted sum of the fingerprints of their long chunks.
+    total = defaultdict(float)
+    for chunk in chunks:
+        if chunk["duration"] >= config.MIN_EMB_SEC and chunk["speaker"] not in unknown:
+            total[chunk["speaker"]] = total[chunk["speaker"]] + fingerprints[common.chunk_key(chunk)] * chunk["duration"]
+
+    for chunk in chunks:
+        fingerprint = fingerprints[common.chunk_key(chunk)]
+        speaker = chunk["speaker"]
+
+        # How close it is to its own speaker's average voice, without the chunk itself.
+        if speaker in unknown:
+            own = 0.0
+        else:
+            own = None
+
+        if speaker in total:
+            if chunk["duration"] >= config.MIN_EMB_SEC:
+                without_this_chunk = total[speaker] - fingerprint * chunk["duration"]
+            else:
+                without_this_chunk = total[speaker] - 0
+            own = cosine(fingerprint, without_this_chunk)
+
+        # How close it is to every other speaker of the same recording (the first 3 characters: "001").
+        others = {}
+        for other_speaker, other_total in total.items():
+            if other_speaker != speaker and other_speaker[:3] == speaker[:3]:
+                closeness = cosine(fingerprint, other_total)
+                if closeness is not None:
+                    others[other_speaker] = closeness
+
+        if others:
+            nearest = max(others, key=others.get)
+        else:
+            nearest = None
+
+        if own is None:
+            conf = None
+        else:
+            conf = round(min(max(own, 0.0), 1.0), 3)
+
+        if nearest:
+            other = round(others[nearest], 3)
+        else:
+            other = None
+
+        chunk["scores"]["speaker"] = {"conf": conf, "other": other, "nearest": nearest}
 
 
-# ------------------------------------------------------------------------------------------------- loudness
-def normalize(C, c, out_dir):
-    """Writes chunk c at TARGET_LUFS (never above PEAK_DBFS) as 16-bit; returns the gain in dB."""
+# ======================================================================================================================
+# Loudness
+# ======================================================================================================================
+
+def normalize(config, chunk, out_folder):
+    """Writes the chunk at TARGET_LUFS (never above PEAK_DBFS) as a 16-bit wav. Returns the gain in dB."""
     import pyloudnorm
-    x, sr = sf.read(str(C.DATASET / c["file"]), dtype="float32")
-    assert sr == C.SAMPLE_RATE, (c["file"], sr)                     # never resampled
-    loud = pyloudnorm.Meter(sr).integrated_loudness(x) if len(x) >= 0.4 * sr else -np.inf  # BS.1770 needs 400 ms
-    peak = float(np.abs(x).max()) or 1e-9
-    gain = C.TARGET_LUFS - loud if np.isfinite(loud) else 0.0
-    gain = min(gain, C.PEAK_DBFS - 20 * np.log10(peak))
-    y = np.clip(x * np.float32(10 ** (gain / 20)), -1.0, 1.0)
-    sf.write(str(out_dir / c["file"]), y, sr, subtype="PCM_16")
+
+    samples, sample_rate = sf.read(str(config.DATASET / chunk["file"]), dtype="float32")
+    assert sample_rate == config.SAMPLE_RATE, (chunk["file"], sample_rate)        # never resampled
+
+    # BS.1770 loudness needs at least 400 ms of audio.
+    if len(samples) >= 0.4 * sample_rate:
+        loudness = pyloudnorm.Meter(sample_rate).integrated_loudness(samples)
+    else:
+        loudness = -np.inf
+
+    peak = float(np.abs(samples).max()) or 1e-9
+
+    if np.isfinite(loudness):
+        gain = config.TARGET_LUFS - loudness
+    else:
+        gain = 0.0
+
+    # No sample above PEAK_DBFS.
+    gain = min(gain, config.PEAK_DBFS - 20 * np.log10(peak))
+
+    louder = np.clip(samples * np.float32(10 ** (gain / 20)), -1.0, 1.0)
+    sf.write(str(out_folder / chunk["file"]), louder, sample_rate, subtype="PCM_16")
+
     return round(float(gain), 2)
 
 
-# ------------------------------------------------------------------------------------------------- run
-def run(C):
-    meta = common.load_metadata(C)
+# ======================================================================================================================
+# Running the stage
+# ======================================================================================================================
+
+def run(config):
+    meta = common.load_metadata(config)
     chunks = meta["chunks"]
-    missing = Counter(s for c in chunks for s in C.CONFIDENCE_PARTS if s != "speaker" and s not in c["scores"])
+
+    missing = Counter()
+    for chunk in chunks:
+        for stage in config.CONFIDENCE_PARTS:
+            if stage != "speaker" and stage not in chunk["scores"]:
+                missing[stage] += 1
     if missing:
         print(f"WARNING: chunks without some stage scores (run 05 and 06 first?): {dict(missing)}")
-    speaker_scores(C, chunks, embeddings(C, chunks))
-    for c in chunks:
-        c["confidence"] = common.geometric_mean([c["scores"].get(s, {}).get("conf") for s in C.CONFIDENCE_PARTS])
 
-    tmp = C.DATASET_TRAIN.with_name(C.DATASET_TRAIN.name + ".tmp")
-    shutil.rmtree(tmp, ignore_errors=True)
-    (tmp / "chunks").mkdir(parents=True)
+    # 1. Speaker scores.
+    speaker_scores(config, chunks, embeddings(config, chunks))
+
+    # 2. and 3. Confidence and guardrails.
+    for chunk in chunks:
+        stage_confs = [chunk["scores"].get(stage, {}).get("conf") for stage in config.CONFIDENCE_PARTS]
+        chunk["confidence"] = common.geometric_mean(stage_confs)
+        chunk["excluded"] = guardrails(config, chunk)
+        chunk.pop("gain_db", None)
+
+    passed = [chunk for chunk in chunks if not chunk["excluded"]]
+
+    # Train / val: VAL_SHARE of every speaker's chunks of 1.5-15 s go to val.
+    rng = random.Random(config.SEED)
+    val = set()
+    for speaker in sorted({chunk["speaker"] for chunk in passed}):
+        theirs = [chunk for chunk in passed if chunk["speaker"] == speaker]
+        fitting = sorted(chunk["file"] for chunk in theirs if 1.5 <= chunk["duration"] <= 15)
+        how_many = min(round(config.VAL_SHARE * len(theirs)), len(fitting))
+        val |= set(rng.sample(fitting, how_many))
+
+    for chunk in chunks:
+        if chunk["excluded"]:
+            chunk["split"] = None
+        elif chunk["file"] in val:
+            chunk["split"] = "val"
+        else:
+            chunk["split"] = "train"
+
+    # 4. The training set, written into a temporary folder first.
+    temporary = config.DATASET_TRAIN.with_name(config.DATASET_TRAIN.name + ".tmp")
+    shutil.rmtree(temporary, ignore_errors=True)
+    (temporary / "chunks").mkdir(parents=True)
+
+    # Loudness: 8 chunks at the same time.
     with ThreadPoolExecutor(8) as pool:
-        gains = dict(zip((c["file"] for c in chunks),
-                         tqdm(pool.map(lambda c: normalize(C, c, tmp), chunks), total=len(chunks), desc="loudness")))
-    listed = [c for c in chunks if c.get("text") and (C.MIN_CONFIDENCE is None or (c["confidence"] or 0) >= C.MIN_CONFIDENCE)]
-    rng, val = random.Random(C.SEED), set()
-    for spk in sorted({c["speaker"] for c in listed}):
-        mine = [c for c in listed if c["speaker"] == spk]
-        fits = sorted(c["file"] for c in mine if 1.5 <= c["duration"] <= 15)
-        val |= set(rng.sample(fits, min(round(C.VAL_SHARE * len(mine)), len(fits))))
-    in_list = {c["file"] for c in listed}
-    rows = []
-    for c in chunks:
-        split = ("val" if c["file"] in val else "train") if c["file"] in in_list else None
-        rows.append(dict(c, gain_db=gains[c["file"]], split=split))
-    common.save_json(tmp / "metadata.json", dict(
-        {k: v for k, v in meta.items() if k != "chunks"}, chunks=rows,
-        final_settings=dict(TARGET_LUFS=C.TARGET_LUFS, PEAK_DBFS=C.PEAK_DBFS, VAL_SHARE=C.VAL_SHARE, SEED=C.SEED,
-                            MIN_EMB_SEC=C.MIN_EMB_SEC, CONFIDENCE_PARTS=C.CONFIDENCE_PARTS,
-                            MIN_CONFIDENCE=C.MIN_CONFIDENCE)))
+        gains = pool.map(lambda chunk: normalize(config, chunk, temporary), passed)
+        for chunk, gain in zip(passed, tqdm(gains, total=len(passed), desc="loudness")):
+            chunk["gain_db"] = gain
+
+    settings = {
+        "TARGET_LUFS": config.TARGET_LUFS,
+        "PEAK_DBFS": config.PEAK_DBFS,
+        "VAL_SHARE": config.VAL_SHARE,
+        "SEED": config.SEED,
+        "MIN_EMB_SEC": config.MIN_EMB_SEC,
+        "CONFIDENCE_PARTS": config.CONFIDENCE_PARTS,
+    }
+    for name in GUARDRAILS:
+        settings[name] = getattr(config, name)
+
+    training_meta = {name: value for name, value in meta.items() if name != "chunks"}
+    training_meta["chunks"] = passed
+    training_meta["final_settings"] = settings
+    common.save_metadata(config, training_meta, path=temporary / "metadata.json")
+
     for split in ("train", "val"):
-        (tmp / f"{split}.txt").write_text("".join(f"{r['file']}|{r['text'].replace('|', ' ')}|{r['speaker']}\n"
-                                                  for r in rows if r["split"] == split), encoding="utf-8")
-    with open(tmp / "confidence.csv", "w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
-        w.writerow(["file", "speaker", "duration", "confidence", *C.CONFIDENCE_PARTS, "text"])
-        for r in sorted(rows, key=lambda r: r["confidence"] if r["confidence"] is not None else -1):
-            w.writerow([r["file"], r["speaker"], r["duration"], r["confidence"],
-                        *[r["scores"].get(s, {}).get("conf") for s in C.CONFIDENCE_PARTS], r.get("text", "")])
-    shutil.rmtree(C.DATASET_TRAIN, ignore_errors=True)
-    os.replace(tmp, C.DATASET_TRAIN)
-    common.save_metadata(C, meta)              # dataset/metadata.json gets the speaker scores and confidence too
-    summary(C, rows)
+        lines = []
+        for chunk in passed:
+            if chunk["split"] == split:
+                text = chunk["text"].replace("|", " ")
+                lines.append(f"{chunk['file']}|{text}|{chunk['speaker']}\n")
+        (temporary / f"{split}.txt").write_text("".join(lines), encoding="utf-8")
+
+    def confidence_or_minus_one(chunk):
+        if chunk["confidence"] is None:
+            return -1
+        return chunk["confidence"]
+
+    with open(temporary / "confidence.csv", "w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
+        writer.writerow(["file", "speaker", "duration", "confidence", *config.CONFIDENCE_PARTS, "text"])
+        for chunk in sorted(passed, key=confidence_or_minus_one):
+            stage_confs = [chunk["scores"].get(stage, {}).get("conf") for stage in config.CONFIDENCE_PARTS]
+            writer.writerow([chunk["file"], chunk["speaker"], chunk["duration"], chunk["confidence"], *stage_confs,
+                             chunk["text"]])
+
+    with open(temporary / "excluded.csv", "w", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
+        writer.writerow(["file (in ../dataset/)", "speaker", "duration", "confidence", "reasons", "text"])
+        left_out = [chunk for chunk in chunks if chunk["excluded"]]
+        for chunk in sorted(left_out, key=lambda chunk: chunk["file"]):
+            writer.writerow([chunk["file"], chunk["speaker"], chunk["duration"], chunk["confidence"],
+                             "; ".join(chunk["excluded"]), chunk.get("text", "")])
+
+    # The finished folder replaces the old training set.
+    shutil.rmtree(config.DATASET_TRAIN, ignore_errors=True)
+    os.replace(temporary, config.DATASET_TRAIN)
+
+    # 5. dataset/metadata.json: every chunk, with its split and reasons.
+    meta["final_settings"] = settings
+    common.save_metadata(config, meta)
+
+    summary(config, chunks)
 
 
-def summary(C, rows):
-    d = np.array([r["duration"] for r in rows])
-    conf = np.array([r["confidence"] for r in rows if r["confidence"] is not None])
-    print(f"\n{C.DATASET_TRAIN.name}: {len(rows)} chunks, {d.sum() / 3600:.2f} h, {C.SAMPLE_RATE} Hz; "
-          f"train {sum(r['split'] == 'train' for r in rows)}, val {sum(r['split'] == 'val' for r in rows)}, "
-          f"not in the manifests {sum(r['split'] is None for r in rows)} (no text"
-          + (f" or confidence < {C.MIN_CONFIDENCE}" if C.MIN_CONFIDENCE is not None else "") + ")")
-    if len(conf):
-        print(f"confidence percentiles 5/25/50/75: {np.round(np.percentile(conf, [5, 25, 50, 75]), 3)}")
-    for s in C.CONFIDENCE_PARTS:
-        v = np.array([r["scores"][s]["conf"] for r in rows if r["scores"].get(s, {}).get("conf") is not None])
-        if len(v):
-            print(f"  {s:12} conf percentiles 5/25/50: {np.round(np.percentile(v, [5, 25, 50]), 3)}")
-    print(f"{'speaker':16} {'minutes':>8} {'chunks':>7} {'median confidence':>18}")
-    for spk in sorted({r["speaker"] for r in rows}):
-        mine = [r for r in rows if r["speaker"] == spk]
-        cs = [r["confidence"] for r in mine if r["confidence"] is not None]
-        print(f"{spk:16} {sum(r['duration'] for r in mine) / 60:8.1f} {len(mine):7d} "
-              f"{np.median(cs) if cs else float('nan'):18.3f}")
-    print(f"least sure first: {C.DATASET_TRAIN / 'confidence.csv'}")
+def minutes(chunks):
+    return sum(chunk["duration"] for chunk in chunks) / 60
+
+
+def summary(config, chunks):
+    """Prints what went into the training set, why the rest was left out, and the minutes per speaker."""
+    passed = [chunk for chunk in chunks if not chunk["excluded"]]
+
+    n_train = sum(1 for chunk in chunks if chunk["split"] == "train")
+    n_val = sum(1 for chunk in chunks if chunk["split"] == "val")
+    print(f"\n{config.DATASET_TRAIN.name}: {len(passed)} of {len(chunks)} chunks pass the guardrails, "
+          f"{minutes(passed):.1f} of {minutes(chunks):.1f} min, {config.SAMPLE_RATE} Hz; train {n_train}, val {n_val}")
+
+    # Every reason looks like "too short: 0.6 s < 1.0 s": count the part before ":".
+    reasons = Counter()
+    only_reason = Counter()
+    for chunk in chunks:
+        for reason in chunk["excluded"]:
+            reasons[reason.split(":")[0]] += 1
+        if len(chunk["excluded"]) == 1:
+            only_reason[chunk["excluded"][0].split(":")[0]] += 1
+
+    print(f"left out: {len(chunks) - len(passed)} chunks, {minutes(chunks) - minutes(passed):.1f} min. Reasons "
+          "(a chunk may have several; 'only' = the chunk's one reason, so relaxing it would let the chunk in):")
+    for reason, count in reasons.most_common():
+        print(f"  {reason:42} {count:4d} chunks, only {only_reason.get(reason, 0):3d}")
+
+    confidences = np.array([chunk["confidence"] for chunk in passed if chunk["confidence"] is not None])
+    if len(confidences):
+        print(f"confidence of the training set, percentiles 5/25/50/75: "
+              f"{np.round(np.percentile(confidences, [5, 25, 50, 75]), 3)}")
+
+    print(f"{'speaker':16} {'train min':>9} {'chunks':>7} {'left out':>9} {'median confidence':>18}")
+    for speaker in sorted({chunk["speaker"] for chunk in chunks}):
+        theirs = [chunk for chunk in passed if chunk["speaker"] == speaker]
+        left_out = sum(1 for chunk in chunks if chunk["speaker"] == speaker and chunk["excluded"])
+        their_confidences = [chunk["confidence"] for chunk in theirs if chunk["confidence"] is not None]
+
+        if their_confidences:
+            median = np.median(their_confidences)
+        else:
+            median = float("nan")
+
+        print(f"{speaker:16} {minutes(theirs):9.1f} {len(theirs):7d} {left_out:9d} {median:18.3f}")
+
+    print(f"the chunks left out and why: {config.DATASET_TRAIN / 'excluded.csv'}")

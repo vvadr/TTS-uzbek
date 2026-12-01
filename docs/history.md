@@ -135,3 +135,44 @@ Newest first. Each entry says *why*, so the decision isn't reopened without a re
 - **Diarization on the clean audio** (`DIAR_ON_CLEAN`, notebooks renumbered: 01 denoise, 02 diarize): 002 coverage of SAVA's speech 75% -> 83%; of the 42 two-speaker transcripts, Nemotron sees two speakers in 10 instead of 1. 001 is unchanged (one speaker).
 - `scripts/run_notebook.py` now puts the review players into the notebook in headless runs too.
 - Backup of the first run, its code and notebooks: `backups/2026-11-30_before_chunk_fix/` on the Spark.
+- Code check after the run (the user: "if there is any error with the code, update"): a chunk whose speech starts at
+  the recording's first frame got start -1 (its audio sliced from the end of the recording); fixed (not hit by the 2
+  recordings: their first chunks start at 0.68 s and 16.24 s). 04 now stops when the diarization was made from the
+  other audio than `DIAR_ON_CLEAN` asks for; `diarize.run` no longer fails with no recordings. Checked with a fuzz test
+  of 04's plan (400 random recordings: bounds, no overlap, length limit, scores 0-1) and unit checks of text, asr,
+  finalize (unknown speaker), diarize and run_notebook.
+
+## 2026-11-30 (evening): clean speech only, strict guardrails, readable metadata
+- **15:02:59-15:03:19: `runs/test/` and all of `backups/` on the Spark were deleted** (not by Claude, whose commands only
+  read; cause unknown). The raw audios and the code survived; the run must be redone from 01 (~45 min). The v1 outputs,
+  the first v2 run and the `.venv-denoise` package list from before the Inworld install are lost.
+- **What the user found:** 03's "speech" player (the clean audio with what SAVA calls not speech muted) sounded perfectly
+  clean, but the training chunks were not: score only had never removed anything. Measured before the deletion: inside
+  the training chunks, 001 had 3.7 min of audible non-speech (breaths, a median 5 dB under speech) and 002 1.6 min
+  (laughs, effects); 20 chunks had a filler in the text; 07 raised 22 quiet chunks by more than 15 dB.
+- **The user's rule:** "strict guardrails meaning that train must contain clean speech as it was displayed in the player".
+  - 04 silences what SAVA calls not speech inside every chunk (`MUTE_NON_SPEECH`, 10 ms fades); 05-07 hear only speech.
+    The boundaries score is measured after the muting, the denoise score under the speech.
+  - 07 guardrails (`config.py`): text, known speaker, no Whisper loop, no fillers, no unreadable characters, no second
+    speaker in the transcript, voice not closer to another speaker, >= 1 s, no overlap, no burst left in the speech, and
+    minimum confs for diarization 0.5, speech 0.7, boundaries 0.5, denoise 0.5, asr 0.7, align 0.5, speaker 0.3.
+    `dataset_train/` holds only the chunks that pass; the others keep their reasons (`excluded`, `excluded.csv`).
+  - Not handled: fillers that Whisper did not write and SAVA calls speech (no way to find them yet).
+- **Readable metadata** (`tts_data/metadata.py`): field guide and summary at the top; per chunk `time`, `weakest`, `notes`;
+  labelled `cut`, `edge_db`, `numbers`, `regions`; small objects on one line.
+- Checked without real data (it was deleted): the chunking fuzz test, unit checks, and 07 end to end on made-up chunks
+  (each guardrail gives its reason, `dataset_train/` holds only passing chunks, the player page is made).
+
+## 2026-11-30 (evening): the code rewritten for a junior reader, same results
+- The user (a junior) asked for "the whole code like a beginner but the same outcomes", with more spaces and blank lines.
+  `pipeline/config.py`, every module of `pipeline/tts_data/`, `scripts/run_notebook.py` and `scripts/run_pipeline.sh`
+  were rewritten: a plain-English docstring per module (what it does, what it writes), one function per step with a
+  descriptive name (`find_speech`, `label_speakers`, `split_stretch`, `place_edges`, ...), long variable names, plain
+  loops, comments before blocks. `RES` is now `common.FRAMES_PER_SECOND`. The notebooks did not change.
+- Proof that nothing else changed (the old code kept as a reference copy):
+  - config: all 75 settings identical;
+  - chunking: old vs new plans and scores identical on 400 random recordings (22,908 chunks);
+  - text: identical on 20,000 random texts, 5,000 loop tests and every number up to 3,000;
+  - 04 -> 05 -> 06 -> 07 and every player on a made-up run (models replaced by stand-ins): all 116 files identical
+    (asr.json only in key order, the made-up float wavs only in their header timestamp).
+- Also fixed on the way: review.denoise made an unused 1 GB copy of each recording.

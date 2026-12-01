@@ -1,4 +1,13 @@
-"""Helpers every stage uses: input recordings, JSON and wav files, metadata, the 10 ms grid."""
+"""
+Small helpers that every stage uses.
+
+    - which recordings to process
+    - reading and writing JSON and wav files
+    - reading and writing metadata.json
+    - the "10 ms grid": every model gives its results in its own time steps (Nemotron 10 ms, SAVA 40 ms, ...),
+      so we put all of them on the same grid of 10 ms frames before comparing them.
+"""
+
 import json
 import os
 import subprocess
@@ -7,133 +16,292 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-RES = 100  # frames per second of the common grid (10 ms) the stages line their curves up on
-UNKNOWN = "unknown"  # speaker name of speech Nemotron gave to nobody (04): chunks <num>_<i>_unknown.wav, speaker <num>_unknown
+
+# The common grid has 100 frames per second, so one frame = 10 ms.
+FRAMES_PER_SECOND = 100
+
+# The speaker name of speech that Nemotron gave to nobody.
+# Its chunks are named <recording>_<number>_unknown.wav and their speaker is "<recording>_unknown".
+UNKNOWN = "unknown"
 
 
-# ------------------------------------------------------------------------------------------------- inputs
-def recordings(C):
-    """{"001": path, ...}: the wavs of C.AUDIO_DIR that C.AUDIOS picks, numbered in sorted order.
-    Stops when one is missing or is not C.SAMPLE_RATE (nothing is resampled, so it would not be real 48 kHz)."""
-    wavs = sorted(C.AUDIO_DIR.glob("*.wav"))
-    if C.AUDIOS is not None:
-        missing = sorted(set(C.AUDIOS) - {p.name for p in wavs})
-        assert not missing, f"AUDIOS names wavs that are not in {C.AUDIO_DIR}: {missing}"
-        wavs = [p for p in wavs if p.name in C.AUDIOS]
-    bad = [f"{p.name} ({sf.info(str(p)).samplerate} Hz)" for p in wavs if sf.info(str(p)).samplerate != C.SAMPLE_RATE]
-    if bad:
-        raise ValueError(f"not {C.SAMPLE_RATE} Hz (download them again at {C.SAMPLE_RATE} Hz): {bad}")
-    return {f"{i:03d}": p for i, p in enumerate(wavs, 1)}
+# ======================================================================================================================
+# Which recordings to process
+# ======================================================================================================================
+
+def recordings(config):
+    """
+    The recordings to process, numbered: {"001": path, "002": path, ...}.
+
+    They are the wav files of config.AUDIO_DIR that config.AUDIOS names (or all of them when AUDIOS is None),
+    numbered in sorted order. Stops with an error when a file is missing or is not config.SAMPLE_RATE.
+    """
+    all_wavs = sorted(config.AUDIO_DIR.glob("*.wav"))
+
+    # Keep only the files that config.AUDIOS names.
+    if config.AUDIOS is not None:
+        names_on_disk = [wav.name for wav in all_wavs]
+        missing = sorted(name for name in config.AUDIOS if name not in names_on_disk)
+        assert not missing, f"AUDIOS names wavs that are not in {config.AUDIO_DIR}: {missing}"
+
+        all_wavs = [wav for wav in all_wavs if wav.name in config.AUDIOS]
+
+    # Every file must already have the right sample rate: we never resample the audio we keep.
+    wrong_rate = []
+    for wav in all_wavs:
+        rate = sf.info(str(wav)).samplerate
+        if rate != config.SAMPLE_RATE:
+            wrong_rate.append(f"{wav.name} ({rate} Hz)")
+
+    if wrong_rate:
+        raise ValueError(f"not {config.SAMPLE_RATE} Hz (download them again at {config.SAMPLE_RATE} Hz): {wrong_rate}")
+
+    # Number them 001, 002, ...
+    numbered = {}
+    for number, wav in enumerate(all_wavs, start=1):
+        numbered[f"{number:03d}"] = wav
+
+    return numbered
 
 
-def describe(C):
-    recs = recordings(C)
-    print(f"run {C.RUN!r}: {C.BASE}")
-    for num, p in recs.items():
-        print(f"  {num}  {p.name}  {sf.info(str(p)).duration / 60:.1f} min")
+def describe(config):
+    """Prints which recordings this run uses, and returns them (see recordings())."""
+    recs = recordings(config)
+
+    print(f"run {config.RUN!r}: {config.BASE}")
+    for number, path in recs.items():
+        minutes = sf.info(str(path)).duration / 60
+        print(f"  {number}  {path.name}  {minutes:.1f} min")
+
     return recs
 
 
-# ------------------------------------------------------------------------------------------------- files
+# ======================================================================================================================
+# Files
+# ======================================================================================================================
+
 def load_json(path, default=None):
+    """The content of a JSON file, or `default` when the file does not exist."""
     path = Path(path)
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+    if not path.exists():
+        return default
+
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
-def save_json(path, obj, indent=1):
-    """Writes atomically: an interrupted run never leaves half a file."""
+def save_json(path, data, indent=1, readable=False):
+    """
+    Writes data to a JSON file.
+
+    It writes to a temporary file first and then renames it, so a run that is interrupted never leaves half a file.
+    readable=True writes small lists and objects on one line (for metadata.json); otherwise plain JSON (the caches).
+    """
+    from .metadata import dumps
+
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=indent), encoding="utf-8")
-    os.replace(tmp, path)
+
+    if readable:
+        text = dumps(data)
+    else:
+        text = json.dumps(data, ensure_ascii=False, indent=indent)
+
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(text, encoding="utf-8")
+    os.replace(temporary, path)
 
 
 def read_mono(path):
-    """(samples as float32, sample rate); several channels are averaged."""
-    x, sr = sf.read(str(path), dtype="float32", always_2d=True)
-    return x.mean(axis=1), sr
+    """
+    Reads a wav file. Returns (samples, sample_rate); the samples are float32.
+    A file with several channels is turned into one channel (their average).
+    """
+    samples, sample_rate = sf.read(str(path), dtype="float32", always_2d=True)
+    mono = samples.mean(axis=1)
+    return mono, sample_rate
 
 
-def write_wav(path, x, sr, subtype="PCM_24"):
-    """Writes atomically; a peak above full scale is scaled down rather than clipped."""
+def write_wav(path, samples, sample_rate, subtype="PCM_24"):
+    """
+    Writes a wav file (through a temporary file, like save_json).
+
+    A sample above full scale would be clipped in a PCM file, so then the whole file is turned down a little instead.
+    """
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    peak = float(np.abs(x).max()) if len(x) else 0.0
+
+    if len(samples) > 0:
+        peak = float(np.abs(samples).max())
+    else:
+        peak = 0.0
+
     if peak > 0.999 and subtype.startswith("PCM"):
-        x = x * (0.999 / peak)
-    tmp = path.with_name(path.stem + ".tmp.wav")
-    sf.write(str(tmp), x, sr, subtype=subtype)
-    os.replace(tmp, path)
+        samples = samples * (0.999 / peak)
+
+    temporary = path.with_name(path.stem + ".tmp.wav")
+    sf.write(str(temporary), samples, sample_rate, subtype=subtype)
+    os.replace(temporary, path)
 
 
-def wav16(src, dst):
-    """A 16 kHz mono copy of src for a model that needs it (the copy is never kept as data)."""
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-ar", "16000", "-ac", "1",
-                    "-c:a", "pcm_s16le", str(dst)], check=True)
+def wav16(source, destination):
+    """Makes a 16 kHz mono copy of a wav file with ffmpeg, for a model that needs it (the copy is not kept as data)."""
+    command = [
+        "ffmpeg", "-y", "-loglevel", "error",
+        "-i", str(source),
+        "-ar", "16000",          # 16 kHz
+        "-ac", "1",              # one channel
+        "-c:a", "pcm_s16le",     # 16-bit wav
+        str(destination),
+    ]
+    subprocess.run(command, check=True)
 
 
-def resample16(x, sr):
-    """A 16 kHz copy of samples x, for a model (the 48 kHz audio itself is never resampled)."""
+def resample16(samples, sample_rate):
+    """A 16 kHz copy of some samples, for a model. (The 48 kHz audio itself is never resampled.)"""
     import torch
-    import torchaudio.functional as AF
-    return AF.resample(torch.from_numpy(np.ascontiguousarray(x)), sr, 16000).numpy()
+    import torchaudio.functional as audio_functions
+
+    tensor = torch.from_numpy(np.ascontiguousarray(samples))
+    return audio_functions.resample(tensor, sample_rate, 16000).numpy()
 
 
-# ------------------------------------------------------------------------------------------------- metadata
-def load_metadata(C):
-    meta = load_json(C.DATASET / "metadata.json")
-    assert meta is not None, f"no {C.DATASET / 'metadata.json'}: run 04_chunk first"
+# ======================================================================================================================
+# metadata.json
+# ======================================================================================================================
+
+def load_metadata(config, path=None):
+    """
+    Reads metadata.json (of config.DATASET, or the file `path`).
+
+    Chunks saved by older versions of the pipeline have some fields as plain lists;
+    they are turned into the labelled form here (see metadata.upgrade).
+    """
+    from .metadata import upgrade
+
+    if path is None:
+        path = config.DATASET / "metadata.json"
+
+    meta = load_json(path)
+    assert meta is not None, f"no {path}: run 04_chunk first"
+
+    for chunk in meta["chunks"]:
+        upgrade(chunk)
+
     return meta
 
 
-def save_metadata(C, meta):
-    save_json(C.DATASET / "metadata.json", meta)
+def save_metadata(config, meta, path=None):
+    """
+    Saves metadata.json (of config.DATASET, or the file `path`), laid out to be read by a person:
+    a field guide and a summary first, every chunk in a fixed order (see tts_data/metadata.py).
+    """
+    from .metadata import layout
+
+    if path is None:
+        path = config.DATASET / "metadata.json"
+
+    save_json(path, layout(config, meta), readable=True)
 
 
-def chunk_key(c):
-    """What a cached model result belongs to: the chunk's file and its place in the recording.
-    If 04 cuts again, a chunk with the same name but other bounds is processed again."""
-    return f"{c['file']}@{c['start']:.3f}-{c['end']:.3f}"
+def chunk_key(chunk):
+    """
+    The name a cached model result is stored under: the chunk's file and where it is in the recording.
+    If 04 cuts again and a chunk keeps its name but gets other start / end times, it gets a new key,
+    so the later stages process it again.
+    """
+    return f"{chunk['file']}@{chunk['start']:.3f}-{chunk['end']:.3f}"
 
 
 def geometric_mean(values, floor=0.01):
-    vals = [max(float(v), floor) for v in values if v is not None]
-    return round(float(np.exp(np.mean(np.log(vals)))), 3) if vals else None
+    """
+    The geometric mean of some scores, rounded to 3 decimals (None values are skipped).
+    Each value counts as at least `floor`, so one score of 0 makes the mean small but not 0.
+    """
+    kept = []
+    for value in values:
+        if value is not None:
+            kept.append(max(float(value), floor))
+
+    if not kept:
+        return None
+
+    return round(float(np.exp(np.mean(np.log(kept)))), 3)
 
 
-# ------------------------------------------------------------------------------------------------- the 10 ms grid
-def to_grid(curve, frame_sec, n):
-    """A curve of frames frame_sec long ([frames] or [rows, frames]) as n values on the 10 ms grid: each grid frame
-    takes the value of the frame its middle falls in."""
+# ======================================================================================================================
+# The 10 ms grid
+# ======================================================================================================================
+
+def to_grid(curve, frame_sec, n_frames):
+    """
+    Puts a model's curve on the 10 ms grid.
+
+    curve: the model's values, one per frame of `frame_sec` seconds (a 1-D array, or 2-D: one row per speaker).
+    Returns n_frames values: each 10 ms frame takes the value of the model frame that its middle falls in.
+    """
     curve = np.asarray(curve, dtype=np.float32)
+
+    # An empty curve: zeros.
     if curve.shape[-1] == 0:
-        return np.zeros(curve.shape[:-1] + (n,), np.float32)
-    idx = np.minimum(((np.arange(n) + 0.5) / RES / frame_sec).astype(int), curve.shape[-1] - 1)
-    return curve[..., idx]
+        return np.zeros(curve.shape[:-1] + (n_frames,), np.float32)
+
+    # The middle of grid frame i is at (i + 0.5) / 100 seconds; that time is in model frame (time / frame_sec).
+    middle_seconds = (np.arange(n_frames) + 0.5) / FRAMES_PER_SECOND
+    model_frame = (middle_seconds / frame_sec).astype(int)
+
+    # Never past the model's last frame.
+    model_frame = np.minimum(model_frame, curve.shape[-1] - 1)
+
+    return curve[..., model_frame]
 
 
 def runs(mask):
-    """[(start, end), ...]: every run of True in a 1-D boolean array (end exclusive)."""
-    d = np.diff(np.r_[0, np.asarray(mask, dtype=np.int8), 0])
-    return list(zip(np.flatnonzero(d == 1).tolist(), np.flatnonzero(d == -1).tolist()))
+    """
+    Every run of True in a list of True / False values, as [(start, end), ...] with `end` not included.
+    Example: [False, True, True, False, True] -> [(1, 3), (4, 5)]
+    """
+    values = np.asarray(mask, dtype=np.int8)
+
+    # Put a 0 before and after, then look where the value goes up (a run starts) and down (a run ends).
+    padded = np.concatenate([[0], values, [0]])
+    steps = np.diff(padded)
+
+    starts = np.flatnonzero(steps == 1).tolist()
+    ends = np.flatnonzero(steps == -1).tolist()
+
+    return list(zip(starts, ends))
 
 
 def read_rttm(path):
-    """[(start, end, speaker), ...] sorted by start."""
-    out = []
+    """
+    Reads an RTTM file (the diarization's list of speaker turns).
+    Returns [(start_seconds, end_seconds, speaker), ...] sorted by start.
+    """
+    turns = []
+
     for line in Path(path).read_text().splitlines():
-        p = line.split()
-        if len(p) >= 8 and p[0] == "SPEAKER":
-            s = float(p[3])
-            out.append((s, s + float(p[4]), p[7]))
-    return sorted(out)
+        parts = line.split()
+
+        # A turn line looks like: SPEAKER <file> 1 <start> <duration> <NA> <NA> <speaker> <NA> <NA>
+        if len(parts) >= 8 and parts[0] == "SPEAKER":
+            start = float(parts[3])
+            duration = float(parts[4])
+            speaker = parts[7]
+            turns.append((start, start + duration, speaker))
+
+    return sorted(turns)
 
 
 def write_rttm(turns, file_id, path):
+    """Writes speaker turns [(start_seconds, end_seconds, speaker), ...] as an RTTM file."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text("".join(f"SPEAKER {file_id} 1 {s:.3f} {e - s:.3f} <NA> <NA> {spk} <NA> <NA>\n"
-                           for s, e, spk in turns))
-    os.replace(tmp, path)
+
+    lines = []
+    for start, end, speaker in turns:
+        lines.append(f"SPEAKER {file_id} 1 {start:.3f} {end - start:.3f} <NA> <NA> {speaker} <NA> <NA>\n")
+
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text("".join(lines))
+    os.replace(temporary, path)

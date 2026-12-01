@@ -1,14 +1,21 @@
-"""02: who speaks when, by Nemotron 3 Diarization, on 01's denoised recording (C.DIAR_ON_CLEAN; else the original),
-as a 16 kHz copy, as the model needs. Without the music of a drama it finds more of the speech (002: 83% of SAVA's
-speech instead of 75%) and more of the quick exchanges between two people.
-
-Per recording, in C.DIAR_DIR:
-  <name>.rttm        the speaker turns (start, duration, speaker_k), after NeMo's own post-processing
-  <name>.probs.npz   probs [speakers, frames]: the model's probability that each speaker talks in each frame,
-                     frame_sec (as NeMo returns them: 10 ms), speakers ["speaker_0", ...] in the order of the rows,
-                     audio ("clean" or "original": what the model heard)
-04 labels the speech with them and uses the probabilities as the diarization score of every chunk.
 """
+02: who speaks when, by NVIDIA Nemotron 3 Diarization.
+
+It listens to step 01's denoised recording (config.DIAR_ON_CLEAN; otherwise the original), as a 16 kHz copy because the
+model needs 16 kHz. Without the music of a drama it finds more of the speech (in 002: 83% of the speech instead of 75%)
+and more of the quick exchanges between two people.
+
+What it writes for every recording, in config.DIAR_DIR:
+
+    <name>.rttm         the speaker turns (start, duration, speaker_k), after NeMo's own clean-up
+    <name>.probs.npz    probs      [speakers, frames]: the probability that each speaker talks in each frame
+                        frame_sec  the length of a frame (NeMo gives 10 ms)
+                        speakers   ["speaker_0", ...], in the order of the rows of probs
+                        audio      "clean" or "original": what the model heard
+
+Step 04 uses these to label the speech, and the probabilities as the diarization score of every chunk.
+"""
+
 import gc
 import tempfile
 import time
@@ -20,84 +27,143 @@ import soundfile as sf
 from . import common
 
 
-def load_model(C):
+def load_model(config):
+    """Nemotron, on config.DEVICE, with the streaming settings of config.DIAR_STREAMING."""
     import torch
     from nemo.collections.asr.models import SortformerEncLabelModel
-    model = SortformerEncLabelModel.from_pretrained(C.DIAR_MODEL).eval().to(torch.device(C.DEVICE))
-    for k, v in C.DIAR_STREAMING.items():
-        setattr(model.sortformer_modules, k, v)
+
+    model = SortformerEncLabelModel.from_pretrained(config.DIAR_MODEL)
+    model = model.eval().to(torch.device(config.DEVICE))
+
+    for name, value in config.DIAR_STREAMING.items():
+        setattr(model.sortformer_modules, name, value)
     model.sortformer_modules._check_streaming_parameters()
+
     return model
 
 
-def source(C, path):
-    """The recording Nemotron hears: ("clean", 01's denoised wav) or ("original", path)."""
-    return ("clean", C.CLEAN_DIR / path.name) if C.DIAR_ON_CLEAN else ("original", path)
+def source(config, path):
+    """The recording Nemotron hears: ("clean", step 01's denoised wav) or ("original", the input wav)."""
+    if config.DIAR_ON_CLEAN:
+        return "clean", config.CLEAN_DIR / path.name
+    return "original", path
 
 
-def done(C, path):
-    """True when the RTTM and probabilities of path exist and come from the audio C asks for."""
-    z = C.DIAR_DIR / f"{path.stem}.probs.npz"
-    if not (C.DIAR_DIR / f"{path.stem}.rttm").exists() or not z.exists():
+def done(config, path):
+    """True when the RTTM and the probabilities of this recording exist, made from the audio config asks for."""
+    probs_file = config.DIAR_DIR / f"{path.stem}.probs.npz"
+    rttm_file = config.DIAR_DIR / f"{path.stem}.rttm"
+
+    if not rttm_file.exists() or not probs_file.exists():
         return False
-    with np.load(z) as d:
-        return (str(d["audio"]) if "audio" in d.files else "original") == source(C, path)[0]
+
+    with np.load(probs_file) as saved:
+        # Files from before "audio" was saved were made from the original.
+        if "audio" in saved.files:
+            heard = str(saved["audio"])
+        else:
+            heard = "original"
+
+    return heard == source(config, path)[0]
 
 
 def frame_seconds(model):
-    """Length of one output frame: the model's output subsampling (in 10 ms feature frames) x 10 ms."""
+    """The length of one output frame: the model's output step (in 10 ms feature frames) x 10 ms."""
     factor = getattr(model, "output_subsampling_factor", None) or model.encoder.subsampling_factor
     return factor * 0.01
 
 
 def diarize_one(model, path):
-    """(turns [(start, end, speaker)], probs [speakers, frames], frame_sec) of one recording."""
-    with tempfile.TemporaryDirectory() as tmp:
-        x16 = Path(tmp) / "audio.wav"
-        common.wav16(path, x16)
-        segments, preds = model.diarize(audio=[str(x16)], batch_size=1, include_tensor_outputs=True, verbose=False)
-    turns = sorted((float(s), float(e), spk) for s, e, spk in (line.split() for line in segments[0]))
-    p = preds[0].float().cpu().numpy()
-    probs = p.reshape(-1, p.shape[-1]).T                    # [speakers, frames]
+    """Diarizes one recording. Returns (turns [(start, end, speaker)], probs [speakers, frames], frame_sec)."""
+    with tempfile.TemporaryDirectory() as folder:
+        audio_16k = Path(folder) / "audio.wav"
+        common.wav16(path, audio_16k)
+
+        segments, predictions = model.diarize(audio=[str(audio_16k)], batch_size=1, include_tensor_outputs=True,
+                                              verbose=False)
+
+    # Every segment is a line "start end speaker".
+    turns = []
+    for line in segments[0]:
+        start, end, speaker = line.split()
+        turns.append((float(start), float(end), speaker))
+    turns.sort()
+
+    # The probabilities come as [frames, speakers]; we keep them as [speakers, frames].
+    predicted = predictions[0].float().cpu().numpy()
+    probs = predicted.reshape(-1, predicted.shape[-1]).T
+
     return turns, probs, frame_seconds(model)
 
 
 def stats(turns, probs, frame_sec, threshold):
-    speakers = sorted({k for *_, k in turns})
-    active = probs >= threshold
-    lines = [f"{len(speakers)} speakers, speech {active.any(0).sum() * frame_sec / 60:.1f} min, "
-             f"overlap {(active.sum(0) >= 2).sum() * frame_sec / 60:.1f} min"]
-    for spk in speakers:
-        sec = sum(e - s for s, e, k in turns if k == spk)
-        lines.append(f"    {spk}: {sec / 60:5.1f} min in {sum(k == spk for *_, k in turns)} turns")
+    """A few lines about one recording's diarization: speakers, minutes of speech and overlap, turns per speaker."""
+    speakers = sorted({speaker for _, _, speaker in turns})
+    talking = probs >= threshold
+
+    speech_minutes = talking.any(0).sum() * frame_sec / 60
+    overlap_minutes = (talking.sum(0) >= 2).sum() * frame_sec / 60
+    lines = [f"{len(speakers)} speakers, speech {speech_minutes:.1f} min, overlap {overlap_minutes:.1f} min"]
+
+    for speaker in speakers:
+        seconds = sum(end - start for start, end, who in turns if who == speaker)
+        n_turns = sum(1 for _, _, who in turns if who == speaker)
+        lines.append(f"    {speaker}: {seconds / 60:5.1f} min in {n_turns} turns")
+
     return "\n".join(lines)
 
 
-def run(C, recs):
-    """Diarizes every recording of recs ({"001": path}) that has no RTTM yet, or one made from the other audio
-    (all of them with C.FORCE)."""
+def run(config, recs):
+    """
+    Diarizes every recording of recs ({"001": path, ...}) that has no RTTM yet, or one made from the other audio
+    (all of them with config.FORCE).
+    """
     import torch
-    C.DIAR_DIR.mkdir(parents=True, exist_ok=True)
-    missing = [p.name for p in recs.values() if C.DIAR_ON_CLEAN and not (C.CLEAN_DIR / p.name).exists()]
-    assert not missing, f"no denoised recording for {missing}: run 01_denoise first (or set DIAR_ON_CLEAN = False)"
-    todo = {num: p for num, p in recs.items() if C.FORCE or not done(C, p)}
-    print(f"{len(recs) - len(todo)} recordings diarized before, {len(todo)} to go ({source(C, next(iter(recs.values())))[0]} audio)")
-    if not todo:
+
+    config.DIAR_DIR.mkdir(parents=True, exist_ok=True)
+
+    if config.DIAR_ON_CLEAN:
+        missing = [path.name for path in recs.values() if not (config.CLEAN_DIR / path.name).exists()]
+        assert not missing, f"no denoised recording for {missing}: run 01_denoise first (or set DIAR_ON_CLEAN = False)"
+
+    to_do = {}
+    for number, path in recs.items():
+        if config.FORCE or not done(config, path):
+            to_do[number] = path
+
+    if config.DIAR_ON_CLEAN:
+        heard = "clean"
+    else:
+        heard = "original"
+    print(f"{len(recs) - len(to_do)} recordings diarized before, {len(to_do)} to go ({heard} audio)")
+
+    if not to_do:
         return
-    model = load_model(C)
-    for num, path in todo.items():
-        t0 = time.time()
-        audio, src = source(C, path)
-        turns, probs, frame_sec = diarize_one(model, src)
-        duration = sf.info(str(path)).duration
-        n_spk = probs.shape[0]
-        np.savez_compressed(C.DIAR_DIR / f"{path.stem}.probs.npz", probs=probs.astype(np.float16),
-                            frame_sec=frame_sec, speakers=np.array([f"speaker_{k}" for k in range(n_spk)]),
+
+    model = load_model(config)
+
+    for number, path in to_do.items():
+        started = time.time()
+
+        audio, audio_path = source(config, path)
+        turns, probs, frame_sec = diarize_one(model, audio_path)
+
+        n_speakers = probs.shape[0]
+        np.savez_compressed(config.DIAR_DIR / f"{path.stem}.probs.npz",
+                            probs=probs.astype(np.float16),
+                            frame_sec=frame_sec,
+                            speakers=np.array([f"speaker_{k}" for k in range(n_speakers)]),
                             audio=audio)
-        common.write_rttm(turns, "_".join(path.stem.split()), C.DIAR_DIR / f"{path.stem}.rttm")
-        print(f"{num} {path.name}: {time.time() - t0:.0f} s; {probs.shape[1]} frames of {frame_sec * 1000:.0f} ms "
+
+        file_id = "_".join(path.stem.split())
+        common.write_rttm(turns, file_id, config.DIAR_DIR / f"{path.stem}.rttm")
+
+        duration = sf.info(str(path)).duration
+        print(f"{number} {path.name}: {time.time() - started:.0f} s; {probs.shape[1]} frames of {frame_sec * 1000:.0f} ms "
               f"= {probs.shape[1] * frame_sec / 60:.1f} min (audio {duration / 60:.1f} min)")
-        print("    " + stats(turns, probs, frame_sec, C.DIAR_THRESHOLD))
+        print("    " + stats(turns, probs, frame_sec, config.DIAR_THRESHOLD))
+
+    # Free the GPU memory.
     del model
     gc.collect()
     torch.cuda.empty_cache()

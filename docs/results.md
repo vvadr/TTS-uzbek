@@ -131,3 +131,24 @@ The same two videos, downloaded again as YouTube's Opus at 48 kHz (content up to
   median 0.72 (`unknown` chunks: 0.16-0.18).
 - Time: 02 0.4 min, 04 0.1 min, 05 4.1 min (all 952 by 8201), 06 2.9 min, 07 0.2 min.
 - The first v2 run (1003 chunks) and its code are in `backups/2026-11-30_before_chunk_fix/` on the Spark.
+
+## Clean speech only, strict guardrails (2026-11-30, 15:29-16:12 on the Spark, tmux)
+All of 01-07 from scratch (the earlier outputs had been deleted), with non-speech muted inside the chunks (04) and the
+07 guardrails at their first settings. 01 denoise 35.4 min (001 828 s, 002 1294 s), 02 0.4, 03 0.1, 04 0.1,
+05 4.0 (all 952 by 8201), 06 2.9, 07 0.2 min.
+
+| | chunks | minutes |
+|---|---|---|
+| cut by 04 | 952 | 77.9 |
+| **pass every guardrail: `dataset_train/`** | **283 (train 277, val 6)** | **27.4** |
+| left out (reasons in `dataset_train/excluded.csv`) | 669 | 50.5 |
+
+- Training minutes per speaker: 001_speaker_0 14.4; 002: speaker_5 3.3, speaker_1 2.4, speaker_4 2.1, speaker_2 1.7,
+  speaker_7 1.5, speaker_6 1.0, speaker_3 0.8, speaker_0 0.3. Confidence of the training set: median 0.856.
+- Reasons (chunks; in brackets, chunks with only that reason): voice closer to another speaker 221 (56), vocal burst
+  left in the speech 213 (85), an edge cuts through speech 202 (70), text does not match the audio 188 (13), voice does
+  not match the speaker 151 (9), too short 137 (14), Whisper unsure 116 (2), speaker unknown 88 (22), Nemotron unsure
+  78 (14), no text 77, much noise or music under the speech 54 (5), SAVA unsure 53, two speakers in the transcript 42
+  (10), filler words 15 (3), two speakers at once 15, Whisper loop 1.
+- 001 (the podcast, one speaker) keeps 79 of 225 chunks: the burst and edge guardrails remove most of the rest.
+- The rewritten (beginner) code redid 04-07 from this run's caches: all 953 + 288 files byte-identical.

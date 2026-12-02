@@ -1,5 +1,5 @@
 """
-02: who speaks when, by NVIDIA Nemotron 3 Diarization.
+02: who speaks when, by config.DIARIZER: NVIDIA Nemotron 3 Diarization ("nemotron") or DiariZen ("diarizen").
 
 It listens to step 01's denoised recording (config.DIAR_ON_CLEAN; otherwise the original), as a 16 kHz copy because the
 model needs 16 kHz. Without the music of a drama it finds more of the speech (in 002: 83% of the speech instead of 75%)
@@ -12,11 +12,16 @@ What it writes for every recording, in config.DIAR_DIR:
                         frame_sec  the length of a frame (NeMo gives 10 ms)
                         speakers   ["speaker_0", ...], in the order of the rows of probs
                         audio      "clean" or "original": what the model heard
+                        diarizer   "nemotron" or "diarizen": who made it
+
+DiariZen gives turns, not probabilities: with it, probs is 1 where its turns have a speaker talking and 0 elsewhere, on
+the same 10 ms grid, and its speakers are named speaker_0, speaker_1, ... in the order they first talk.
 
 Step 04 uses these to label the speech, and the probabilities as the diarization score of every chunk.
 """
 
 import gc
+import math
 import tempfile
 import time
 from pathlib import Path
@@ -64,7 +69,13 @@ def done(config, path):
         else:
             heard = "original"
 
-    return heard == source(config, path)[0]
+        # Files from before "diarizer" was saved were made by Nemotron.
+        if "diarizer" in saved.files:
+            made_by = str(saved["diarizer"])
+        else:
+            made_by = "nemotron"
+
+    return heard == source(config, path)[0] and made_by == config.DIARIZER
 
 
 def frame_seconds(model):
@@ -94,6 +105,37 @@ def diarize_one(model, path):
     probs = predicted.reshape(-1, predicted.shape[-1]).T
 
     return turns, probs, frame_seconds(model)
+
+
+def diarizen_one(model, path):
+    """
+    Diarizes one recording with DiariZen. Returns (turns, probs, frame_sec) in the same form as diarize_one():
+    probs is 1 where DiariZen's turns have a speaker talking and 0 elsewhere, on a 10 ms grid.
+    """
+    from . import diarizen
+
+    with tempfile.TemporaryDirectory() as folder:
+        diarizen_turns = diarizen.diarize_file(model, path, folder)
+
+    # DiariZen's own speaker numbers can have gaps (0, 2, 3): name them speaker_0, speaker_1, ... in the order they
+    # first talk.
+    speaker_names = []
+    for start, end, speaker in diarizen_turns:
+        if speaker not in speaker_names:
+            speaker_names.append(speaker)
+
+    # 1 where a speaker talks, 0 elsewhere, every 10 ms.
+    frame_sec = 0.01
+    n_frames = int(math.ceil(sf.info(str(path)).duration / frame_sec))
+    probs = np.zeros((len(speaker_names), n_frames), dtype=np.float32)
+
+    turns = []
+    for start, end, speaker in diarizen_turns:
+        row = speaker_names.index(speaker)
+        probs[row, int(round(start / frame_sec)):int(round(end / frame_sec))] = 1.0
+        turns.append((start, end, f"speaker_{row}"))
+
+    return turns, probs, frame_sec
 
 
 def stats(turns, probs, frame_sec, threshold):
@@ -135,25 +177,36 @@ def run(config, recs):
         heard = "clean"
     else:
         heard = "original"
-    print(f"{len(recs) - len(to_do)} recordings diarized before, {len(to_do)} to go ({heard} audio)")
+    print(f"{common.diarizer_name(config)}: {len(recs) - len(to_do)} recordings diarized before, "
+          f"{len(to_do)} to go ({heard} audio)")
 
     if not to_do:
         return
 
-    model = load_model(config)
+    # The model of config.DIARIZER.
+    if config.DIARIZER == "diarizen":
+        from . import diarizen
+        model = diarizen.load_model(config)
+        print(f"DiariZen on the {diarizen.device_name()}")
+    else:
+        model = load_model(config)
 
     for number, path in to_do.items():
         started = time.time()
 
         audio, audio_path = source(config, path)
-        turns, probs, frame_sec = diarize_one(model, audio_path)
+        if config.DIARIZER == "diarizen":
+            turns, probs, frame_sec = diarizen_one(model, audio_path)
+        else:
+            turns, probs, frame_sec = diarize_one(model, audio_path)
 
         n_speakers = probs.shape[0]
         np.savez_compressed(config.DIAR_DIR / f"{path.stem}.probs.npz",
                             probs=probs.astype(np.float16),
                             frame_sec=frame_sec,
                             speakers=np.array([f"speaker_{k}" for k in range(n_speakers)]),
-                            audio=audio)
+                            audio=audio,
+                            diarizer=config.DIARIZER)
 
         file_id = "_".join(path.stem.split())
         common.write_rttm(turns, file_id, config.DIAR_DIR / f"{path.stem}.rttm")

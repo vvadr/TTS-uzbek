@@ -32,6 +32,39 @@ uv pip install --python .venv-nemo/bin/python pyloudnorm dover-lap
 - NeMo needs Python ≥ 3.12, so it can't go into `.venv-denoise` (a dry run proved that). The commit is the same as the Mac's `pyproject.toml`.
 - This env also runs MMS (transformers 5.x), TitaNet, `torchaudio.functional.forced_align`, pyloudnorm and DOVER-Lap.
 
+### `.venv-diarizen` (Python 3.10): notebook 08 (and `test/diarize.ipynb` on the Mac)
+DiariZen pins torch 2.1.1, numpy 1.26.4 and ships its own pyannote-audio 3.1.1, which clash with the other venvs.
+
+**On the Spark it runs on the GPU** (since 2026-12-01, 0.35 s per chunk) with **torch 2.8.0+cu129 + torchaudio 2.8.0**:
+- torch 2.1.1 has no GPU build for the Spark; torch 2.7.1+cu128 runs, but its CUDA 12.8 runtime compiler can't build
+  kernels for the GB10 (sm_121), so torchaudio's Kaldi fbank (the voice-fingerprint features) fails on the GPU.
+  CUDA 12.9 can. torch warns that the GB10 (12.1) is newer than its newest target (12.0); it works.
+- No CUDA build of torchaudio exists for aarch64; the plain torchaudio 2.8.0 of the same version works (DiariZen only
+  uses it to read wav files). torchaudio 2.9 removed `torchaudio.load`'s old backend, which pyannote 3.1.1 needs.
+- torch >= 2.6 loads checkpoints with `weights_only=True`; `speaker_check.py` allows exactly the four plain classes
+  pyannote's checkpoint stores (TorchVersion, Specifications, Problem, Resolution) instead of turning that off.
+- Made like the CPU version below, with: `uv pip install --python $PY --extra-index-url https://download.pytorch.org/whl/cu129
+  --index-strategy unsafe-best-match "torch==2.8.0+cu129" "torchaudio==2.8.0" "numpy==1.26.4"` and `-c constraints_gpu.txt`
+  (those three pins) instead of DiariZen's `constraints.txt`. The CPU version is kept as `.venv-diarizen-cpu`.
+
+The first (CPU) version:
+On the Spark torch 2.1.1 has no GPU build, so it runs on the CPU: about 5 s per 16 s window (under a second on the
+Mac). Its oneDNN can't do a matrix product with an output of size 1 on the Spark's ARM CPU ("could not create a primitive
+descriptor for a matmul primitive"); `tts_data/speaker_check.py` sets `TORCH_MKLDNN_MATMUL_MIN_DIM=2` so those go to
+OpenBLAS (`torch.backends.mkldnn.enabled = False` does not help). Made on 2026-12-01 with:
+```
+cd ~/projects && git clone https://github.com/BUTSpeechFIT/DiariZen.git && cd DiariZen
+uv venv --python 3.10 ~/projects/tts/.venv-diarizen
+PY=~/projects/tts/.venv-diarizen/bin/python
+uv pip install --python $PY torch==2.1.1 torchaudio==2.1.1 numpy==1.26.4
+grep -v -E "^(onnxruntime-gpu|jupyterlab|pre-commit)" requirements.txt > requirements_spark.txt   # not needed to run it
+uv pip install --python $PY -r requirements_spark.txt -c constraints.txt
+uv pip install --python $PY -e . && uv pip install --python $PY -e ./pyannote-audio -c constraints.txt
+uv pip install --python $PY ipykernel -c constraints.txt                                          # for VS Code
+```
+- Models (downloaded on first use, no login): `BUT-FIT/diarizen-wavlm-large-s80-md` (278 MB, **CC BY-NC 4.0**: research only) and `pyannote/wespeaker-voxceleb-resnet34-LM` (27 MB).
+- DiariZen imports matplotlib: a notebook kernel's `MPLBACKEND` (inline backend) makes it fail, so `tts_data/speaker_check.py` sets `MPLBACKEND=agg` first.
+
 ### VS Code
 VS Code finds both venvs: Select Kernel → Python Environments. Each notebook's metadata names its kernel. When a script has rewritten a notebook (`run_notebook.py --save`), reload it with "File: Revert File" before you edit it, so you don't save the old copy over it.
 

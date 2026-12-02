@@ -1,0 +1,733 @@
+chunks/001_0002_speaker_0.wav|deysiz, o'tib ketganday bo'ladi. Yana gapiraverasiz, bir pastdan keyin yana nimadir kelib|001_speaker_0
+chunks/001_0003_speaker_0.wav|Balg'amga o'xshagan narsa tiqiladi. Kimda bo'ladi shunaqa holat? XXI asrning narkomaniyasi-da bu. Bu giyohvandlik, asr vabosi deydi-yu. Notiqning nutq apparati joyida toza bo'lishi kerak. Insonning o'ziga bo'lgan ishonchi, o'ziga bo'lgan ishonchdan boshlanadi.|001_speaker_0
+chunks/001_0005_speaker_0.wav|Xo'p, kayfiyatinglar yaxshimi? Yana ham yaxshiroq eshitilishni boshladim. Xo'p.|001_speaker_0
+chunks/001_0006_speaker_0.wav|Edu Masterda yig'ilganlar faqat Millat Umidi va Kembrij universiteti talabalarimi?|001_speaker_0
+chunks/001_0007_speaker_0.wav|Kim tashqaridan keldi|001_speaker_0
+chunks/001_0010_speaker_0.wav|Xudo xohlasa, sizlar bilan bir yarim, ikki soat davomida|001_speaker_0
+chunks/001_0011_speaker_0.wav|Notiqlik masalasi haqida gaplashamiz. Qanday qilib ommani boshqarish, nutq orqali ularga ta'sir o'tkazish.|001_speaker_0
+chunks/001_0012_speaker_0.wav|Qanday qilib yoqimli bo'lish, qanday qilib esda qolish haqida gaplashamiz.|001_speaker_0
+chunks/001_0013_speaker_0.wav|Bizni ijtimoiy tarmoqda kuzatib yurganlar bormi ichinglarda?|001_speaker_0
+chunks/001_0015_speaker_0.wav|Yaqindagina ko'rib qoldingiz-u, bir qiziqish uyg'ondi. Nutqiy imkoniyatlaringizni rivojlantirish uchun keldingiz, masala. Bormi shunaqalar?|001_speaker_0
+chunks/001_0018_speaker_0.wav|Masala oddiy. Masala|001_speaker_0
+chunks/001_0019_speaker_0.wav|Nutq qanchalar muhim bugungi kunda?|001_speaker_0
+chunks/001_0021_speaker_0.wav|Va hamma ham uddalay olmaydigan ish go'yoki.|001_speaker_0
+chunks/001_0022_speaker_0.wav|Kimda his-hayajon masalasi qiynaydi?|001_speaker_0
+chunks/001_0025_speaker_0.wav|Kimda tizimlashtirish bilan bog'liq muammo bor?|001_speaker_0
+chunks/001_0026_speaker_0.wav|Bog'dan, tog'dan gapirasiz, o'tlab ketasiz va hokazo, hokazo holatlar, yaxshi.|001_speaker_0
+chunks/001_0027_speaker_0.wav|Kimni ovozi o'ziga yoqmaydi|001_speaker_0
+chunks/001_0028_speaker_0.wav|Kimni ovozi yoqadi o'ziga?|001_speaker_0
+chunks/001_0029_speaker_0.wav|O, yaxshi. Zo'r. Kimni talaffuzida muammosi bor?|001_speaker_0
+chunks/001_0032_speaker_0.wav|Juz'iy muammolar|001_speaker_0
+chunks/001_0033_speaker_0.wav|Asosiy savolni beraman, lekin hamma tan olib javob bergisi kelmaydi o'zi aslida.|001_speaker_0
+chunks/001_0034_speaker_0.wav|Kimni o'ziga bo'lgan ishonchi past|001_speaker_0
+chunks/001_0036_speaker_0.wav|Rivojlanish qachon boshlanadi? Rivojlanish haqiqat tan olinganidan keyin boshlanadi.|001_speaker_0
+chunks/001_0038_speaker_0.wav|U biladi chunki. Men bilaman hammasini.|001_speaker_0
+chunks/001_0040_speaker_0.wav|Kelinglar tan olamiz bugun hamma bemor|001_speaker_0
+chunks/001_0041_speaker_0.wav|Hamma bemor shifo topish uchun keldi. Bugun hech kimni muammosi yoki kasalligini o'rtaga olib chiqib,|001_speaker_0
+chunks/001_0042_speaker_0.wav|Hammani oldida sharmanda qilish uchun yig'ilmadik. Bugun bemorlarni aniqlaymiz va ularga shifo bo'lishi mumkin bo'lgan, malham bo'lishi mumkin bo'lgan insaytlarni beramiz. Uni ishlatasiz, natija olasiz. Savolni qayta beraman. Kimni o'ziga bo'lgan ishonchi past?|001_speaker_0
+chunks/001_0043_speaker_0.wav|Qo'llar ko'tarildi har tugul, lekin pastroq bo'lsa ham ko'tarildi. Boya hamma bundoq yotuvdi-ku.|001_speaker_0
+chunks/001_0044_speaker_0.wav|Mana shu asosiy savol o'zi|001_speaker_0
+chunks/001_0045_speaker_0.wav|Hamma narsa mana shu nuqtada birlashadi|001_speaker_0
+chunks/001_0046_speaker_0.wav|Hamma narsa aynan shu nuqtada birlashadi. Insonning ishonchi bor ekan, u ommaga ta'sir o'tkaza oladi. Chunki har qanday ishni ortida o'ziga bo'lgan ishonch yotadi.|001_speaker_0
+chunks/001_0048_speaker_0.wav|O'zim haqimda qisqacha to'xtalib o'taman. Najot Nur Ahmad o'g'li, mutaxassisligim bo'yicha xalqaro jurnalistman.|001_speaker_0
+chunks/001_0049_speaker_0.wav|Ikki ming bir yilda taxminan kirib kelganman media olamiga. Yigirma besh yil bo'ladi mana.|001_speaker_0
+chunks/001_0051_speaker_0.wav|Ikki ming birinchi yilda bormi?|001_speaker_0
+chunks/001_0053_speaker_0.wav|Xo'p, ikki ming bir yildan oldin tug'ilganlar, necha kishimiz?|001_speaker_0
+chunks/001_0054_speaker_0.wav|taxminan besh-olti kishi ekan. Inshaalloh. Yaxshi.|001_speaker_0
+chunks/001_0055_speaker_0.wav|Ikki ming uch yildan ikki ming to'qqiz yillargacha O'zbekiston Davlat Jahon Tillari Universiteti Xalqaro Jurnalistika fakultetida ham bakalavriat, ham magistratura bosqichlarida tahsil oldim.|001_speaker_0
+chunks/001_0056_speaker_0.wav|Asosiy mehnat faoliyatim Milliy teleradiokompaniya Yoshlar kanalida ikki ming besh yilda boshlangan. Ikki ming besh yildan ikki ming o'n to'rt yilgacha faoliyat olib borganman.|001_speaker_0
+chunks/001_0057_speaker_0.wav|Katta avlod vakillari eslashsa kerak. Assalomu alaykum, efirda Davr informatsion dasturi studiyada Najot Nur deb chiqardik. Bilmadim, balki o'sha hali bog'cha yoshida bo'lganmisiz? Bilmadim. Ikki ming o'n to'rt yildan keyin ishlamadim televideniyada.|001_speaker_0
+chunks/001_0058_speaker_0.wav|Ikki ming o'n besh o'n olti yillarda Prezident akademiyasi huzuridagi multimedia markazi boshlig'i lavozimida ishladim, ikki yil davomida. Milliy teleradiokompaniyada ham Yoshlar telekanali.|001_speaker_0
+chunks/001_0059_speaker_0.wav|dunyo bo'ylab telekanali va markaziy apparatda turli lavozimlarda ishladim. Asosiy faoliyatim o'sha nutq, talaffuz, ovoz, ana shu narsalar ichida o'tdi.|001_speaker_0
+chunks/001_0060_speaker_0.wav|O'zi aslida buni tarixi uzoq, uzoqqa borib taqaladi. Ya'ni bundan taxminan o'ttiz yetti yillar oldinga borib taqaladi.|001_speaker_0
+chunks/001_0061_speaker_0.wav|Otam ham ayni shu soha vakili.|001_speaker_0
+chunks/001_0062_speaker_0.wav|Otamni yonlarida tasvirga olish ishlarida, montaj jarayonlarida birga bo'lib-bo'lib televideniyaga bo'lgan muhabbat paydo bo'lgan bo'lsa kerak deb o'ylayman. Ya'ni muhit natijasida.|001_speaker_0
+chunks/001_0065_speaker_0.wav|Va o'sha muhit meni bolalik qalbimda|001_speaker_0
+chunks/001_0067_speaker_0.wav|Ular ham boshqacha, rasmiy uslubda bashang kiyingan, o'zlarini bir boshqacha tutishardi. Chunki otam turli yo'nalishda ko'rsatuvlarni olib borganlar. Va birinchi ustozim ham otam.|001_speaker_0
+chunks/001_0068_speaker_0.wav|Kim bor Xorazmda|001_speaker_0
+chunks/001_0070_speaker_0.wav|Asli Xivadanman.|001_speaker_0
+chunks/001_0071_speaker_0.wav|O'zim aytmagunimcha,|001_speaker_0
+chunks/001_0072_speaker_0.wav|Uni hech kim bilmagan shu paytgacha.|001_speaker_0
+chunks/001_0073_speaker_0.wav|Ammo taqdir nasibamiz, nasibamiz shu yerda ekan. Ikki ming uch yil, yigirma uch yildan beri mana Toshkentdamiz. Faoliyat olib boryapmiz.|001_speaker_0
+chunks/001_0074_speaker_0.wav|O'n oltinchi yildan beri xususiy sektordaman.|001_speaker_0
+chunks/001_0076_speaker_0.wav|Ba'zilar topadi. Ba'zilar ana shu muammoni ichida qolib ketadi. Ikki ming o'n yillarga kelganda taxminan bu savolni o'zimga berishni boshlagandim. Menda nima qolyapti o'zi? Yigirma besh yashar bolaman.|001_speaker_0
+chunks/001_0077_speaker_0.wav|Atrofdagilar uchun qanchalar foydali insonman degan savolga javob izlashni boshladim|001_speaker_0
+chunks/001_0078_speaker_0.wav|Va har besh yilda bu savolni o'zimga beraman.|001_speaker_0
+chunks/001_0079_speaker_0.wav|Ikki ming o'n yilda bu savolni o'zimga berarkanman. Ikki yil ichida|001_speaker_0
+chunks/001_0080_speaker_0.wav|O'sha paytda O'zbekistonda ilk teleradioboshlovchilarni tayyorlash mahorat maktabiga asos solishimga sabab bo'lgan bu savol.|001_speaker_0
+chunks/001_0085_speaker_0.wav|Ko'tarildi-da shu yigit.|001_speaker_0
+chunks/001_0086_speaker_0.wav|O'zbekiston yigirma to'rt telekanalida boshlovchi bo'lib ishlagan, hozir ham ishlab keladi. O'zbekiston davlat siyosati, davlat rahbari faoliyatiga oid yangiliklarni, xabarlarni ommaga uzatish bilan|001_speaker_0
+chunks/001_0087_speaker_0.wav|shug'ullanardi, shu jarayonda ishtirok etardi. Oxirgi bir yil ichida o'zi ijtimoiy-madaniy mavzularni olib chiqishni boshladi. Tilimizga oid masalalarni olib chiqishni boshladi. Islombek Qoraboyev, adashmasam, yetti yuz mingdan ortiq inson.|001_speaker_0
+chunks/001_0089_speaker_0.wav|Va ular ko'pchilikni tashkil etadi|001_speaker_0
+chunks/001_0090_speaker_0.wav|Ikki ming o'n besh yilga keldi vaqt. Ikki ming o'n besh yilda yana mendan nima qolyapti degan savolni o'zimga berdim va bu o'zbek tilidagi ilk audio kitoblar to'plami, audionoma ilovasini yaratilishiga, loyihasini dunyoga kelishiga sabab bo'ldi.|001_speaker_0
+chunks/001_0091_speaker_0.wav|Ikki ming o'n to'qqiz yilning oxirida loyihani ishga tushirdik. Pandemiyadan oldin bo'layotgan holat. Loyiha yurmadi.|001_speaker_0
+chunks/001_0092_speaker_0.wav|Garchi ellik ming dollar atrofida pul sarflandi unga|001_speaker_0
+chunks/001_0093_speaker_0.wav|Va o'ttiz besh kishi ishladi. Lekin loyiha yurmadi. Nimaga? Chunki u paytlari odamlar deyarli kitob o'qimasdi.|001_speaker_0
+chunks/001_0094_speaker_0.wav|Kim ichinglardan bir oyda bitta kitob o'qiydi?|001_speaker_0
+chunks/001_0095_speaker_0.wav|Yaxshi. Kim ikkita kitob o'qiydi?|001_speaker_0
+chunks/001_0096_speaker_0.wav|Kim uchta kitob o'qiydi?|001_speaker_0
+chunks/001_0100_speaker_0.wav|Yettita|001_speaker_0
+chunks/001_0102_speaker_0.wav|To'qqizta|001_speaker_0
+chunks/001_0103_speaker_0.wav|O'n ta|001_speaker_0
+chunks/001_0106_speaker_0.wav|Bitta joyga borganimizda, qo'li o'n besh taga yetdi ham tushmayapti-da.|001_speaker_0
+chunks/001_0107_speaker_0.wav|Men aytdim, tomir tortishib qolmadimi mabodo desam, yo'q deb tirjayib turibdilar. Nima ish qilasiz o'zi desam, kutubxonachiman deydi.|001_speaker_0
+chunks/001_0108_speaker_0.wav|Siz kutubxonachimassiz-a?|001_speaker_0
+chunks/001_0109_speaker_0.wav|Qarang, mana sho'ng'ib ketdilar telefonlariga.|001_speaker_0
+chunks/001_0111_speaker_0.wav|Zo'r. Yaxshi. Ko'p kitob o'qishni yo'lini bildinglar. Mana, oldin kutubxonada ishlarkansizlar. Mana, ikkinchi marta men Isbotini ko'ryapman.|001_speaker_0
+chunks/001_0117_speaker_0.wav|Oxirida|001_speaker_0
+chunks/001_0118_speaker_0.wav|Shunday bir g'oya keldi va o'sha g'oya sababidan bugun qarshinglarda turibman. Ya'ni Prezident akademiyasida ishlagan paytimda, teleradioboshlovchilik yo'nalishidagi mutaxassislarni tayyorlash, kastinglarga tayyorlash barobarida|001_speaker_0
+chunks/001_0119_speaker_0.wav|davlat tizimida ishlaydigan xodimlarni, rahbarlarni nutqini rivojlantirish ustida ham ishlaganman. Ya'ni o'zlaridan yuqori lavozimli insonlarni oldida qanday hisobot beradi, qanday chiqishlar qilish kerak, kabi savollarga.|001_speaker_0
+chunks/001_0120_speaker_0.wav|Javob izlardik va amaliyot bo'lardi o'ziga xos. Shu tajribani natijasida bir g'oya paydo bo'ldiki,|001_speaker_0
+chunks/001_0121_speaker_0.wav|Notiqlik yo'nalishida ham bir maktabga asos solsak.|001_speaker_0
+chunks/001_0123_speaker_0.wav|Mana shu o'tgan besh yarim yil davomida olti mingdan ortiq inson tahsil oldi, oflayn va onlayn yo'nalishda, notiqlik yo'nalishida. Ular ichida yurtimiz siyosat olami, din olami, biznes olami, tadbirkorlik olami, tibbiyot olami, media olami, blogerlar olami.|001_speaker_0
+chunks/001_0124_speaker_0.wav|Xullas, juda ko'p yo'nalishdagi insonlar tahsil olishdi. Endi bugungi darsimizdan siz ham maqsad qo'yasiz.|001_speaker_0
+chunks/001_0125_speaker_0.wav|Bizlarni maqsadimiz ayon. Odamlarni foydali insonga aylantirish. Chunki har qanday mutaxassis o'zini mutaxassisi ekanligini nutqi bilan bildira oladi. Intervyudan talaba nimaga o'ta olmaydi?|001_speaker_0
+chunks/001_0126_speaker_0.wav|U o'qidi to'rt yil. To'g'rimi? Lekin|001_speaker_0
+chunks/001_0127_speaker_0.wav|O'zini taqdim qila olmasligining sababi nimada? Qisqa hayajon. Talaffuzdagi muammolar. O'ziga bo'lgan ishonchni pastligi va tizimlashtirishdagi muammolar va hokazo, hokazo. Bugun ayni shu muammolarni qanday to'g'rilash haqida gaplashamiz siz bilan.|001_speaker_0
+chunks/001_0128_speaker_0.wav|Xo'p. Ichki hayajonni yengish va notiqlikka birinchi qadam deb nomlashibdi bugungi mavzuyimizni. Notiqlikka kirish, hayajonni yengish va fikrlarni tizimlashtirish. Undan tashqari yana mashqlar ham bo'ladi. Qanday qilib ovozni jarangdor qilsa bo'ladi?|001_speaker_0
+chunks/001_0129_speaker_2.wav|Uch million dollar grantlar, yuzdan ortiq top universitetlar, o'n besh plyus davlatda ta'lim. Bu o'quvchilar qayerda tahsil oladi deb o'ylaysiz?|001_speaker_2
+chunks/001_0130_speaker_2.wav|Albatta, Millat Umidi maktabida. Bizning o'quvchilar top yigirma, ellik va yuz talik universitetlardan taklif olishgan va dunyoda yuzdan ortiq nufuzli universitetlarga qabul qilinishgan.|001_speaker_2
+chunks/001_0131_speaker_2.wav|Bugungi kungacha grantlar bir yuz ellik million dollardan oshgan. MIT, Keyes, universitet of Edinburg, Wonderbild, universitet of Gonkong, Carnegie Mellon universitet.|001_speaker_2
+chunks/001_0132_speaker_2.wav|Konstruktor universiteti.|001_speaker_2
+chunks/001_0133_speaker_2.wav|Bu ro'yxatni soatlab davom ettirsa bo'ladi. IELTS o'rtacha yetti, SAT ming uch yuz qirq, SAT eng yuqori natija ming besh yuz yetmish, IELTS sakkiz yarim. Bu biz uchun yakuniy natija emas, balki boshlanishi. Bizning o'quvchilarimiz dunyo maydonlarida bellashadi.|001_speaker_2
+chunks/001_0134_speaker_2.wav|Airen va Neo Science olimpiadalari. Shuningdek, Amu, Sasmu, Siamu va Ekspert STEM olimpiadalaridan oltin medallar.|001_speaker_2
+chunks/001_0136_speaker_2.wav|yanada yangi avlod uchun yangi imkoniyatlarni yaratadi. Millat umidi maktabining yangi filiali ochilmoqda.|001_speaker_2
+chunks/001_0137_speaker_2.wav|Birinchi sinfdan o'n birinchi sinfgacha bo'lgan o'quvchilar Cambridge curriculum asosida ta'lim olishadi. Biz nafaqat sifatli ta'lim, o'quvchilarimiz yanada rivojlanishi uchun barcha sharoitlarni yaratmoqdamiz. Eshiklar ochilishiga oz qoldik. Keyingi yuksak natijalar egasi aynan sizning farzandingiz bo'lishi mumkin. Hoziroq biz bilan bog'laning.|001_speaker_2
+chunks/001_0140_speaker_0.wav|Keyin yana xarajat harakat ham nolga teng degan gapni eshitganman. Lekin sizlarda bugun xarajat yo'q. Faqat vaqtinglarni xarajat qilyapsizlar.|001_speaker_0
+chunks/001_0141_speaker_0.wav|Moddiy xarajat yo'q boshqa.|001_speaker_0
+chunks/001_0142_speaker_0.wav|Qani o'tirib olinglar|001_speaker_0
+chunks/001_0145_speaker_0.wav|Yana turdosh boshqa maqsadlar ham bor. Balki men aytganimdan ziyoda yoki umuman o'xshamagan, original bir maqsadni qo'yarsiz o'z oldingizga. Xo'p. Maqsad qo'ydikmi?|001_speaker_0
+chunks/001_0146_speaker_0.wav|Kim hech kimnikiga o'xshamagan original maqsad qo'ydi? Ko'pchilik mana shu universitetgacha bo'lgan davrni yoki o'sha graduationgacha, diplom ishigacha bo'lgan davrni ichida yuradi. Undan u yog'iga maqsadi yo'q ko'p insonni.|001_speaker_0
+chunks/001_0147_speaker_0.wav|Biz uch yillik, besh yillik, o'n yillik, yigirma yillik, umrlik reja qilishimiz kerak. Har qanday rivojlanishni ortida nima yotadi?|001_speaker_0
+chunks/001_0148_speaker_0.wav|Mukammal reja yotadi. Har qanday rivojlangan davlat, har qanday rivojlangan kompaniyani ortida mukammal reja bor va o'sha rejaga amal bor keyin.|001_speaker_0
+chunks/001_0149_speaker_0.wav|Inshaalloh yaxshi bo'ladi hammasi. Yana kim original maqsad qo'ydi?|001_speaker_0
+chunks/001_0150_speaker_3.wav|Assalomu alaykum, Stas.|001_speaker_3
+chunks/001_0152_speaker_3.wav|Inshaalloh ta'ala amalga oshirishda faoliyat olib borish. Albatta, ayollar jamoasini ergashtiruvchisi o'laroq tayyorlanish.|001_speaker_3
+chunks/001_0153_speaker_0.wav|Zo'r. Inshaalloh gaplashamiz siz bilan. O'zingiz tanishtirmadingiz lekin?|001_speaker_0
+chunks/001_0156_speaker_3.wav|Samarqandlikman.|001_speaker_3
+chunks/001_0157_speaker_0.wav|Qayerda o'qiysiz|001_speaker_0
+chunks/001_0163_speaker_0.wav|Maqsad nima o'zi? Sizlar bilan kommunikatsiyaga kirishish, o'rtoqlar.|001_speaker_0
+chunks/001_0169_speaker_0.wav|Yaxshi. Zo'r.|001_speaker_0
+chunks/001_0170_speaker_0.wav|Mashalloh, million kishilik auditoriyani endi yig'ishni tasavvur qilinglar endi bitta joyga.|001_speaker_0
+chunks/001_0171_speaker_0.wav|Qandoq yig'moqchisiz?|001_speaker_0
+chunks/001_0176_speaker_0.wav|Yaxshi. Tasavvur imkoniyatingiz|001_speaker_0
+chunks/001_0177_speaker_0.wav|jismoniy imkoniyatlaringizni oshib o'tish kerak-da. Ana shunda amalga oshadi. Ya'ni ba'zilar uchun fantastika tuyuladi bu narsa. Lekin inson ishongan narsasiga erishadi. Buni bundan uch yarim ming yil oldin Konfutsiy aytgan.|001_speaker_0
+chunks/001_0178_speaker_0.wav|Inson nimaga ishonsa, shunga erishadi.|001_speaker_0
+chunks/001_0179_speaker_0.wav|Lekin qo'rqqaning oldingga keladi degan gap bor. Eshitganmisizlar?|001_speaker_0
+chunks/001_0180_speaker_0.wav|Nimaga shunaqa bo'ladi|001_speaker_0
+chunks/001_0181_speaker_3.wav|Biz qo'rquvlar haqida ko'p o'ylarkanmiz, qo'rquvlarga yengilamiz. Qo'rquvlar ro'yobimizga aylanadi. Maqsadlarga yetishish haqida va ularning ro'yobi haqida ko'proq o'ylarkanmiz, ularning ro'yobi bizga beriladi.|001_speaker_3
+chunks/001_0182_speaker_0.wav|Yaxshi. Yaqin keldingiz, yaqin bo'ldi. Qur'onda oyat bor. Alloh taolo aytadi, biz sizni qo'rquvlaringiz bilan sinaymiz. Qo'rqitib emas, qo'rquv bilan emas, seni o'zingni qo'rquving bilan. Ya'ni qo'rqqaning oldingga kelishini asl sababi shu asli.|001_speaker_0
+chunks/001_0183_speaker_0.wav|Endi bu nima degani? Qo'rquvlaring bilan sinalasan, ishonchlaring bilan siylanasan. Shu qiz bir millionta insonni oldida nutq qilishni xayol qilyaptimi? Ishonyapti u shu narsaga va inshaalloh shunaqa bo'ladi.|001_speaker_0
+chunks/001_0184_speaker_0.wav|Kim bor yana original maqsad qo'ygan?|001_speaker_0
+chunks/001_0185_speaker_0.wav|Hech kimnikiga o'xshamagan-a?|001_speaker_0
+chunks/001_0186_speaker_6.wav|Endi bilmadim qanchalik original.|001_speaker_6
+chunks/001_0190_speaker_6.wav|Oilaviy biznesni dadamni qo'llaridan olayotgan inson sifatida.|001_speaker_6
+chunks/001_0191_speaker_6.wav|Dadamni oldilarida maqsad va rejalarimni bemalol va hech qanday his-hayajonsiz, o'zimga ishongan holatda prezentatsiya qilib, ularni ishontira olish.|001_speaker_6
+chunks/001_0195_speaker_0.wav|Otani yoniga kirish, ya'ni avloddan avlodga o'tib kelayotgan biznesmi bu shunda?|001_speaker_0
+chunks/001_0196_speaker_0.wav|O'sha qo'ldan olish deb negativ ishlatmaylik, ya'ni qo'ldan olish falon kasb meni ishimni qo'limdan olib qo'ydi deydi. Bu negativ ma'noda ishlatiladi-da. Ha, ya'ni oilaviy biznesimizni otamdan qabul qilib olayotgan inson sifatida desangiz bo'ladi. Qanday erishasiz bunga otani o'zi bilan?|001_speaker_0
+chunks/001_0197_speaker_0.wav|Otani duosi bilan bo'ladi|001_speaker_0
+chunks/001_0198_speaker_0.wav|Otani ijozati bilan bo'ladi. Nima bo'lishidan qat'iy nazar, ming bilimingiz otangizdan yuz chandon rivojlanib ketsa ham agar.|001_speaker_0
+chunks/001_0199_speaker_0.wav|Chunki men ko'p insonni ko'rdim, oilaviy biznes avloddan avlodga o'tayotgan paytda, bu yangi bilim bilan keladi. Ota, lekin hali ham qog'oz ruchka bilan, bloknot bilan ishlab yurgan bo'ladi. Bu yoqda tizimlashtirish uchun qancha hozir imkoniyat bor, to'g'rimi? Otasi bilan urishib, janjallashib yurganlarni ko'rdim-da.|001_speaker_0
+chunks/001_0200_speaker_0.wav|Lekin o'zini kim ekanligini aniq bilib olganidan keyin, otani pozitsiyasiga ota rolini berganidan keyin,|001_speaker_0
+chunks/001_0201_speaker_0.wav|Joyiga tushib ketganini ko'rdim|001_speaker_0
+chunks/001_0203_speaker_0.wav|Xo'p, agar hammani eshitamiz desak, vaqtimiz yetmaydi, to'g'rimi? Asosiy qismga o'tamiz. Meni maqsadim kommunikatsiyani rivojlantirish, sizlarni jonlantirib olish edi. Sizlarni ham bir kirishimli bo'lishga, bir ishtiyoqinglarni oshirish maqsad. Xo'p, ovozning nutqdagi o'rni. Ovoz|001_speaker_0
+chunks/001_0204_speaker_0.wav|Faoliyatimizda juda katta ahamiyatga ega.|001_speaker_0
+chunks/001_0205_speaker_0.wav|Ba'zi odamlar tomoq bilan gapiradi.|001_speaker_0
+chunks/001_0206_speaker_0.wav|tomoq bilan gapiradigan odamlar bor. To'g'rimi yo'qmi?|001_speaker_0
+chunks/001_0209_speaker_0.wav|Ovoz eng asosiy instrument, eng asosiy qurol.|001_speaker_0
+chunks/001_0210_speaker_0.wav|Ba'zi ovozlar yoqimli bo'ladi, ba'zi odamlarni ovozi yoqimsiz bo'ladi.|001_speaker_0
+chunks/001_0211_speaker_0.wav|Ba'zi insonlar bilan soatlab suhbatlashasan, hech charchamaysan. Ba'zi insonni uch-besh daqiqa eshitarkansan, shu tezroq to'xtata qolsaydi, tezroq jim bo'la qolsaydi deb o'tirasan. Insonning hayot yo'li.|001_speaker_0
+chunks/001_0212_speaker_0.wav|Ichki kechinmalari|001_speaker_0
+chunks/001_0213_speaker_0.wav|Azob-uqubatlari, quvonch va shodlik kunlari ovozida aks etadi desam, ishonasizlarmi?|001_speaker_0
+chunks/001_0214_speaker_0.wav|Haqiqatda insonni hayot yo'li uning ovozida aks etadi.|001_speaker_0
+chunks/001_0215_speaker_0.wav|Lekin qandoq qilib biz ovozni|001_speaker_0
+chunks/001_0216_speaker_0.wav|umuman charchamaydigan bir instrumentga aylantirishimiz mumkin. Asosan ustoz va murabbiylarda kuzatiladi bu holat. Yarim soat, bir soat dars o'tarkanmiz, ovozimiz charchab qoladi deydi.|001_speaker_0
+chunks/001_0217_speaker_0.wav|Ammo bizni tajribamizda mana o'n besh yil qariyb pedagogik faoliyat bilan shug'ullanib kelayotgan bo'lsak,|001_speaker_0
+chunks/001_0218_speaker_0.wav|ovozni charchatmasdan ikki soatdan o'n soatgacha trening o'tib kelamiz hozirgacha. Bu tajriba sababidan. Lekin texnikalarni bilarkansan, uni to'g'ri o'rinlarda ishlatishing shart. Agar uni ishlatmasang, bu befoyda narsa. Ya'ni,|001_speaker_0
+chunks/001_0220_speaker_0.wav|tamoman to'xtovsiz ishlatish uchun avval mashq qilib olish kerak bo'ladi. Ovoz qizdirish mashqlari bor.|001_speaker_0
+chunks/001_0222_speaker_0.wav|Ovoz mushaklarini qizdirib olasiz. Kim professional suzish bo'yicha qatnashgan?|001_speaker_0
+chunks/001_0223_speaker_0.wav|Ya'ni ustoz yonlab, basseynga borganlar bormi?|001_speaker_0
+chunks/001_0224_speaker_0.wav|Murabbiy xizmatidan foydalanganlar, sanoqli odamlar. Ustoz nimani talab qiladi? Murabbiy birinchi talab qiladigan narsa nima? Qandoq qiz bola odam?|001_speaker_0
+chunks/001_0225_speaker_0.wav|Agar qizmasdan, tanani qizdirmasdan suvga tushadigan bo'lsa nima bo'ladi? Tomir tortishib qoladi. To'g'rimi? Ana shu tomir tortishmasligi uchun tanani qizdirib olish kerak bo'ladi. Xuddi shunaqa.|001_speaker_0
+chunks/001_0226_speaker_0.wav|Bunga zo'r berishdan avval, uni qizdirib olish kerak bo'ladi.|001_speaker_0
+chunks/001_0227_speaker_0.wav|Mana shu shaklda shunchaki, masalan, xirgoyi qilishingiz ham mumkin, o'zingizga yoqimli bir taronani, biror kuy nimadirni|001_speaker_0
+chunks/001_0231_speaker_0.wav|qilib mashq qilinsa, ovoz ancha jarangli bo'ladi. Oldinda hali yana mashqlarimiz bor. O'shalarni qilamiz. Bunga o'zinglar ham guvoh bo'lishinglar mumkin. Lekin|001_speaker_0
+chunks/001_0233_speaker_0.wav|istalgan tilda ishtirok etadigan instrument bu. Yer yuzida insonlar yetti ming yuz ellikdan ortiq til va lahjalarda gaplashadi o'zaro.|001_speaker_0
+chunks/001_0234_speaker_0.wav|Yetti ming bir yuz ellik uch ta aniqrog'i.|001_speaker_0
+chunks/001_0235_speaker_0.wav|Va hammasida ana shu ovoz ishtirok etadi.|001_speaker_0
+chunks/001_0236_speaker_0.wav|Lekin salomatligimizga vaqtida e'tibor bermaganimiz sababidan, ulg'ayib borarkanmiz, ovozimizda turli o'zgarishlar bo'lishni boshlaydi. Masalan, bola yiqiladi.|001_speaker_0
+chunks/001_0237_speaker_0.wav|Yoki iyagi bilan tushadi.|001_speaker_0
+chunks/001_0238_speaker_0.wav|Ba'zan mana bunaqa odamlar ham uchraydi-yu, anaqasi chiqqan, mana shunaqa gapiradigan odamlar bor. Ko'rganmisizlar?|001_speaker_0
+chunks/001_0239_speaker_0.wav|Nimaga? Chunki iyak chiqqan, o'sha holatda pay o'sgan, bo'ldi, qotgan u. Qimirlamaydi. Yoki ba'zi odamlar gapirarkan, faqat lablari qimirlab turadi-yu, jag'i umuman ochilmaydigan odamlar bor. Tish orqasidan gapirish deyiladi bu.|001_speaker_0
+chunks/001_0240_speaker_0.wav|Tushunyapsizlar? Inson|001_speaker_0
+chunks/001_0241_speaker_0.wav|Gapirayotgan paytida yetmish foiz havo og'zidan chiqadi. Qandoq hosil bo'ladi o'zi tovush?|001_speaker_0
+chunks/001_0242_speaker_0.wav|olingan nafasni ma'lum bir tezlikda yuqoriga harakatlanishi va ularni tovush paychalariga urilishi natijasida tovush paydo bo'ladi. Tovushlar yig'indisidan so'z, so'zlar yig'indisidan gap, gaplar yig'indisidan nutq yuzaga keladi, to'g'rimi?|001_speaker_0
+chunks/001_0243_speaker_0.wav|Ovoz mana shu jarayonni hammasida ishtirok etadi.|001_speaker_0
+chunks/001_0244_speaker_0.wav|Lekin qarang mana, o'ttiz foiz havo burundan chiqar ekan. Men hozir o'n besh foizga yopdim. Men qilanyapmanmi yoki yo'qmi?|001_speaker_0
+chunks/001_0245_speaker_0.wav|Sabab nima manqalanishimga? Chunki chiqib ketishi mumkin bo'lgan havo oqimiga men to'siq qo'yyapman. Inson burni ochiq holatda, holatda manqalanishini asosiy sababi ichkarida o'simta borligi, burnining qiyshiq ekanligi.|001_speaker_0
+chunks/001_0246_speaker_0.wav|Polip yoki shunga o'xshash narsalar bo'ladi.|001_speaker_0
+chunks/001_0247_speaker_0.wav|Allergik holat bo'lishi mumkin, masalan, allergiya natijasida ichkaridagi o'sha burunni ichidan suv ko'p oqaveradi va shishib ketadi ichi.|001_speaker_0
+chunks/001_0248_speaker_0.wav|Kimda bor shu holat? Kimni aynan|001_speaker_0
+chunks/001_0249_speaker_0.wav|Nafas olishida muammo bor.|001_speaker_0
+chunks/001_0250_speaker_0.wav|To'g'riroq beraman savolni, to'xtanglar.|001_speaker_0
+chunks/001_0252_speaker_0.wav|Kim kun davomida o'zi charchamagan, lekin esnab yuradi. Ko'p esnaydi.|001_speaker_0
+chunks/001_0253_speaker_0.wav|Magniy B olti iching, deydi-yu.|001_speaker_0
+chunks/001_0254_speaker_0.wav|Magniy yetishmovchiligidan ham bo'ladi bu holat. Ana endi normal inson yetti-sakkiz soat uxlashi kerak o'zi. Lekin siz qo'yib bersa o'n soat ham uxlab beraverasiz. Kimda shunaqa holat? Tegmasa uxlab beraverasiz.|001_speaker_0
+chunks/001_0255_speaker_0.wav|Sabab nima?|001_speaker_0
+chunks/001_0256_speaker_0.wav|Kislorodga to'yinmaganlik sababidan. Men shunday bir mashq o'rgataman sizlarga. Biz o'quvchilarimiz uyqu vaqtini to'rt soatgacha qisqartirgan. To'rt, besh soatgacha qisqaradi uyqu.|001_speaker_0
+chunks/001_0257_speaker_0.wav|Miyani kislorodga to'yintirib olish kerak, qon tarkibini kislorodga to'yintirib olish kerak bo'ladi. Har kuni kechqurun, uyqudan oldin bajariladigan mashq bor.|001_speaker_0
+chunks/001_0258_speaker_0.wav|O'tirdingiz|001_speaker_0
+chunks/001_0259_speaker_0.wav|Yostiq turibdi|001_speaker_0
+chunks/001_0260_speaker_0.wav|Xonani haroratini qish kuni bo'lsa ham o'n sakkiz yigirma darajaga tushirib olish kerak. Bitta havoni almashtirib oling. Qish kuni bo'lsa ham, mayli sovuq bo'lsin.|001_speaker_0
+chunks/001_0261_speaker_0.wav|Va yana o'zi o'sha haroratga keladiki, kislorodni almashtirib olish kerak bo'ladi. O'sha darchani ochib. Va mana bu burchak bor-ku, mana bu burchakda nuqtalar bor. Ikkita qo'l bilan qilinadi. Kelinglar, hozir qilamiz hammamiz, to'g'ri o'tirib olinglar.|001_speaker_0
+chunks/001_0262_speaker_1.wav|Mana shu nuqtalarni massaj qilamiz.|001_speaker_1
+chunks/001_0268_speaker_1.wav|Suv kelganday bo'ladi. Ehtiyot bo'linglar, suv toshqini bo'lmasin.|001_speaker_1
+chunks/001_0269_speaker_0.wav|Suv kelganday bo'ladi va nafas olishingiz yengil bo'lib qoladi. Kimda hozir yengillik his qilindi? Yengil bo'lib qoldinglarmi?|001_speaker_0
+chunks/001_0270_speaker_0.wav|Mana, burun kataklari ochildi. Ana shu holatni qilib bo'lgandan keyin, ana shu narsani qilib bo'lgandan keyin, uch bosqichli mashq bor. Birinchi bosqichda burunni bir tomonini yopamiz va o'n marta chuqur nafas olib, nafas chiqarasiz shu burunni o'zidan.|001_speaker_0
+chunks/001_0273_speaker_0.wav|Bosh aylanish hali endi oldinda bo'ladi.|001_speaker_0
+chunks/001_0274_speaker_0.wav|Ikkinchi bosqichga o'tamiz. Burunni yopamiz. O'ttiz marta. Tez-tez nafas olib, nafas chiqarasiz.|001_speaker_0
+chunks/001_0275_speaker_0.wav|Ha, sizlar tomosha qilishga kelgansizlar. Ha, yaxshi, kelib. Ikkinchi bosqichdamiz hali. Bu tomonni yopamiz o'ttiz marta.|001_speaker_0
+chunks/001_0277_speaker_0.wav|Aksar holatda bo'lishi mumkin, lekin hamma holatda emas, hammada unaqa bo'lmaydi.|001_speaker_0
+chunks/001_0278_speaker_0.wav|Chunki men juda ko'p lor mutaxassislar bilan gaplashganman bu masalada.|001_speaker_0
+chunks/001_0279_speaker_0.wav|Sizga xos holat bo'lishi mumkin, lekin mana shu mashqni o'zi ham burningizni ochib yuboradi. Bir lorga ko'rinishi kerak o'zi asli. Yilda bir marta chekap qilib turish kerak. Va lorga ko'rinib aytish kerakki, shu.|001_speaker_0
+chunks/001_0280_speaker_0.wav|Ovoz paychalarimni ko'rib bering. Birinchisi, ikkinchisi, burun bo'shlig'imni ko'rib bering.|001_speaker_0
+chunks/001_0282_speaker_0.wav|yaltiroq o'sha burun orqa devoridan tepadan oqib kelaveradi. Hech shunaqa holatga duch kelganmisizlar, masalan, gapirib turasiz-da,|001_speaker_0
+chunks/001_0285_speaker_0.wav|Allergik fon bilan bog'liq bu. Allergiya sababidan bo'ladi ko'p holatlarda va shamollash sababidan bo'ladi. Safro ajralib chiqadi, burun orqa devoridan. U butun olam tortishish qonuniyatiga bo'ysunadi u ham. Va pastga qarab ketadi, ovoz paychalarini ustiga borib shundoq joylashib oladi.|001_speaker_0
+chunks/001_0287_speaker_0.wav|Tushunyapsizmi? Buni doktorga ko'rinishi kerak degani, bu belgi bu. Lorga ko'rininglar, davolaninglar degani. Xo'p, ikkinchi bosqichni tugatdik. Ana endi uchinchi bosqichda qo'llarimizni tushirib, burunni o'zidan nafas olamiz va og'izdan chiqaramiz o'n marta, chuqur.|001_speaker_0
+chunks/001_0288_speaker_0.wav|Iltimos, pastga qarab puflasanglar.|001_speaker_0
+chunks/001_0289_speaker_0.wav|Kimni boshi aylandi|001_speaker_0
+chunks/001_0290_speaker_0.wav|Sabab nima?|001_speaker_0
+chunks/001_0291_speaker_0.wav|Qon tarkibida kislorod donachalari ko'payib ketishi sababidan bosh aylanadi. Ammo xavotirga o'rin yo'q, o'n o'n besh soniyada o'tib ketadi bu. Zotan uyqu uxlashga moyil bo'lib turibsiz, yassiq turibdi, guppa tashlaysiz, bo'ldi, ketdingiz uyquga.|001_speaker_0
+chunks/001_0292_speaker_0.wav|Endi, nima holat sodir bo'ldi? Issiq-sovuq, issiq-sovuq holati bo'lyapti, ya'ni burunda retseptorlar bor.|001_speaker_0
+chunks/001_0293_speaker_0.wav|havoni isitib beradigan yoki issiq havoni sal sovutib beradigan retseptorlar bor. Ana shu nafas olib, nafas chiqarish asnosida issiq-sovuq, issiq-sovuq bo'larkan,|001_speaker_0
+chunks/001_0294_speaker_0.wav|Go'shtlar torayadi va kanallar kengayadi. Boz ustiga siz miyani ham, qon tarkibini ham kislorodga to'yintirib oldingiz. Ham tushgan harorat, xonani havosini almashtirib olgansiz-ku, kislorodga boy xonada uxlayapsiz. Ana endi nimaga olib keladi bu? Uyquni sifatini ortishiga olib keladi.|001_speaker_0
+chunks/001_0295_speaker_0.wav|uyquni sifatini ortishiga olib keladi va uyquni vaqtini kamaytirishga olib keladi. Shu mashqni bugun qilib yoting, ertalab turganingizda bir duo qilib qo'yasiz.|001_speaker_0
+chunks/001_0296_speaker_0.wav|Agar shu mashqni qilsangiz, albatta, foydali ish koeffitsiyentingiz oshadi, samaradorlik oshadi. Inson tiniqib yaxshi uxlasa, kuni samarali bo'ladi. Uyquga to'ymasdan, masalan, telefon bilan uxlaydiganlar bor-da.|001_speaker_0
+chunks/001_0297_speaker_0.wav|Kelishdik-ku sizlar bilan, bugun hammamiz aybimizni tan olamiz dedik-a? Kim telefon bilan uxlaydi?|001_speaker_0
+chunks/001_0300_speaker_0.wav|Ora-orada mana shunaqa hazillar qo'llab turamizki, faqat jiddiy masala haqida ketmaydi gap. Lekin bu yerda aslida jiddiy masala bor. Inson normal uxlashi uchun devayslardan, monitordan, uyqudan bir soat avval uzoqlashishi kerak.|001_speaker_0
+chunks/001_0301_speaker_0.wav|Statistika bo'yicha har bir inson kuniga kamida sekin rivojlanmoqchi bo'lsa agar, o'ttiz bet kitob o'qishi kerak.|001_speaker_0
+chunks/001_0302_speaker_0.wav|O'ttiz bet kitob o'qisa odam,|001_speaker_0
+chunks/001_0303_speaker_0.wav|O'n kunda uch yuz bet bo'ladi. Bu o'rta hisobdagi ikki yuz ellik, uch yuz varoqli bitta kitob degani. Bir oyda uchta kitobni bemalol o'qib qo'ya olasiz degani bu.|001_speaker_0
+chunks/001_0304_speaker_0.wav|uyqudan uyg'onganimizda birinchi qiladigan ishimiz nima? Telefon. Muhim bir xabar kelgan bo'lishi mumkin. Biz endi juda bir noyob bir mutaxassismiz-ku, davlat rahbari yozib qo'ygan bo'lsa, mabodo bexabar qolib ketmaylik.|001_speaker_0
+chunks/001_0305_speaker_0.wav|A shu o'n besh minutmi, yigirma minutmi, yarim soat chekkada turib tursa bo'lmaydimi shu telefon? Shuni o'rniga kitob o'qisak, masalan, ertalab turib. Yoki uyqudan oldin yarim soat, bir soat oldin kitob o'qisak bo'lmaydimi, masalan? Kunduz kuni, masalan, bir o'n besh daqiqa vaqt ajratib kitob o'qisak bo'lmaydimi?|001_speaker_0
+chunks/001_0306_speaker_0.wav|Yo'q, biz reels ko'rishimiz kerak, biz TikTok ko'rishimiz kerak, biz scroll qilib o'tirishimiz kerak, bo'lmasa mana endi qisqa dofamin olishimiz kerak-da, bo'lmasa bo'lmaydi, ya'ni nimadir yetishmayapti-da. O'rganib qolganmiz shunchalik darajada.|001_speaker_0
+chunks/001_0307_speaker_0.wav|XXI asrning narkomaniyasi-da bu. Bu giyohvandlik, asr vabosi deydi-yu.|001_speaker_0
+chunks/001_0308_speaker_0.wav|Bu giyohvandlik mana shu giyohvandlikni yangi onlayn ko'rinishi boshqa narsa emasmi mayli nutqqa nima aloqasi bor buni desanglar ya'ni inson shaxsiy rivojlanishi bilan bog'liq holat bu albatta notiqni nutq apparati joyida toza bo'lishi kerak.|001_speaker_0
+chunks/001_0309_speaker_0.wav|Tushunyapsizlarmi? Nimadan iborat o'zi insonni nutq apparati?|001_speaker_0
+chunks/001_0310_speaker_0.wav|O'n uch ta a'zoni o'z ichiga oladi nutq apparati|001_speaker_0
+chunks/001_0312_speaker_0.wav|Diafragma, o'pkalar, traxeya, ovoz paychalari, halqum, til, kichkina til, yumshoq tanglay, qattiq tanglay, tishlarimiz, milklarimiz va burun bo'shlig'i, bularni hammasi|001_speaker_0
+chunks/001_0313_speaker_0.wav|Nutq apparatiga kiradi ana shu a'zolarni birortasida muammo bo'lsa, insonni talaffuzida ovozida muammo bo'ladi yuzaga keladi|001_speaker_0
+chunks/001_0315_speaker_0.wav|Endi|001_speaker_0
+chunks/001_0316_speaker_0.wav|Bu masalani poydevori o'zi asli. Biz birdaniga his-hayajonni mana bunaqa yengamiz, mana bunaqa qilib tizimlashtiramiz deb o'tib ketsak bo'lardi. Lekin siz nutq apparatingizga e'tiborli bo'lmas ekansiz, foydasi yo'q.|001_speaker_0
+chunks/001_0317_speaker_0.wav|Bino qurilishidan avval uni poydevoriga, uni mustahkam bo'lishiga e'tibor qaratiladi. Agar mustahkam bo'lmagan poydevor ustiga bino qurilsa nima bo'ladi? Bino bir uch yuz yil turadi-a?|001_speaker_0
+chunks/001_0319_speaker_0.wav|Oshkor-ku vaziyat. O'shaning uchun poydevorga e'tibor berishinglarni so'rayman.|001_speaker_0
+chunks/001_0320_speaker_0.wav|Endi, professional nutq qanday omillarga asoslanadi? Omma oldiga chiqib, ta'sirchan, esda qolarli qilib nutq so'zlashingiz uchun nimalarga e'tibor berishingiz kerak va nimalar bo'lishi kerak sizda?|001_speaker_0
+chunks/001_0321_speaker_0.wav|nimalar bo'lishi kerakligi va uni qanday qilish haqida hozir to'xtalaman. Birinchi, birinchisi,|001_speaker_0
+chunks/001_0322_speaker_0.wav|Sizda ishonch bo'lishi kerak.|001_speaker_0
+chunks/001_0324_speaker_0.wav|Inson o'zi gapirayotgan gapiga o'zi ishonmasa, unga hech kim ishonmaydi.|001_speaker_0
+chunks/001_0326_speaker_0.wav|Inson o'zi aytayotgan gapiga o'zi ishonishi kerak-da. Tushunyapsizlarmi? Desam men, menga ishonasizlarmi? Kim ishonadi menga? Endi insonni ishonchi nima bilan yuzaga keladi? Ishonch yillar davomida yuzaga keladi deyishadi.|001_speaker_0
+chunks/001_0327_speaker_0.wav|Bir inson bir ishni qilarkan, o'sha ishni qayta-qayta qilarkan, yuzlab bora qilarkan, unda o'sha ishni qanday qilish uquvi, bilimi paydo bo'ladi. Qanday qilib uni qisqa vaqtda natijaga olib chiqish bilimi paydo bo'ladi.|001_speaker_0
+chunks/001_0328_speaker_0.wav|Katta ishonch bo'ladi bu narsa uchun.|001_speaker_0
+chunks/001_0329_speaker_0.wav|Lekin qanday qilib qisqa vaqtda shakllantirsak bo'ladi ishonchni? Buni yo'li bor ekan. Ishonch yuqumli narsa ekan. O'ziga ishonganlar davrasida ko'proq bo'lishga harakat qilish, sizda ham ishonch paydo bo'lishiga sabab bo'ladi.|001_speaker_0
+chunks/001_0330_speaker_0.wav|Masalan, inson uchta o'g'rini ichida yursa, o'g'richa fikrlashni boshlaydi. Uch-to'rtta kitobxonni ichida yursangiz, o'z-o'zidan, ha, kitob haqida gapirishni boshlaysiz, kitob o'qishni boshlaysiz, muhabbat paydo bo'ladi sizda. Ya'ni muhit ta'sirida, muhit natijasida bo'ladi hammasi.|001_speaker_0
+chunks/001_0331_speaker_0.wav|Va uchta biznesmenni ichida yurgan odam ulardagi hayot tarzini kechirishni boshlaydi.|001_speaker_0
+chunks/001_0333_speaker_0.wav|Biznes qilib yuborgisi keladi, ya'ni unda biladi, ya'ni shularga tayanib, maslahatlashib, biznes qilsam bo'ladi degan fikr paydo bo'ladi. To'g'rimi? Yo'q.|001_speaker_0
+chunks/001_0334_speaker_0.wav|Demak, o'ziga ishonchi baland bo'lgan odamlar ichida yurish|001_speaker_0
+chunks/001_0335_speaker_0.wav|Insonda o'ziga bo'lgan ishonchni oshiradi. Va lekin asosiy bir nuqta bor. Insonning o'ziga bo'lgan ishonchi nimadan boshlanadi?|001_speaker_0
+chunks/001_0338_speaker_0.wav|Qaytaraman insonning o'ziga bo'lgan ishonchi o'ziga bo'lgan ishonchdan boshlanadi|001_speaker_0
+chunks/001_0339_speaker_0.wav|Kimga suyanmoqchisiz|001_speaker_0
+chunks/001_0340_speaker_0.wav|Kim suyanishi mumkin bo'lganlarning eng a'losi|001_speaker_0
+chunks/001_0341_speaker_0.wav|Unga suyanib ish qilishingiz kerak.|001_speaker_0
+chunks/001_0342_speaker_0.wav|O'ziga suyanganlarni ko'rdik.|001_speaker_0
+chunks/001_0345_speaker_0.wav|Kirish nuqtasini ko'rdinglarmi? Tushundik-a? Ishonch nimadan boshlanishini.|001_speaker_0
+chunks/001_0347_speaker_0.wav|Tajriba va bilim|001_speaker_0
+chunks/001_0348_speaker_0.wav|Juda muhim narsa. Tajriba va bilim. Nimani gapirasiz? Xo'p, sizda zo'r ishonch bor. Lekin agar sizda bilim va tajriba bo'lmasa, nimani gapirasiz? Bu nima degani, bilasizmi? Bu har qanday soha vakili notiq bo'la oladi degani.|001_speaker_0
+chunks/001_0349_speaker_0.wav|Har qanday soha vakili notiq bo'la oladi degan.|001_speaker_0
+chunks/001_0350_speaker_0.wav|Quruvchi o'z sohasidan kelib chiqib gapiradi. O'qituvchi o'z sohasidan kelib chiqib gapiradi. Dizayner o'z sohasidan kelib chiqib gapiradi. Shifokor o'z sohasidan kelib chiqib gapiradi. Tasvirchi o'z sohasidan kelib chiqib gapiradi. To'g'rimi?|001_speaker_0
+chunks/001_0351_speaker_0.wav|Demak, bilim va tajribamni oshirishim kerak ekan.|001_speaker_0
+chunks/001_0352_speaker_0.wav|Uchinchi masala, bu sof talaffuz, jarangdor ovoz va ohangdorlik.|001_speaker_0
+chunks/001_0353_speaker_0.wav|Manqalangan talaffuz bilan ham aytilgan ovozni hamma eshitadi.|001_speaker_0
+chunks/001_0354_speaker_0.wav|Quloq soladi odamlar, lekin o'sha fikr, o'sha g'oya, o'sha gaplar sof talaffuz bilan, jarangdor ovoz bilan va ohangdorlikka asoslangan holatda yetkazilsa, uni ta'sirchanligi bir necha barobar ortadi.|001_speaker_0
+chunks/001_0355_speaker_0.wav|U kengroq ko'proq auditoriyaga ta'sir o'tkaza oladi bu yo'l bilan|001_speaker_0
+chunks/001_0356_speaker_0.wav|Tushunyapsiz-a? Demak, qanday qilsakki, talaffuzimizni soflashtira olamiz? Qanday qilsakki, jarangdor ovozga ega bo'lamiz va ohangdorlikka erishamiz? Internetda ko'zim tushib qoldi. Bir odam chiqib,|001_speaker_0
+chunks/001_0358_speaker_0.wav|Bunday odamlarni tushunmayman, ya'ni yillar davomida ishlab kelayotgan bir uslub, metodika bor va u zo'r ish bergan.|001_speaker_0
+chunks/001_0359_speaker_0.wav|Lekin eng qizig'i, uni rad qilib turib, uni o'rniga hech narsa taklif qilmaslik.|001_speaker_0
+chunks/001_0361_speaker_0.wav|O'zgalarni yerga urish hisobiga o'zini yuqorida his qilish bo'lsa kerak, undan ortiq narsa emas. Inkor qilyapsanmi?|001_speaker_0
+chunks/001_0362_speaker_0.wav|Uni o'rniga nimadir ber.|001_speaker_0
+chunks/001_0365_speaker_0.wav|Yong'oq mashqlari eng zo'r mashqlar.|001_speaker_0
+chunks/001_0367_speaker_0.wav|Ustini iloji bo'lsa, stretch bilan o'rab olamiz va lunjlarimizga solib turib, sof talaffuz qilishga harakat qilib, har kuni ikki bet matn o'qiymiz. Ko'proq talaffuz qil, ya'ni ko'proq natijaga erishaman, yana ham yaxshiroq natijaga erishaman deb belgilangan me'yordan ko'pini qilmaymiz.|001_speaker_0
+chunks/001_0368_speaker_0.wav|Chunki kam kam xore, hamisha xore.|001_speaker_0
+chunks/001_0369_speaker_0.wav|Qancha o'quvchilarimizni ko'rdik, xuddi shunaqa, endi tezroq natijaga erishaman deb, belgilangan me'yordan ko'pini bajarib, og'iz bo'shlig'i yallig'lanib ketganlar, stomatit bo'lganlar bo'ldi.|001_speaker_0
+chunks/001_0370_speaker_0.wav|Har kuni ikki bet matn o'qing.|001_speaker_0
+chunks/001_0371_speaker_0.wav|Men kafolat beraman sizga. Men aytgandek qilib, sof talaffuz qilishga harakat qilib, harakat qilib o'qisangiz, mashq qilsangiz, o'n daqiqada ovozingiz ham o'zgaradi, talaffuzingiz ham o'zgaradi. O'zingiz eshitib hayron qolasiz. Mana ichinglarda bir kishi o'qigan ekan. Mashqni qilib ko'rdingizmi?|001_speaker_0
+chunks/001_0372_speaker_0.wav|Yong'oqni qilib ko'rmadingizmi?|001_speaker_0
+chunks/001_0373_speaker_0.wav|Nimaga yong'oq yo'qmi sizlar taraflarida? Yo'q, qalamdan ham ko'ra yong'oq o'zi foydaliroq. Qalamni kimga biz mashq qilib...|001_speaker_0
+chunks/001_0374_speaker_0.wav|Tavsiya qilamiz. Qalam mashqlari ko'proq|001_speaker_0
+chunks/001_0376_speaker_0.wav|Ammo bir narsani unutmang. Mashq qilasiz-ku. O'n daqiqada o'zgarish bo'ladi. Zo'r bo'ladi. Lekin bir soat, ikki soatdan keyin yana o'z holiga kelib qolgandek bo'ladi. Ha, Najot aka kiydirib ketibdilar deb o'ylamanglar.|001_speaker_0
+chunks/001_0379_speaker_0.wav|Ya'ni mashq qilarkansiz, og'iz bo'shlig'idagi mushaklar moslashib boraveradi. Talaffuzingiz tobora soflashib, ovozingiz tobora jarangdorlashib boraveradi.|001_speaker_0
+chunks/001_0381_speaker_0.wav|Ko'p mashqlar o'zi ilhom bo'lgan, kashf bo'lgan. Mana bu mashqni qilasan, i bu to'xta, mana bu ham bo'larkan, mana bunaqa ham bo'larkan degan narsalar bo'lgan hayotimizda.|001_speaker_0
+chunks/001_0382_speaker_0.wav|Xullas, talaffuzni soflashtirish uchun shu mashqni muntazam qilish tavsiya etiladi sizga. Faqat yong'oq mashqlaridan keyin og'iz bo'shlig'ini tuzli suvda chayib tashlang.|001_speaker_0
+chunks/001_0383_speaker_0.wav|Tuzli, issiq suvda chayib tashlash kerak bo'ladi. Bo'lmasa og'iz bo'shlig'ida mikroflora buzilib, stomatit bo'lish ehtimoli bor.|001_speaker_0
+chunks/001_0384_speaker_0.wav|Va yong'oqni faqat bir kishi foydalanishi kerak. Uni oilaviy foydalanib o'tirmaydi. Uni olib qo'yish kerak, yuvib, tozalab, delfin latta bilan quritib, bitta qutichaga solib qo'ying, bo'ldi. Chaqib yeb yubormang yana.|001_speaker_0
+chunks/001_0385_speaker_0.wav|Kichkina yong'oqdan boshlaysiz, uch-to'rt kunda og'iz bo'shlig'i o'rganib qoladi. Ana keyin kattarog'iga almashtirasiz. Faqat ehtiyot bo'ling, uchi bo'lmasin, qirrasi bo'lmasin. Agar uchi qirrasi bo'lsa, nima qilasiz? Egov bilan egovlab tashlash kerakki, og'iz bo'shlig'ini yallig'lantirib qo'ymasin.|001_speaker_0
+chunks/001_0386_speaker_0.wav|Erkaklarga aytyapman, erkaklar uni ehtiyot qilib, egovlab ishlatinglar. Ayollar shundoq ishlataveradi.|001_speaker_0
+chunks/001_0387_speaker_0.wav|Ko'pchilik tushunmadi. Qalam mashqini xuddi shu shaklda davom etadi. Yong'oq mashqiga qanaqa miqdorda berilyapti?|001_speaker_0
+chunks/001_0389_speaker_0.wav|O'qiysiz, labni ishlatasiz. Shu ya'ni, boshqa bir yangilik yo'q bu yerda.|001_speaker_0
+chunks/001_0393_speaker_0.wav|Ammo ohangdorlikka qanday qilib erishamiz?|001_speaker_0
+chunks/001_0394_speaker_0.wav|Bu intonatsiya. Ommani eng zo'r boshqaradigan qurol o'zi aslida ohangdorlik. Bu do re mi fa soli si do si la sol fa mi re do, ya'ni sizni nutqingizni ohangi, melodiyasi, kuyi.|001_speaker_0
+chunks/001_0395_speaker_0.wav|Qancha rango-rang bo'lsa, ohang, shuncha ommaga yaxshi ta'sir o'tkaza olasiz.|001_speaker_0
+chunks/001_0396_speaker_0.wav|Tushunyapsiz-a? Endi bu yerda boshqa unsurlar ham bor o'zi aslida. Endi hammasini hozir bitta darsda ochib tashlashga imkoniyatimiz ham yo'q. Vaqt nuqtai nazaridan aytyapman.|001_speaker_0
+chunks/001_0397_speaker_0.wav|Lekin tasavvur qiling, agar ohangdorliksiz gapiradigan bo'lsam, nima bo'ladi? Taxminan beshinchi, sakkizinchi daqiqalarda qanaqa muhim masala haqida gapirayotgan bo'lishimdan qat'iy nazar bu yerdan chiqib ketgingiz keladi. Nimaga? Chunki ohang jihatidan faqat bir nuqtaga urayotgan bo'laman.|001_speaker_0
+chunks/001_0398_speaker_0.wav|Ohangdorlik, melodiya muhim.|001_speaker_0
+chunks/001_0399_speaker_0.wav|Tushunyapsiz-a? Anglata oldimmi? Xo'p, qanday qilib ohangdorlikni rivojlantiramiz?|001_speaker_0
+chunks/001_0400_speaker_0.wav|Kimni uyida jiyanlari bor?|001_speaker_0
+chunks/001_0401_speaker_0.wav|Maktab yoshiga yetmagan. To'g'rimi?|001_speaker_0
+chunks/001_0402_speaker_0.wav|O'zbek xalq ertaklari kitoblarni olasiz-u, kitob o'qib berasiz. Yoki siz bu yerdasiz-u, jiyanlaringiz hammasi viloyatda bo'lsa, Telegramdan bitta guruh oching. Tog'ajonning ertaklari. Ammajonning ertaklari. Oching-u, aytinglar qarindoshinglarga, urug'-aybodi kim bor?|001_speaker_0
+chunks/001_0403_speaker_0.wav|Amaki, xola, tog'a, opa, xola, bachcha, boshqa.|001_speaker_0
+chunks/001_0404_speaker_0.wav|Jiyanimga qo'yib beringlar har kuni kechasi men bitta-bitta ertak tashlab qo'yaman shotga. Ertakchalik ohangdorlikni rivojlantiradigan narsa yo'q. Bosqichma-bosqich o'zi kitobga o'tiladi sekin-sekin, lekin ertak bilan boshlansa zo'r. Nimaga? Chunki ertaklarda kimlar bor?|001_speaker_0
+chunks/001_0408_speaker_0.wav|Bu o'z-o'zidan sizda ohang rivojlanishiga sabab bo'ladi va jarayonni diktofonga yozasiz. Mayli uni jo'natmasangiz ham o'zingiz yozib boring va o'zingizni eshiting.|001_speaker_0
+chunks/001_0409_speaker_0.wav|To eshitib borarkansiz, o'zingizga savol bering. Mana shu odam Instagramda yoki Telegramda oldimdan chiqib qolsa, ya'ni o'zingiz, uni eshitgan bo'larmidingiz?|001_speaker_0
+chunks/001_0410_speaker_0.wav|Begona odam deb eshiting o'zingiz. Uni eshitgan bo'larmidingiz, o'zingizni ko'rgan bo'larmidingiz? Agar yo'q bo'lsa, demak ishlash kerak bo'ladi.|001_speaker_0
+chunks/001_0411_speaker_0.wav|Sekin astalik bilan bu narsa katta kitoblarga, badiiy kitoblarga o'tadi. Bu yerda.|001_speaker_0
+chunks/001_0412_speaker_0.wav|O'sha qahramonlarni holatlariga, ularni ijtimoiy darajalariga qarab turib, ohangni shakllantirasiz. Fe'l-atvoriga qarab turib, ohangni shakllantirasiz. Yoshlariga qarab turib, masalan, ohangni sekin-sekin o'zgartirasiz va bu narsa o'z-o'zidan|001_speaker_0
+chunks/001_0413_speaker_0.wav|Sizdagi nutq ohangiga ko'chadi. Va obrazli shaklda gapirishni boshlaydi odam.|001_speaker_0
+chunks/001_0414_speaker_0.wav|Hayotda e'tibor bering, obrazli shaklda gapirgan odam yaxshiroq ta'sir o'tkaza oladimi? Yoki oddiy gapirgan odam. Bir soat bo'libdi trening boshlanganiga, kim zerikdi?|001_speaker_0
+chunks/001_0416_speaker_0.wav|Birinchi sababi ohang. Ohangni to'g'ri qo'yilayotgani. Keyingi sabablari ham bor, oldinda to'xtalamiz. Demak, professional nutq uchta jihatini ko'rib chiqdik-a, asoslarini. To'rtinchisi, insonning tashqi ko'rinishi va uning xarizmasi.|001_speaker_0
+chunks/001_0417_speaker_0.wav|Insonning tashqi ko'rinishi, libosi,|001_speaker_0
+chunks/001_0418_speaker_0.wav|Va xarizmasi|001_speaker_0
+chunks/001_0421_speaker_0.wav|Qandoq bo'ladi ya'ni?|001_speaker_0
+chunks/001_0423_speaker_0.wav|Bo'ladimi shunaqa gapirsam? Yelkalarim qisiq holatda turibman, qo'llarimni ishlatmayapman. Ha, jonsaraklik bilan mana bunaqa qilib turibman sizlarga. Inson viqor bilan qaddini ko'targancha.|001_speaker_0
+chunks/001_0424_speaker_0.wav|Umurtqasini tik ushlab turib, jestlarini plastika bilan ishlatib, auditoriyani u tomoni, bu tomoni, bu tomoni bilan teng ishlasagina bir xil ta'sir o'tkaza oladi. Eye contact maksimal darajada qo'llanilishi kerak. Ba'zi odamlar shiftlarga qarab, pastlarga qarab yuradi.|001_speaker_0
+chunks/001_0425_speaker_0.wav|Yo'q. Nimadan uyalasiz? Nimadan qo'rqasiz?|001_speaker_0
+chunks/001_0426_speaker_0.wav|Muttaham joyingiz bormi masalan?|001_speaker_0
+chunks/001_0427_speaker_0.wav|Auditoriyani oldida xijolat bo'ladigan nima|001_speaker_0
+chunks/001_0428_speaker_0.wav|Bir mudhish xatoga yo'l qo'ygansiz. Yo'qmi bu narsa?|001_speaker_0
+chunks/001_0429_speaker_0.wav|Haykontaktni maksimum qo'llash kerak. Chunki energetik oqim asosan ko'z orqali o'tadi. Bu insonni xarizmasini bir qismi hisoblanadi. Masalan, libos ham. O'zi nima bu xarizma? Tashqi joziba. Istarasi issiq odam ekan deydi-yu.|001_speaker_0
+chunks/001_0430_speaker_0.wav|Ta'sirchan odam ekan, masalan. O'sha xarizmaga boy odam ekan deydi. Xarizmatik odam davraga kirib kelgan paytda, hamma unga e'tibor qaratadi. Hamma u bilan gaplashgisi keladi. Hamma u tarafga intiladi. Nimaga? Chunki energetika haddan ziyod ko'p bo'ladi.|001_speaker_0
+chunks/001_0434_speaker_0.wav|Inson o'z xarizmasi bilan, tashqi ko'rinishi bilan ommaga ta'sir o'tkazish imkoniyatiga ega ko'proq. Chunki insonning nutqi nimadan boshlanadi?|001_speaker_0
+chunks/001_0436_speaker_0.wav|Libos katta ahamiyatga ega. Va bo'lib ham klassik uslubda kiyingan bo'lsangiz yana ham yaxshi. O'zi qoidalar bor, biz katta darslarimizda, onlayn darsimizda ham o'tganmiz buni. Qanday davralarda qanday kiyinish kerak, ranglar mutanosibligiga qanday e'tibor berish kerak va hokazo, hokazo. Ana endi,|001_speaker_0
+chunks/001_0437_speaker_0.wav|Hayajon va qo'rquvni yengish masalasiga keldik.|001_speaker_0
+chunks/001_0439_speaker_0.wav|Hayajon esa insonning ichki kechinmalari, hissiy holati. Va yer yuzida omma oldiga chiqib nutq so'zlaydigan to'qson besh foiz insonda hayajon kuzatilar ekan. Ya'ni siz yolg'iz emassiz. Kim hayajonlanadi?|001_speaker_0
+chunks/001_0440_speaker_0.wav|Bilingki, siz yolg'izmassiz. Ya'ni bu bir anomal holat emas, faqat sizgagina xos holat emas. Buni eslab qoling.|001_speaker_0
+chunks/001_0441_speaker_0.wav|Tushunyapsiz-a? Uyaladigan holat emas. Hamma hayajonlanadi, hamma kasal bo'ladi. Dori ichasiz, dori sababidan voz shifo beradi. Hamma chanqaydi, suv ichasiz, chanqog'ingiz qonadi. Hamma nima bo'ladi? Hammani qorni ochiqadi. Taomlanasiz, qorningiz to'yadi. Xuddi shunaqa holat deb qarash kerak bunga.|001_speaker_0
+chunks/001_0443_speaker_0.wav|Xo'p, besh foiz odam kimlar? Ular hissiz odamlarmi? Yo'q, ular oldindan tayyorgarlik ko'radigan odamlar va hayajonni tamoman boshqara olish tajribasiga ega bo'lgan toifa insonlar. Dastlabki bir daqiqa ichida hayajonni qo'lga olib olsangiz, oldingiz, bo'lmasa u sizni qo'lga oladi.|001_speaker_0
+chunks/001_0444_speaker_0.wav|Va hayajonni o'zi juda ko'p sabablari bor, hayajonlanishingizni. Bizlar ko'rib chiqqanmiz, o'ttizdan ortiq sababi bor inson hayajonlanishini.|001_speaker_0
+chunks/001_0445_speaker_0.wav|Qo'rquv va hayajon bo'lganda odatda qanday holat yuzaga keladi? Men hozir aytaman, kimda shu holat bo'lsa, qo'lini ko'taradi. Qo'llar, oyoqlar, qoshlar titrashi.|001_speaker_0
+chunks/001_0446_speaker_0.wav|Qo'l-oyoq qosh titrashi.|001_speaker_0
+chunks/001_0449_speaker_0.wav|Nafas olish tezlashadi. Yaxshi. Zo'r. Yurak urishining tezlashishi.|001_speaker_0
+chunks/001_0450_speaker_0.wav|O, hammasini yuragi bor ekan bularni.|001_speaker_0
+chunks/001_0451_speaker_0.wav|Zo'r. Fikrlar tamoman unutiladi, garchi tayyorgarlik ko'rgan bo'lsangiz ham. Nima bo'ladi yana?|001_speaker_0
+chunks/001_0453_speaker_0.wav|Ovoz titraydi, xo'p. Ovoz o'zgaradi, ovoz titraydi. Yana nima bo'ladi?|001_speaker_0
+chunks/001_0454_speaker_0.wav|Nutq tezlashib ketib qoladi. Xo'p, yana|001_speaker_0
+chunks/001_0455_speaker_0.wav|Duduqlanish ham bo'ladi, masalan tutilish bo'ladi. Yana|001_speaker_0
+chunks/001_0457_speaker_0.wav|Yo'q, buni aytdik-ku. Nafas olish tezlashishi. Xo'p, yana. Bu narsalarni hammasini yengishni iloji bor. Shunchaki.|001_speaker_0
+chunks/001_0458_speaker_0.wav|Masalaga ikki tomondan yondashishimiz kerak. Birinchisi, ruhiy tomondan, ikkinchisi jismoniy tomondan yondashishimiz. Ya'ni, ruhiy tomondan o'zingizni tayyorlash.|001_speaker_0
+chunks/001_0459_speaker_0.wav|Tasavvur qiling, hamma qarzdor sizdan. Del Karnegi texnikasi deyiladi. Hamma sizdan qarzdor. Qarzdorlar oldida o'zingizni qanaqa tutasiz? Hech qarz berib ko'rganmisiz o'zi?|001_speaker_0
+chunks/001_0460_speaker_0.wav|Ishonch kuchli bo'ladi, hamma mendan qarzdor. Qachon berasizlar qarzinglar?|001_speaker_0
+chunks/001_0461_speaker_0.wav|Qarzinglarni qachon berasizlar? Niyatinglar bormi berish?|001_speaker_0
+chunks/001_0462_speaker_0.wav|Menda bunda texnikaga ehtiyoj yo'q. Lekin umuman hozir aytyapmanki, aynan shu texnikadan dastlabki davrda foydalansanglar zo'r.|001_speaker_0
+chunks/001_0463_speaker_0.wav|Yetmish foiz insonda ish beradi, hamma ham ishlata olmaydi. Bu dasturlash bu. Inson o'zini o'zi dasturlaydi. Mana shu texnikani ishlatib, meni o'quvchilarim, ba'zilari hokimlar bilan bemalol gaplashgan, ba'zilari vazirlar bilan gaplashgan, ba'zilari muzokarada bitta o'zi borib, besh kishi bilan muzokara qilib, muzokarada o'zini foydasiga hal qilgan masalani. Juda ko'p holatlar bo'lgan.|001_speaker_0
+chunks/001_0465_speaker_0.wav|Ana shu masala bor bu yerda|001_speaker_0
+chunks/001_0466_speaker_0.wav|Keyin o'tirgan joyingizda qilishingiz mumkin bo'lgan mashqlar bor. Butun tanani tirishtirish mashqi.|001_speaker_0
+chunks/001_0467_speaker_0.wav|Tasavvur qiling, masalan, hozir birozdan so'ng nutqqa chiqasiz. Men sizni chaqiraman hozir nutqqa. O'zingiz haqingizda gapirib berishingiz kerak bo'ladi. Xo'p.|001_speaker_0
+chunks/001_0471_speaker_0.wav|O'zi anavi hayajonlanadiganlar o'zini bildirib qo'yadi-da, ko'zini olib qochadiganlar bor. Sizni ham chaqirsak bo'ladi ekan. Sizni ham chaqiramiz. To'rt kishi. Tayyorgarlik ko'rib turinglar, nutq chiqasizlar. Mikrofon beriladi, gapirib berishinglar kerak o'zinglar haqinglarda. Xo'p.|001_speaker_0
+chunks/001_0472_speaker_0.wav|Tashabbuskorlar qo'llab-quvvatlanilmaydi bunday vaziyatda. Ko'zini olib qochib, bekitib o'tirganlar, mana bunaqa qilib o'tirganlar qo'lga tushadi.|001_speaker_0
+chunks/001_0473_speaker_0.wav|Qani ko'ramiz nima bo'lar ekan. Xo'p, hayajon, tasavvur qilinglar, xuddi shu shaklda hozir siz nutqqa chiqarkansiz dedi yoki o'qituvchimiz aytyapti yoki rektor aytib qoldi yoki boshliq aytyapti. Siz.|001_speaker_0
+chunks/001_0474_speaker_0.wav|Shunaqa bo'ladimi? Hozir shunaqa bo'lishni boshladimi?|001_speaker_0
+chunks/001_0475_speaker_0.wav|Ha, yaxshi. O'zi shu kerak edi menga deydi.|001_speaker_0
+chunks/001_0476_speaker_0.wav|Tasavvur qiling, shunaqa holatga tushdingiz, nima qilasiz, qandoq qilib yengsangiz bo'ladi vaziyatni?|001_speaker_0
+chunks/001_0477_speaker_0.wav|Bilishni xohlarmidinglar?|001_speaker_0
+chunks/001_0479_speaker_0.wav|Aytmayman desam-a?|001_speaker_0
+chunks/001_0481_speaker_0.wav|Tayyormisizlar nutqqa? Tayyorsiz-a? Xo'p, yaxshi. Siz ham tayyormisiz? Xo'p. Xo'p, kimga aytilgan bo'lsa, o'rninglardan turinglar.|001_speaker_0
+chunks/001_0483_speaker_0.wav|Qani turinglar, qani. Tayyormisizlar, o'zingiz haqingizda gapirib bera olasiz, to'g'rimi? Yaxshi. Siz ham. Tayyorsiz. Siz ham tayyorsiz. Yana kimga aytuvdik? Boshqa hech kimga aytmadikmi? Xo'p.|001_speaker_0
+chunks/001_0484_speaker_0.wav|O'zingiz haqingizda gapirib berishingiz shart emas. Nima holat bo'ldi? Mana hozir ikki daqiqa vaqt o'tmadi.|001_speaker_0
+chunks/001_0485_speaker_0.wav|Sizda qanday jarayon kechdi? Mana shu navbat berilgandan keyin.|001_speaker_0
+chunks/001_0487_speaker_5.wav|Tez-tez nafas olishdi, sekinlashishga sal bo'lsa ham harakat qilishdi. O'sha miyamda o'sha jarayon kechdi.|001_speaker_5
+chunks/001_0488_speaker_13.wav|Yuragim rosa tez ura boshladi.|001_speaker_13
+chunks/001_0490_speaker_7.wav|Assalomu alaykum|001_speaker_7
+chunks/001_0494_speaker_14.wav|Hammasi yaxshi-a?|001_speaker_14
+chunks/001_0495_speaker_0.wav|Hammasi yaxshimi? Ko'rdinglarmi, mana anavi besh foiz bor-ku. Besh foiz o'shanga kiradi bular. Chiqish qilib turasizmi yo umuman?|001_speaker_0
+chunks/001_0505_speaker_14.wav|Yo'q, M faktordan ilhomlangan holatda o'zimni o'quvchilarim uchun, markazimizni foydasiga ham ishlatgan holatda yangi darslik, yangi darsliklarni qo'llaganmiz.|001_speaker_14
+chunks/001_0509_speaker_0.wav|Yaxshi, salom aytib qo'yasiz. Xo'p. Zo'r, mana bularda ishonch bor. Demak, tajriba bor. O'tiringlar bemalol, o'tirib olishinglar mumkin. Men shunchaki jarayonda nima bo'lishini ko'rsatib bermoqchi edim. Mana shunaqa vaziyatda ikki-uch daqiqada o'zingizni qandoq tayyorlashingiz mumkin?|001_speaker_0
+chunks/001_0510_speaker_0.wav|Holatga. O'tirgan joyingizda tanangizdagi hamma mushaklarni tirishtirishingiz kerak bo'ladi. O'tirgan joyingizda, mana.|001_speaker_0
+chunks/001_0511_speaker_1.wav|O'tiribsiz, jimgina. Hamma mushaklarni tirishtirasiz. Oyoq mushaklari, oyoq orqa mushaklari, son usti, son osti, dumg'aza mushaklari, qanot, yelka, qo'l, barmoqlar, bo'yin. Qayeringizni qotirish imkoniyati bor? Qisasiz. Tirishtirasiz, tortasiz.|001_speaker_1
+chunks/001_0512_speaker_1.wav|O'n soniya ushlab turasiz,|001_speaker_1
+chunks/001_0515_speaker_0.wav|Adrenalin miqdori ko'tarilib ketarkan.|001_speaker_0
+chunks/001_0516_speaker_0.wav|Adrenalin miqdori ko'tarilganda, organizm avtonom shaklda uni chiqarib tashlashga harakat qiladi. Sport bilan shug'ullanarkansiz, yugurarkansiz, sezmaysiz bu narsani, chunki aktiv harakatdasiz, mushaklar ishlayapti. Adrenalin ajralib chiqarayotganini organizm his qilmaydi, chunki harakatdasiz.|001_speaker_0
+chunks/001_0517_speaker_0.wav|Lekin tek o'tirgan holatingizda nafasingizni tezlashib ketishining sababi o'sha gormonni ko'tarilib ketishi. Lekin uni organizm nima qiladi, mushaklarni ishlatish oqibatida haydab chiqaradi. Ya'ni mushaklarni qisqartirib kengaytirib, qisqartirib kengaytirib. Bu jarayon juda tez bo'lishi o'sha titroqlarga sabab bo'ladi.|001_speaker_0
+chunks/001_0518_speaker_0.wav|Tushunyapsiz-a? Ana endi uni qandoq yo'q qilishni o'rganib oldingiz. Bu bir usuli bu. Bu o'nlab usullar bor o'zi aslida. Ya'ni omma oldidagi his-hayajon va qo'rquvni yengishni yana ko'plab usullari mavjud. Birinchisi, hayajon va qo'rquvni yengish usullari.|001_speaker_0
+chunks/001_0519_speaker_0.wav|Oltita usuli bor, tana bilan ishlash. Masalan, nutqqa chiqishdan oldin mana shu holatda o'tirganingizda o'ttiz marta nafas olib, nafas chiqarishingiz.|001_speaker_0
+chunks/001_0520_speaker_0.wav|Bu ham adrenalinni haydab chiqarishga yordam beradi. Agar to'g'ri bajarsangiz, ovozingizni ham o'zgartirishga sabab bo'ladi. Faqat sovuq holatda ko'chada qilish kerak emas bu mashqni. Tushunyapsiz-a?|001_speaker_0
+chunks/001_0521_speaker_0.wav|tana bilan ishlash, keyin boyagi o'sha tirishtirish mashqidan tashqari, o'tirib turish mashqini qilsangiz bo'ladi. Masalan, agar imkoniyatingiz bo'lsa, libosingiz bunga imkon bersa, o'tirib turish mashqi. Oyoqni yelkalar kengligida ochasiz-u, o'tirganda nafas oldingiz, turayotganda chiqarasiz. Faqat ehtiyot bo'ling.|001_speaker_0
+chunks/001_0523_speaker_0.wav|Stretch materialdan bo'lmaydi-yu, bitta o'tirib turib qaytib o'tira olmaydigan bo'lib qolishi kerak emas-da odam. Ehtiyot bo'lishi kerak bo'ladi mashq qilayotgan paytda. Va ikkinchisi, ichki dialog. Mana tana bilan ishladik.|001_speaker_0
+chunks/001_0524_speaker_0.wav|Ikkita uchta mashq berildi. Mana shu narsalarni qilasiz. Tez-tez, tez-tez yoki chuqur nafas olish, yoki hammani qarzdor qilib qo'yish, yoki boyagi mashqlarni qilish, yoki mushak mashqlari, yoki turnik bo'lsa, turnikda tortib yuboring, pardani orqasiga o'tib yoki hokazo, hokazo. Imkon bo'lsa qilish kerak bu narsani.|001_speaker_0
+chunks/001_0525_speaker_0.wav|Ichki dialog. Ichki dialog. Inson o'zi bilan o'zi gaplashadi. Sen zo'rsan. Sen bu yerdagi eng zo'r notiqsan. Sen bugun eng zo'r nutqni gapirasan. Sen gapirasan, boshqa hech kim. Siz o'zingizni bunga ishontirmasangiz, hech kim sizga bu narsani...|001_speaker_0
+chunks/001_0529_speaker_0.wav|Ishonish kerak. Bo'ldi.|001_speaker_0
+chunks/001_0530_speaker_0.wav|Harakat qilish kerak, ishonish kerak. Sababini qilish kerak, ishonish kerak.|001_speaker_0
+chunks/001_0531_speaker_0.wav|Uchinchisi tasavvur, tasavvur qiling, siz haqiqatda zo'r nutq so'zlayapsiz.|001_speaker_0
+chunks/001_0532_speaker_0.wav|Kim chegara qo'ya oladi tasavvuringizga? Alloh taolo insonga tasavvur degan imkoniyatni berdi. Tasavvur orqali odam dunyoni istalgan nuqtasida bo'lib qola oladi.|001_speaker_0
+chunks/001_0533_speaker_0.wav|To'g'rimi? Tasavvur qiling, siz xalqlar do'stligida yoki Humo Arenada chiqib nutq so'zladingiz. Bu hamma sizni olqishladi va gullar bilan tabriklayapti sizni kimdir kelib, masalan.|001_speaker_0
+chunks/001_0534_speaker_0.wav|Rahmat sizga. Mana shu nutqingizdan keyin bizni hayotimiz o'zgarib ketdi dedi. Siz bilan bitta rasmga tushsak maylimi dedi, masalan. Bitta dastxat qo'yib bering iltimos dedi, masalan. Qayoqqa qo'yaman desa, futbolkasi orqasiga bundoq qilib, orqasiga yonidan qo'yib qo'yib yubordingiz.|001_speaker_0
+chunks/001_0535_speaker_0.wav|Tasavvur qilsa bo'ladimi? Kimdir shu jarayonda yuribdi, masalan. Sizni nima kam joyingiz bor? Inson avvalo o'zini kimligini bilishi kerak. Hazrati inson ekanligini anglashi kerak. Yer yuzidagi hamma narsa bizga xizmat qilayotganini unutmang. Nima bor bizga xizmat qilmayotgan? Yer yuzida aytinglar.|001_speaker_0
+chunks/001_0536_speaker_0.wav|Nima bor? Moddiyatdan bundoq qaranglar hamma narsa. O'rmonlarmi, tog'u toshlarmi, daryolarmi, dengizlarmi, ummonlarmi?|001_speaker_0
+chunks/001_0537_speaker_0.wav|Nima, cho'l-u biyobonlar, hammasi bizlarni foydamizga ishlayapti. Hammasidan nimadir yasab, ishlatyapmiz, mana, kiyim kiyyapmiz, binolarni quryapmiz, narsa yasayapmiz va hokazo, hokazo. Hammasi bizga xizmat qilyapti. Bizdagi bormi?|001_speaker_0
+chunks/001_0538_speaker_0.wav|Yo'q. Tovuq tuxumini tug'yapti, xo'roz qichqiryapti, sigir sutini beryapti. Kimga xizmat qilyapti? Hammasi insonga xizmat qilyapti. Qanday mavjudot ekanligingizni unutmang. Va har bir inson bir missiya bilan yaraladi. Kimdir anglab yetadi, kimdir esa yo'q. Muhim narsa, missiyani aniqlash va to'g'ri topish.|001_speaker_0
+chunks/001_0539_speaker_0.wav|Tasavvur qila olyapsiz-a?|001_speaker_0
+chunks/001_0541_speaker_0.wav|Erishadi dedim-ku.|001_speaker_0
+chunks/001_0542_speaker_0.wav|Inshaalloh shunga hammanglar guvoh bo'lasizlar. Kun keladi, shu qiz shu narsaga erishadi.|001_speaker_0
+chunks/001_0543_speaker_0.wav|Hissiyotlar|001_speaker_0
+chunks/001_0545_speaker_0.wav|Qilish kerak-da buni.|001_speaker_0
+chunks/001_0546_speaker_0.wav|Hissiyot ya'ni|001_speaker_0
+chunks/001_0548_speaker_0.wav|Qachongacha bunaqa yurmoqchisan? Hayajonlanib, dovdirab.|001_speaker_0
+chunks/001_0549_speaker_0.wav|O'zingizga o'zingiz, o'zingiz bilan o'zingiz gaplashyapsiz.|001_speaker_0
+chunks/001_0551_speaker_0.wav|Psixoterapiya|001_speaker_0
+chunks/001_0552_speaker_0.wav|Psixoterapiya. Inson yo'q narsaga o'zini ishontira oladimi? Nima deb o'ylaysiz?|001_speaker_0
+chunks/001_0553_speaker_0.wav|Kim yo'q narsaga o'zini ishontirgan shu paytgacha?|001_speaker_0
+chunks/001_0554_speaker_0.wav|Kim bu narsa absurd deb o'ylaydi? Inson bor narsaga ishonadi, yo'q narsaga ishona olmaydi.|001_speaker_0
+chunks/001_0555_speaker_0.wav|Kelinglar, mana shu narsani ko'pchiligimiz ishonarkanmiz, yana bir karra isbotlash uchun bitta kichkina bir terapiya o'tkazamiz.|001_speaker_0
+chunks/001_0556_speaker_0.wav|Suyanib o'tirib olinglar|001_speaker_0
+chunks/001_0559_speaker_10.wav|Ko'zlarimizni yumamiz|001_speaker_10
+chunks/001_0561_speaker_0.wav|Oftob bulutlar ortiga bir berkinib, bir ko'rinish beradi.|001_speaker_0
+chunks/001_0562_speaker_0.wav|Shamol yuzlaringizni ohista kelib silaydi.|001_speaker_0
+chunks/001_0563_speaker_0.wav|Oyoq yalangsiz, tepalik tomon yurib boryapsiz,|001_speaker_0
+chunks/001_0564_speaker_0.wav|Tonggi shudringdan qolgan namlikni oyoqlaringiz his qilyapti.|001_speaker_0
+chunks/001_0565_speaker_0.wav|Tepalikka chiqdingiz, atrof ko'z oldingizda kaftdek namoyon bo'ladi.|001_speaker_0
+chunks/001_0566_speaker_0.wav|O'pkangizni to'ldirib, tog' havosidan sipqorasiz.|001_speaker_0
+chunks/001_0567_speaker_0.wav|Bahri dilingiz yayraydi.|001_speaker_0
+chunks/001_0568_speaker_0.wav|Olis-olislardan soyning shovullashi, qushlarning sasi eshitiladi qulog'ingizga.|001_speaker_0
+chunks/001_0569_speaker_0.wav|O'ng tarafda, taxminan ikki yuz metr narida katta yuz yillik chinor turibdi.|001_speaker_0
+chunks/001_0570_speaker_0.wav|Chinor tomon yurib borasiz, unga yaqin kelganingizda, chinor ostiga solingan dasturxonga ko'zingiz tushadi.|001_speaker_0
+chunks/001_0571_speaker_0.wav|Dasturxon atrofi duxoba ko'rpachalar bilan to'la. Dasturxon ichida esa anvoyi nozi ne'matlar, meva-yi mastonlar.|001_speaker_0
+chunks/001_0572_speaker_0.wav|Tizzalab o'tirasiz-u, mevalar ichidan katta qip-qizil olmani olib, burningizga yaqin keltirib hidlaysiz.|001_speaker_0
+chunks/001_0573_speaker_0.wav|Olmaning ajib ifori dimog'ingizga uriladi.|001_speaker_0
+chunks/001_0574_speaker_0.wav|Chordana qurib o'tirib olasiz-u, mevalar ichidan katta limon bo'lagini olib, oldingizdagi oppoq likopchaga uni qo'yasiz-u, chap qo'lingiz bilan ushlab, o'ng qo'lingizga katta pichoqni olib, limonni ikkiga bo'lasiz. Va o'ng qo'lingiz bilan limon bo'laklaridan birini olib, og'zingizga yaqin keltirasiz-u, uni siqib...|001_speaker_0
+chunks/001_0575_speaker_0.wav|Sharbatini ichasiz. Etingiz junjikib ketadi, tishlaringiz qamashadi.|001_speaker_0
+chunks/001_0576_speaker_0.wav|Lablaringizni yalaysiz, limonning nordon ta'mini his qilyapsiz hamon, qo'lingizning orqa tomoni bilan lablaringizni artasiz.|001_speaker_0
+chunks/001_0577_speaker_0.wav|Atrofga razm solasiz. Oftob bulutlar ortiga bir berkinib bir ko'rinish beradi, mayin shabboda yuzlaringizga kelib uriladi, olisdan soyning sasi va qushlarning tovushi qulog'ingizga chalinadi.|001_speaker_0
+chunks/001_0578_speaker_0.wav|Murningizdan turasiz-u, olmani havoga otib-otib o'ynagancha sekin yurib, soy tomon oyoqyalang ketib boryapsiz.|001_speaker_0
+chunks/001_0579_speaker_0.wav|Ko'zlarimizni ochamiz|001_speaker_0
+chunks/001_0580_speaker_0.wav|Kim olmani hidini his qildi?|001_speaker_0
+chunks/001_0581_speaker_0.wav|Kim limonni ta'mini his qildi?|001_speaker_0
+chunks/001_0582_speaker_0.wav|Kim his qilmadi|001_speaker_0
+chunks/001_0583_speaker_0.wav|Kim his qilmadi? Bir kishi, ikki kishi, uch kishi. Shunaqami? To'rt kishi, besh kishi his qilmabdi.|001_speaker_0
+chunks/001_0584_speaker_0.wav|Tasavvur olami bilan ishlash kerak. Ko'proq badiiy kitob o'qish kerak bo'ladi. Chunki badiiy kitob insonni tasavvur olamini kengaytiradi. Tasavvur olami kengaysa, insonda tasvirlash imkoniyati kuchayadi.|001_speaker_0
+chunks/001_0585_speaker_0.wav|Tushunyapsizmi? Qarang, shuncha odam his qilyapti-ku bu narsani.|001_speaker_0
+chunks/001_0586_speaker_0.wav|Nima deb o'ylaysiz, qilsa bo'ladimi bu narsani yo'qmi?|001_speaker_0
+chunks/001_0588_speaker_15.wav|Tasavvurim meni juda ham kuchli. Siz aytganingizdek, ilmiy, badiiy, o'zbekcha, ruscha har xil kitoblar o'qiyman ko'p.|001_speaker_15
+chunks/001_0591_speaker_0.wav|Bizdan nimadir olishga kelgan bo'lsangiz, nimaga bu ishni qildingiz? Yoki agar hozir savol tug'iladiki, qolgan narsalarni ham blokladingizmi? Shu paytgacha berildi shuncha tavsiya, degan savol tug'iladi. Ya'ni.|001_speaker_0
+chunks/001_0592_speaker_0.wav|Bilaman degan pozitsiya bor-da. Bilaman men o'zi hamma narsani degan odamga o'zi hech narsa kerak emas. Chunki u hamma narsani biladi. O'zini qanday rivojlantirishini biladi. Masalan.|001_speaker_0
+chunks/001_0600_speaker_0.wav|O'zi majburanmassiz, lekin o'zi qabul qilishga.|001_speaker_0
+chunks/001_0602_speaker_0.wav|Shunchaki men bosib o'tgan yo'l bor. O'n besh yillik pedagogik faoliyat, olti ming kishida natijasini ko'rganmiz. Tavsiya sifatida beryapmiz. Lekin kun keladi, metodika o'zgaradi, boshqa yangi metodikalar paydo bo'lishi mumkin, masalan.|001_speaker_0
+chunks/001_0603_speaker_0.wav|balki sizga o'xshagan yigitlardan paydo bo'lar deyman, masalan. Ya'ni qarshi chiqib turib, yangi bir metodika yaratarsiz deyman.|001_speaker_0
+chunks/001_0607_speaker_0.wav|Manzilga betalofat yetib olish uchun nima qilish kerak?|001_speaker_0
+chunks/001_0608_speaker_0.wav|Men ham o'ttiz yoshimgacha|001_speaker_0
+chunks/001_0609_speaker_0.wav|O'zimcha o'ylardim, ya'ni ustoz kerakmi o'zim, ustoz ehtiyoj bormi? Samouchkaman deb o'zimcha o'zimdan faxrlanardim-da.|001_speaker_0
+chunks/001_0610_speaker_0.wav|Ko'p narsani o'zim o'rganganman, masalan. Keyin qaradimki, bu narsa noto'g'ri ekan. O'zi o'rgangani yaxshi insonni, lekin albatta ustoz bo'lishi shart va taslimiyat kerak bo'ladi.|001_speaker_0
+chunks/001_0611_speaker_0.wav|Taslim bo'lish, masalan, uni fikrlariga qarshi borish emas, taslimiyat bo'lsagina undan manfaat yetadi sizga.|001_speaker_0
+chunks/001_0612_speaker_0.wav|Bu bitta narsa bilan misol keltirishim mumkin. Men o'tgan yil mashina oldim. Mashinamni|001_speaker_0
+chunks/001_0617_speaker_0.wav|Bir hikmat ochildiki, agar sen manzilingga betalofat yetib bormoqchi bo'lsang,|001_speaker_0
+chunks/001_0618_speaker_0.wav|Senga bir ustoz kerak ekan. Chunki chorrahadan o'tayotgan paytingda bu yoqdan o'ngdan yoki chapdan shayton keladi-yu, nafsing bir zarba beradi.|001_speaker_0
+chunks/001_0619_speaker_0.wav|O'sha yerda ag'aniysan va manzilga o'z vaqtida yetib bora olmaysan va betalofat yetib bora olmaysan, balki umuman yetib bora olmasliging mumkin. Demak, ustoz to'xta desa, to'xtaysan, bor, u yursa yurasan. Ana o'shanda ko'p narsani hikmati ochiladi degan bir narsa ochilgan o'sha paytda.|001_speaker_0
+chunks/001_0620_speaker_0.wav|Shunchaki bir misol keldi, umuman tavsiya sifatida beryapman. Olasizmi, olmaysizmi, o'zingiz bilasiz.|001_speaker_0
+chunks/001_0622_speaker_0.wav|Kimda kim agar men faqat o'zim o'rganaman deydigan holatda bo'ladigan bo'lsa, bu noto'g'ri ekanligini aytmoqchiman. O'zimni hayot tajribamda mana hozir qirq bir yoshga kirgan bo'lsam, o'zim anglab yetgan jihatlarimdan kelib chiqib aytyapman.|001_speaker_0
+chunks/001_0623_speaker_0.wav|O'zanga qaytamiz. O'zanga qaytamiz. Psixoterapiya tushunarli bo'ldi, a? Psixoterapiya tushunarli bo'ldi. Endi, eng muhim narsa nima o'zi?|001_speaker_0
+chunks/001_0624_speaker_0.wav|Hayajonni yengish uchun eng muhim narsa,|001_speaker_0
+chunks/001_0625_speaker_0.wav|Yo'q, tajriba.|001_speaker_0
+chunks/001_0626_speaker_0.wav|Tajriba|001_speaker_0
+chunks/001_0627_speaker_0.wav|Omma oldiga chiqib nutq so'zlash.|001_speaker_0
+chunks/001_0628_speaker_0.wav|Undan ham zo'r usul bor, o'rgataymi?|001_speaker_0
+chunks/001_0629_speaker_0.wav|Omma oldiga chiqib nutq so'zlash.|001_speaker_0
+chunks/001_0630_speaker_0.wav|Ana undan ham zo'ri bor. Imkon tug'ildi deguncha nutq so'zlash. Qaranglar, mana uchchalasi ham umuman bir-biriga o'xshamaydigan usullarda.|001_speaker_0
+chunks/001_0631_speaker_0.wav|Ya'ni nimadir deyilyapti bu yerda. Nazariy bilimni olishingiz mumkin, lekin uni amaliyotda sinab ko'rmasangiz foydasi yo'q.|001_speaker_0
+chunks/001_0632_speaker_0.wav|Ommani oldiga chiqib,|001_speaker_0
+chunks/001_0633_speaker_0.wav|Gapiraverish kerak. Mayli hayajonlaning, mayli qo'rquv bo'lsin, mayli uchga bo'lsin, mayli to'rt oling.|001_speaker_0
+chunks/001_0634_speaker_0.wav|O'zidan o'zi besh ololmaydi odam.|001_speaker_0
+chunks/001_0636_speaker_0.wav|Hech kim onasini qornidan mutaxassis bo'lib tushmaydi. Inson yillar davomida shakllanadi. To'g'rimi yo'qmi? Shuning uchun eng muhim narsa bu tajriba. Tadbirlarda mana hozir zo'r qilyapti mana shu yigitlar. Kim o'rnidan turib savol berayotgan bo'lsa, fikr bildirayotgan bo'lsa,|001_speaker_0
+chunks/001_0637_speaker_0.wav|o'zi uchun zo'r bir challenge bu, tajriba. Ya'ni siz o'sha his-hayajoningiz bilan kurashyapsiz.|001_speaker_0
+chunks/001_0638_speaker_0.wav|O'zingizni ustingizda ishlayapsiz. Imkon tug'ildimi, turing savol bering. Imkon tug'ildimi, turing fikr bildiring. Imkon tug'ildimi, shundoq chiqib kameraga intervyu bering. Mayli, hayajonlaning, lekin bu zo'r bir tajriba bo'ladi siz uchun.|001_speaker_0
+chunks/001_0639_speaker_0.wav|Ana endi tizimlashtirish uchun nimaga e'tibor berishimiz kerak? Hayajon mavzusini yopamiz. Qisqacha tushuntirib o'taman, tizimlashtirish uchun.|001_speaker_0
+chunks/001_0640_speaker_0.wav|Bitta narsani bilib olishimiz kerak, ya'ni bitta narsa u o'zi uchta narsa.|001_speaker_0
+chunks/001_0641_speaker_0.wav|Yutuq so'zlashdan oldin inson uchta narsani aniq bilishi kerak. Nimani gapirmoqchiman, nima uchun gapirmoqchiman va qanday yetkazaman degan savolga aniq javob bo'lishi kerak sizda.|001_speaker_0
+chunks/001_0644_speaker_0.wav|Nimani gapirmoqchiman? Sizda tezis bo'lishi kerak. Birinchi, mana bu narsa bilan boshlayman. Ikkinchi, mana bu narsa bilan davom ettiraman. Dalil sifatida mana buni ishlataman. Oxirida mana bunday xulosa yasayman degan xarita bo'lishi shart.|001_speaker_0
+chunks/001_0645_speaker_0.wav|Tayyorgarliksiz nutq so'zlash xatodir, yodingizdan chiqmasin. Har doim.|001_speaker_0
+chunks/001_0649_speaker_0.wav|Nutqdan maqsad atrofni o'zgartirish bo'lishi kerak.|001_speaker_0
+chunks/001_0650_speaker_0.wav|Ya'ni maqsad olqish olish bo'lishi kerak emas. Maqsad olqish olish bo'lishi kerak emas.|001_speaker_0
+chunks/001_0651_speaker_0.wav|Chunki olqish yaxshilikka olib kelmaydi. Inson doim olqish olaversa, olqish olaversa, olqish uchun ishlashi noto'g'ri bo'ladi.|001_speaker_0
+chunks/001_0652_speaker_0.wav|O'ch bo'lib qoladi odamni nafsi bu narsaga. Ha, kibrga ketib qoladi.|001_speaker_0
+chunks/001_0653_speaker_0.wav|Shuning uchun maqsad atrofni o'zgartirish. Maqsad seni faoliyatingdan hamma manfaat olsin, foyda ko'rsin, odamlar o'zgarsin. Sen shunday bir nutq so'zlaginki, shunday gapirginki, odamlarni, yuz ta odam eshityaptimi yo ellik ta, bitta odam bo'lsa ham yo ikkita odam hayotini o'zgartirsin.|001_speaker_0
+chunks/001_0654_speaker_0.wav|Tushunyapsiz-a? Vau, zo'r gapirdi, qarsaklar, olqishlar. Gap bo'lishi mumkin emas. Juda ta'sirli gapirdi. Lekin nima oldi auditoriya bundan? Qanday hikmat olyapti bundan? Qanday manfaat olyapti, qanday insight olyapti bu nutqdan, bu chiqishdan?|001_speaker_0
+chunks/001_0655_speaker_0.wav|Mana shu savolga javob bo'lishi kerak. Shunchaki olqish olish uchun, shunchaki e'tirof etilish uchun yoki hammadan shunchaki ajralib turish uchun gapirish kerak emas. Bu narsa noto'g'ri bo'ladi.|001_speaker_0
+chunks/001_0656_speaker_0.wav|Buni bilib olganingizdan keyin o'zingiz uchun, ana endi qanday yetkazaman degan savolga javob topasiz.|001_speaker_0
+chunks/001_0657_speaker_0.wav|Tizim bilan, ishonch bilan,|001_speaker_0
+chunks/001_0658_speaker_0.wav|Va texnikalarni ishga solib.|001_speaker_0
+chunks/001_0659_speaker_0.wav|Eye contact, texnika. Mimika, m-m, mimikalar ishlayaptimi? Texnika. Jezlar, texnika.|001_speaker_0
+chunks/001_0660_speaker_0.wav|Tana tili texnika. Lokatsiyalar bo'ylab yurilarkan, bu ham bir texnika. Auditoriyani teng ushlab turish uchun e'tiborini barcha texnikalar bir xil ishlatilishi shart. Pauzalar texnika. Ora-orada hazil qo'llab turarkansiz, bu ham bitta texnika.|001_speaker_0
+chunks/001_0661_speaker_0.wav|Ohangdorlik bilan gapirarkansiz, bu ham bitta texnika. Ana shu texnikalarga to'g'ri amal qilarkansiz va ularni to'g'ri o'rinlarda ishlatarkansiz, auditoriyani soatlab boshqara olasiz. Auditoriyaga soatlab ta'sir o'tkaza olasiz.|001_speaker_0
+chunks/001_0662_speaker_0.wav|Endi formula bir xil eslab qolinglar har bitta nutq to'rt qismdan iborat bo'ladi to'rt qismdan iborat bo'ladi kirish rivoj kulminatsiya yakun|001_speaker_0
+chunks/001_0663_speaker_0.wav|Kirishda mavzuni dolzarbligi, uni ahamiyati haqida gapiriladi.|001_speaker_0
+chunks/001_0664_speaker_0.wav|rivojida unga oid ba'zi statistika, misollar keltirilishi mumkin. Kulminatsiyada o'sha misolni qo'llab-quvvatlovchi fakt, fakt, dalil ishlatiladi. Yaqin o'tmish, uzoq o'tmishda|001_speaker_0
+chunks/001_0665_speaker_0.wav|Siz yashayotgan hududda yoki xorijda sodir bo'lgan qandaydir fakt, dalil, voqea ishlatilishi shart va yakunda xulosa bo'lishi shart. Xulosani qanday yakunlaysiz? Iqtibos bilanmi, she'r bilanmi, nima bilan, voqea bilanmi yakunlaysiz?|001_speaker_0
+chunks/001_0666_speaker_0.wav|Nima qilsangiz, nutqni ta'sirchan holatda eslab qoladi auditoriya. Bu savollarga javob bo'lishi shart sizda. Ana shu to'rt qismli formulaga amal qilgan odam ko'p gapirmaydi.|001_speaker_0
+chunks/001_0667_speaker_0.wav|Aniq gapiradi, lo'nda sodda gapiradi.|001_speaker_0
+chunks/001_0668_speaker_0.wav|vaqt limitidan tashqariga chiqib ketib qolmaydi. Va fikrlarni tartibga solishdagi mana shu sakkiztami, yettita tamoyil bor. Aniq va sodda bo'lishi kerak fikrlaringiz. Tushunarli bo'lishi kerak.|001_speaker_0
+chunks/001_0669_speaker_0.wav|Mantiqqa to'g'ri kelishi kerak, kerakli miqdorda bo'lishi kerak, me'yordan oshib ketmasligi shart, vaqt chegarasidan oshmasligi, mavridi bo'lishi. Bemavrid bu narsani qilib bo'lmaydi.|001_speaker_0
+chunks/001_0670_speaker_0.wav|va esda qolarli bo'lishi shart. Mana shu yettita tamoyilga amal qilish kerak bo'ladi, fikrlarni tartibli yetkazishda. Va bunga qo'shimcha ravishda fikrlarni tizimli qilish uchun sizga maslahatim, ko'p kitob o'qish.|001_speaker_0
+chunks/001_0671_speaker_0.wav|Ko'p kitob o'qish maslahat beriladi, ya'ni asosan hikoyalarni o'qishdan boshlash yoki nimaga? Chunki hikoyalar ma'lum bir tizimga asoslanib yoziladi.|001_speaker_0
+chunks/001_0672_speaker_0.wav|Bir voqea boshlanadi, rivojlanadi, u borib bitta tugun bo'ladi, tugun oxirida yechim topadi. Ko'proq hikoya, uch, besh, o'n varoqli hikoyalarni o'qiydigan odamda o'z-o'zidan tizimli gapirish imkoniyati paydo bo'lishni boshlaydi. Buni tajribamizda ko'rganmiz. Va yana bitta yaxshi usul bor.|001_speaker_0
+chunks/001_0673_speaker_0.wav|Kundalik tutish kim kundalik tutadi|001_speaker_0
+chunks/001_0674_speaker_0.wav|A kim tundalik tutadi|001_speaker_0
+chunks/001_0675_speaker_0.wav|Yo'qmi, tundalik tutadiganlar?|001_speaker_0
+chunks/001_0676_speaker_0.wav|Bu ishlar rejasi haqidagi kundalik emas. Bu bo'lib o'tgan voqealar kundaligi. Kim kun davomida sodir bo'lgan voqealarni yozib yuradi?|001_speaker_0
+chunks/001_0677_speaker_0.wav|Bugun mana bunaqa holat bo'ldi, mana bunaqa, mana bunaqa bo'ldi, undan mana bunaqa xulosa oldim va hokazo, hokazo. Har kuni yozadiganlar bormi?|001_speaker_0
+chunks/001_0678_speaker_0.wav|Haftada ikki-uch kun yozib qo'yadiganlar bormi? Zo'r. Mana shu narsa ham fikrlarni tizimlashtirishga yordam beradi. Ya'ni, kun davomida sodir bo'lgan voqealarni badiiy qochirimlar bilan yozishga harakat qilish. Bu zo'r usul.|001_speaker_0
+chunks/001_0679_speaker_0.wav|Oddiy voqeani badiiy qochirimlar bilan yozasiz. Masalan, ertalab turdingiz, deraza ochiq turgan ekan, qaradingiz, bolalar futbol o'ynab yuribdi, qo'shnilaringizni ko'rdingiz.|001_speaker_0
+chunks/001_0681_speaker_0.wav|Pastga tushib mashinangizni qizdirib tursangiz, sinfdoshingiz kelib qoldi. U bilan birga yo'lga tushdingiz, ketdingiz. Yo'l-yo'lakay maktab davrini eslab ketdingiz, keyin uni o'sha yerda qayerdadir tashladingiz, bo'ldi, sal nariroqda ishxonangiz bor edi, kirdingiz borib, qarasangiz boshlig'ingiz yordamchi turgan ekan.|001_speaker_0
+chunks/001_0682_speaker_0.wav|Hamma narsa tayyormi dedi. Bugun tadbir bo'lishi kerak-da, hamma narsa tayyor dedim. Chiqdim bitta kofe ichib ishimni boshlab yubordim. Mana shu o'ttiz sekundlik narsani qandoq qilib badiiy qochirimlar bilan yozsa bo'ladi?|001_speaker_0
+chunks/001_0684_speaker_0.wav|Shamol darpardalarni ohista tebratardi. Pardani bir chetga surdim-u, yuqori qavatdan uyimiz hovlisiga boqdim, boqsam, mahalla o'smirlari ertalabdan qiy-chuv futbol o'ynashardi.|001_speaker_0
+chunks/001_0685_speaker_0.wav|Mahallamizda qo'shni bo'lib biz bilan yashaydigan Abdusattor aka farzandlaridan birini maktabga, birini bog'chaga eltish uchun ularni qo'llaridan ushlagancha shaxdam qadamlar bilan bekat tomon yurib borardi. Mahallamizda ma'lum-u mashhur Kuzya laqabli mushugimiz navbatdagi tungi sayrdan qaytib kelayotgandi.|001_speaker_0
+chunks/001_0686_speaker_0.wav|Baykachang bo'lganim uchun biroz etim junjikdi. Derazani yopdim-u, yuz-qo'limni yuvib nonushtaga o'tirdim. Nonushta qilib bo'lgach, tushdan so'ng soat ikki yarimlarda Markaziy Univermag oldida otam bilan ko'rishishga kelishib oldik. Ularni duolarini oldim-u, pastga tushdim.|001_speaker_0
+chunks/001_0687_speaker_0.wav|Mashinamni o't oldirib tursam, yoshlikdagi sinfdoshim, do'stim, mahalladoshim Ulug'bek kelib qoldi. U bilan so'rashib, ko'risharkanmiz. Yo'limiz bir tarafga ekanligi oshkor bo'ldi. Mashinaga o'tirdik, yo'lga tushdik.|001_speaker_0
+chunks/001_0688_speaker_0.wav|Mahalla boshida turli tomonlarga borishni maqsad qilib chiqqan, turli yoshdagi, turli qiyofa,|001_speaker_0
+chunks/001_0689_speaker_0.wav|turli maqsadlar bilan chiqqan mahalladoshlarimga ko'zim tushdi. Bekatda turgan mahalladoshlarimga.|001_speaker_0
+chunks/001_0692_speaker_0.wav|har doimgidek hammadan vaqtli kelgan. Ammo u bugun boshqacharoq, biroz bashangroq kiyinib kelgan edi. Sababi tushga yaqin kasb bayramimiz munosabati bilan ishxonada tadbir bo'lishi kerak edi. Men media yo'nalishiga javobgar bo'lganim uchun texnik asbob-uskunalar|001_speaker_0
+chunks/001_0693_speaker_0.wav|Chaymi yoki yo'q deya so'radi. Bir kun avval hammasi taxt qilib qo'yilganini aytdim-u, yuqori qavatga o'z xonamga chiqdim. Ishni doim bir finjon qahva bilan boshlayman. Bugun ham bu odatimni kanda qilmadim. Kofe mashinasida bir finjon qahva damladim-u, ish stolimga o'tirib qoldim.|001_speaker_0
+chunks/001_0694_speaker_0.wav|Ishlar jadvaliga boqdim.|001_speaker_0
+chunks/001_0695_speaker_0.wav|Boyagi yigirma yigirma besh soniyalik voqea ana shunday shaklda badiiy qochirimlar bilan yozildi|001_speaker_0
+chunks/001_0696_speaker_0.wav|Nima uchun davralarda jurnalistlar, nima uchun yozuvchilar, shoirlar boshqalardan ko'ra ta'sirliroq nutq so'zlay olishadi? Sababi nima?|001_speaker_0
+chunks/001_0697_speaker_0.wav|Chunki ular har kuni yozadi, o'chiradi, yozadi, o'chiradi, yozadi, o'chiradi, tahrir qiladi. Bu sizni tahrir imkoniyatingizni kuchaytiradi va ichki olamingizni taftish qilish imkonini beradi. Mayli, ertaga yozuvchi bo'lmassiz, lekin ertaga kim bo'lishingizni bilmaysiz-ku.|001_speaker_0
+chunks/001_0698_speaker_0.wav|Qayerdan bilamiz hozir ichinglarda kim o'tiribdi? Qaysi vazir o'tiribdi, masalan? Qaysi yirik kompaniyani rahbari o'tiribdi ichinglarda? Bizlar bilmaymiz.|001_speaker_0
+chunks/001_0699_speaker_0.wav|Ammo umid qilamiz. Xuddi mana bu ikki inson kabi. Ular ham bir kun kitob yozaman deb o'ylamagan. Hozir kiringlar, mana Barak Obamani Promised Land asari turibdi.|001_speaker_0
+chunks/001_0700_speaker_0.wav|Muqaddas zamin degan asar. Besh yuz qanchadir ham dollarga turibdi. Limited edition, o'zi qo'l qo'yib bergan, dastxat qo'ygan.|001_speaker_0
+chunks/001_0701_speaker_0.wav|boshqacha, juda sifatli holatda chiqarilgan, elektron versiyasi bor va o'zi audio qilgan. O'sha uchta uchlikni besh yuz qanchadir ham dollardan sotishyapti.|001_speaker_0
+chunks/001_0702_speaker_0.wav|Umuman mana shu kitob ikki ming o'n to'qqiz yilda chiqqan bo'lsa, ikki ming yigirma, o'n to'qqizda chiqqan, olti million nusxada sotildi shu paytgacha. Elektron, natura va audio ko'rinishda.|001_speaker_0
+chunks/001_0704_speaker_0.wav|Bir kishi o'qigan ekan loaqal|001_speaker_0
+chunks/001_0705_speaker_0.wav|Har ikkalasini mazmuni bir-biriga juda yaqin. Oddiy qishloq bolasi, oddiy bola qanday qilib prezidentlikkacha yetib kelgani to'g'risida asar bu. Ikkalasini ham voqea liniyasi bir-biriga juda o'xshash.|001_speaker_0
+chunks/001_0707_speaker_0.wav|Bular ham ertaga yozuvchi bo'laman demang. Hozir yaqinda Barak Obamani boshqa kitobi chiqdi. Bitta kitobni olti million nusxada sotilishini tasavvur qilyapsizlarmi?|001_speaker_0
+chunks/001_0708_speaker_0.wav|Ishlashinglar keragi yo'q keyin.|001_speaker_0
+chunks/001_0710_speaker_0.wav|Chunki haqiqatda hozir kitobxonlar ko'payyapti sekin-sekin. Kitobxonlik o'zi alohida mavzu, bu bo'yicha bizlarni bir kunlik treningimiz bor.|001_speaker_0
+chunks/001_0712_speaker_0.wav|Kitob masalasi juda katta ahamiyatga ega o'zi asli. Insonni kamolotida, insonni rivojlanishida, uni nutqi rivojlanishida va hokazo, hokazo holatlarda. Shaxsiy rivojlanishida.|001_speaker_0
+chunks/001_0714_speaker_0.wav|Boya aytib o'tdim-ku, ovozni qandoq jarangdor qilish mumkin? Shu mashqlarni o'rgataman sizlarga. To'g'ri o'tirib olsanglar,|001_speaker_0
+chunks/001_0715_speaker_0.wav|To'g'ri o'tirib olamiz. Qaddimizni ko'tarib. Bu ovoz jarangdorligini oshirishga yordam beradigan mashq.|001_speaker_0
+chunks/001_0716_speaker_1.wav|Xo'p, alohida-alohida shaklda buni|001_speaker_1
+chunks/001_0717_speaker_1.wav|Turtib-turtib, xoh bilan ijro qilsa ham bo'ladi, yoki cho'zib-cho'zib ijro qilsa ham bo'ladi. Foydali har ikkisi. Demak, avvalo ovozimizni sal qizdirib olamiz. Nafas olamiz.|001_speaker_1
+chunks/001_0731_speaker_1.wav|O'zi eng to'g'ri ovoz kimda bilasizlar?|001_speaker_1
+chunks/001_0733_speaker_1.wav|Xo'rozda, sigirda. Orqa mahalladan eshitiladi-ku ovoz.|001_speaker_1
+chunks/001_0738_speaker_1.wav|Yaxshi. Endi shuni boshqacharoq qilib aytamiz, ya'ni qof bilan.|001_speaker_1
+chunks/001_0740_speaker_1.wav|Uyda, yuqoriga qarab, otishinglar kerak. Xuddiki koptok misoli. Tennis koptogi qanday otilib chiqadi apparatdan? Ko'rganmisizlar? Tennis apparatini? Otadi. Xuddiki miltiqdan u qanday otib chiqadi?|001_speaker_1
+chunks/001_0753_speaker_18.wav|Savolim, o'zi auditoriyada gapirishga deyarli hayajonlanmayman, bemalol gapiraveraman. Faqat hozir o'zim biznes klubda, ko'lda, sotuvda ishlayapman.|001_speaker_18
+chunks/001_0756_speaker_18.wav|Keyin bosim bo'lib qolib, uje ketdi-da uje. Gapirmoqchi bo'lgan gaplarim ham esimdan chiqib ketib qoladi. Shunaqa holat bor, ustoz, menda. Nima qilsamki, shu holat mendan ketadi.|001_speaker_18
+chunks/001_0757_speaker_18.wav|Javob uchun oldindan rahmat so'z.|001_speaker_18
+chunks/001_0759_speaker_0.wav|Buning uchun sizga muhit kerak. Muhit kerak. Speaking clublarimiz bor bizni.|001_speaker_0
+chunks/001_0760_speaker_0.wav|Men yechim, ya'ni bu yerda kursni tiqishtirmayapman, men yechim beryapman. Agar shunaqa muhit bo'lsa, boshqa joyda boring shunaqa muhitga. Nutq so'zlashga imkon beradigan, sizni xatolaringizni to'g'irlaydigan. Tushunyapsizmi?|001_speaker_0
+chunks/001_0762_speaker_0.wav|Sizga feedback beradigan va sizni korreksiya qilib turadigan ustoz yo'q u yerda. Shuning uchun ko'pchilik manfaat ololmaydi. Hatto kitob o'qib chiqib, tajribamda bo'lgan o'n sakkiz ta nutqni rivojlantirishga oid kitob o'qiganman degan bir inson treningimizga kelib,|001_speaker_0
+chunks/001_0763_speaker_0.wav|Bir oylik treningimizda qatnashgan. O'n sakkiz ta kitob o'qib hech qanaqa foyda ololmaganman, lekin kursda o'qidim-u, foydasini ko'rdim degan.|001_speaker_0
+chunks/001_0766_speaker_0.wav|o'sha savollarga javob topish kerak. Yechim bor. Hamma narsani yechimi bor. Masalan, men hozir qarayapman, kuchli tomoningiz o'ziga bo'lgan ishonchi baland bolani, ovozi ham yaxshi, tembri zo'r.|001_speaker_0
+chunks/001_0767_speaker_0.wav|Tushunyapsizmi? Kuchli tomoningiz shu. Endi ohangni rivojlantirish kerak, boya men aytgan narsalar ustida ishlash kerak, yechim bo'ladi, Xudo xohlasa. Keyingi savol. Kimga beramiz? Qani, qani.|001_speaker_0
+chunks/001_0770_speaker_12.wav|Ular e'tibor qilishadiki, o'zini yoqtirgan spikeri bo'ladi. Ingliz tilida bo'lsin, rus tilini o'rganayotganlar bo'lsa ham, o'ziga bitta yaxshi intonatsiyasi yoqadigan, tonlari, hamma narsasi yoqadigan o'sha bir insonga taqlid qilib o'rganishadi.|001_speaker_12
+chunks/001_0772_speaker_0.wav|Yaxshi. Men ikki ming sakkizinchi, ikki ming to'qqiz yillarda, katta avlod vakillari biladi, Yoshlar kanalida ishlab yurganimda, bu nimadan yasalgan degan loyiha bo'lardi, eslaysizlarmi?|001_speaker_0
+chunks/001_0773_speaker_0.wav|Bu nimadan yasalgan, o'shani bir mavsumini men o'qiganman.|001_speaker_0
+chunks/001_0775_speaker_0.wav|Juda ko'p seriallarni tarjima dublyaj qilib, xalqqa yetkazilishida bosh-qosh bo'lgan inson.|001_speaker_0
+chunks/001_0776_speaker_0.wav|Men yoshligidan Shohruxxonni ovozini eshitib, Sanjar Sa'dullayevga taqlid qilardim.|001_speaker_0
+chunks/001_0777_speaker_0.wav|Sanjar akaga tortib ketyapsan derdilar menga. Sanjar Sadullayevga tortib ketyapsan. Haqiqatda o'zim eshitib ko'rsam, o'zim bilmagan holatda taqlid qilar ekanman.|001_speaker_0
+chunks/001_0779_speaker_0.wav|Hech kimga keragi yo'q ikkinchi abzal Rafiqovni, hech kimga keragi yo'q ikkinchi Ozodbek Nazarbekovni. Inson o'zi bo'lishi kerak. Buning uchun mehnat kerak bo'ladi, buning uchun ustoz kerak bo'ladi.|001_speaker_0
+chunks/001_0780_speaker_0.wav|Qoniqarli bo'ldimi javob?|001_speaker_0
+chunks/001_0782_speaker_19.wav|Podpolkovnik|001_speaker_19
+chunks/001_0790_speaker_19.wav|Yanvarda uje davom etsa pensiya.|001_speaker_19
+chunks/001_0791_speaker_19.wav|Berayotgan savolim shundan iborat. Nutqni oilaga, ya'ni oilani tarbiyasiga ishlatish|001_speaker_19
+chunks/001_0792_speaker_19.wav|Yo'llari qanday? Ayolga o'zini fikrini to'liq yetkazib berish. Bugungi kunda statistika bo'yicha ajrashishlar ham, ajrashishlar ham juda ko'p. I farzandlarni tarbiyasiga bo'lgan muammolar ham juda ko'p.|001_speaker_19
+chunks/001_0795_speaker_0.wav|Shunday|001_speaker_0
+chunks/001_0796_speaker_19.wav|Avtobuslarda ham, metroda ham ko'p yuraman. Hozirgi yoshlar oldingi yoshlarga nisbatan|001_speaker_19
+chunks/001_0797_speaker_19.wav|Ilm bor, tarbiya nisbatan kamroq. Bu meni albatta shaxsiy fikrim. Sababi men o'tirgan joydan o'zimdan bir yosh kichkina yoki bir yosh katta inson bo'lsa ham men o'tira olmayman joyimda, halovat bilan.|001_speaker_19
+chunks/001_0799_speaker_19.wav|Ularga qaysi ohang yoki nutq yoki o'sha so'zni kuchidan foydalangan holda tarbiyaviy ahamiyatini yetkazishimiz kerak.|001_speaker_19
+chunks/001_0800_speaker_0.wav|Bir ustozimiz aytgandilar, rahmat savol uchun.|001_speaker_0
+chunks/001_0801_speaker_0.wav|Farzandingni tarbiyalab nima qilasan sen o'zingni tarbiyala? Chunki farzand, ya'ni qush inida ko'rganini qiladi deganlar.|001_speaker_0
+chunks/001_0802_speaker_0.wav|Biz gapirganimizni emas, qilganimizni qiladi farzandlarimiz.|001_speaker_0
+chunks/001_0803_speaker_0.wav|Endi hozir xohlaymizmi yo'qmi, jamiyatda bu holat bor, mavjud. Masalan, men Millat Umidi universitetini talabalarini qadriyatli deb bilaman-da. Masalan, shunaqa bir joylarga boramiz, xol, masalan, tasavvur qiling, hamma kirib chiqib yuradigan joy. U joyda|001_speaker_0
+chunks/001_0806_speaker_0.wav|yonidan o'tib ketasan, qaraysan ham farosat ishlamaydi-da. To'xta, men o'rnimdan turishim kerak, men ayol xilqatidagi insonman. Meni tarbiyam, uyimdagi tarbiyani ko'rsatyapman men hozir kelib hammani oldida degan narsa yo'q. Bunga qo'pol qilib aytganda, tupurib qo'ygan ko'pchilik.|001_speaker_0
+chunks/001_0808_speaker_0.wav|O'zim baxtli bo'lsam bo'ldi-da, men boshqalar bilan nima ishim bor deydi-ku. O'sha holatga tushib qolgan afsuski. Lekin hammani ham unaqa deyolmaymiz.|001_speaker_0
+chunks/001_0811_speaker_0.wav|Masalan, ko'p-da qilinadigan ishlar. Masalan, bolalarni olib faqat Magic City, Tashkent Cityga yuguravermasdan, Amirsoyga, tog'ga yuguravermasdan, dam olish kunlari borib bolalarni olib, masalan, kutubxonaga olib borsa bo'ladi. U anaqada, Amir Temur xiyobonidami? Anaqa bor.|001_speaker_0
+chunks/001_0812_speaker_0.wav|Bolalar kutubxonasi bor.|001_speaker_0
+chunks/001_0815_speaker_0.wav|Qarovsiz qolib ketgan bir insonni uyiga borib turib, uyini masalan bir hamma yoqni yig'ishtirib, bir tozalab, shu jarayonda ishtirok etsin farzand. Bozorlik qilib olib borib beraylik, bir ovqat pishirib, o'shani bir yedirib qo'yganingizni ko'rsin o'sha bola. Masalan.|001_speaker_0
+chunks/001_0816_speaker_0.wav|Sayohat, masalan, hamma joyga qilsa bo'ladi. Qabristonga ham sayohat qilsa bo'ladi, kerak bo'lsa, ibrat olish uchun. Bu bizlarni tanlovimiz bo'lyapti, ko'proq o'sha nafsga qarab ketyapti-da, ko'proq ko'ngilxushlikka, maishat, dam olishga qarab ketyapmiz ko'proq. Nima kutamiz? O'zimiz shu sharoitni yaratib beryapmiz-ku o'zimiz bu narsani.|001_speaker_0
+chunks/001_0818_speaker_3.wav|Ustoz, aytiladiki, inson ikki narsasi.|001_speaker_3
+chunks/001_0819_speaker_3.wav|Tili va qalbi bilandir, hikmat bilan so'zla va oliy himmatli bo'l deyiladi.|001_speaker_3
+chunks/001_0822_speaker_3.wav|Qalbni qattiqlashtirib qo'yadigan narsa. Bu nuqtada ergashtiruvchi o'laroq qalbni qanday saqlab qolish mumkin?|001_speaker_3
+chunks/001_0823_speaker_0.wav|O'zimdan kelib chiqib aytaymi?|001_speaker_0
+chunks/001_0827_speaker_0.wav|Va bizni soha vakillari qaqqa borsa, shu falonkas, taniqli insonlar, ya'ni.|001_speaker_0
+chunks/001_0828_speaker_0.wav|O'ch bo'ladi. Agarda kimda kim uni taniy olmasa, yo tanimasa, yoki taniganini tan olmasa, ensasi qotadi. Men o'zim guvoh bo'lganman bu narsaga. Shaxsan o'zimda ham bo'lgan bu hol, ya'ni yulduzlik kasali.|001_speaker_0
+chunks/001_0829_speaker_0.wav|Shuhrat, bundan bir o'n besh yillar oldin o'sha to'rtta kanal ishlagan payt, hozir nechta? O'n besh yigirma ta telekanal bor, nechta boshlovchi bor? Biz ishlagan paytlari, katta avlod vakillari bo'ladi, ikki ming o'n ikki yilgacha to'rttagina kanal bo'lardi.|001_speaker_0
+chunks/001_0831_speaker_0.wav|Kuchli bo'lardi. Qaqqa borsak tanishardi, qaqqa borsak ishimiz bitardi, masalan, va shunaqa bo'ladi shekilli va bu tabiiy holat deb o'ylaganmiz. U paytda tarbiya bo'lmagan, ruhiy tarbiya, ustoz bo'lmagan bu narsani tushuntiradigan va atrofimizdagilarga aziyat yetkazib qo'ygan paytimiz bo'lgan. Masalan, dilini og'ritib qo'ygan paytimiz bo'lgan.|001_speaker_0
+chunks/001_0832_speaker_0.wav|Ba'zilar bizdan uzoqlashgan paytlari bo'lgan. Va buni tarbiyalash uchun keyin qilgan ishlarimiz bor.|001_speaker_0
+chunks/001_0833_speaker_0.wav|Ammo inson har qancha harakat qilmasin, befoyda. Bu yo'lda ustoz kerak. O'sha qalb ilmidan boxabar bo'lgan, nafs ilmidan boxabar bo'lgan, ustoz kerak va jamoa kerak. Shu yo'lda kurashadiganlar. Chunki bitta odam o'zi yolg'iz kurasha olmaydi nafs bilan.|001_speaker_0
+chunks/001_0835_speaker_0.wav|Bir tirmizakmiz u uchun.|001_speaker_0
+chunks/001_0836_speaker_0.wav|Yaralganimizga yigirma, o'ttiz, qirq yil bo'ldi. Uni yaralganiga necha yil bo'ldi?|001_speaker_0
+chunks/002_0008_speaker_6.wav|Shu yigit kuni kecha kelib, yo go'sht kombinatinimi, yo xalata kombinatini olib bersangiz, deb erkalik qilib qoldilar.|002_speaker_6
+chunks/002_0009_speaker_3.wav|Rostdan qaraymizmi?|002_speaker_3
+chunks/002_0010_speaker_6.wav|Ha, rostdan, rodnoy qaynim.|002_speaker_6
+chunks/002_0011_speaker_3.wav|Xotiningizni ukasi a|002_speaker_3
+chunks/002_0012_speaker_6.wav|Ha, xotinimni tug'ishgan ukasi.|002_speaker_6
+chunks/002_0013_speaker_3.wav|Axir siz kimsan? SSSR Oliy Sovetining deputatisiz. Menimcha, o'zingiziyam bunaqangi ishlarga qurbingiz yetadi.|002_speaker_3
+chunks/002_0014_speaker_6.wav|Endi kechirasiz-u, siz turganda bizga yo'l bo'lsin, Asadbey aka. Shuning uchun o'zingiz bir qo'llab yubormasangiz bo'lmaydi.|002_speaker_6
+chunks/002_0020_speaker_6.wav|Men tomondan qanaqa yordam kerak bo'lsa, men doim xizmatingizga tayyorman.|002_speaker_6
+chunks/002_0025_speaker_3.wav|Menimcha,|002_speaker_3
+chunks/002_0031_speaker_6.wav|Siz xotirjam bo'ling, men sizga tobe'man. Umrbod xizmatingizda bo'lay, bey aka, ishoning menga, rahmat.|002_speaker_6
+chunks/002_0043_speaker_3.wav|O'zingiz bilasiz, bu dunyoda odamdan bir narsa qoladi.|002_speaker_3
+chunks/002_0083_speaker_19.wav|Farg'onaga ja kamroq opketdinglar.|002_speaker_19
+chunks/002_0093_speaker_22.wav|Kayfim bor edi, kechirim so'raganman.|002_speaker_22
+chunks/002_0108_speaker_32.wav|Uch kishi yetarli.|002_speaker_32
+chunks/002_0112_speaker_32.wav|Aql hal qiladi. Mayli, seniyam sazang o'lmasin. Bor, endi besh kishi bo'la qolsin.|002_speaker_32
+chunks/002_0120_speaker_35.wav|Bu idoraga odamni nima uchun chaqirishadi, bilasizmi?|002_speaker_35
+chunks/002_0123_speaker_35.wav|Anvarjon, mening sizga samimiy maslahatim shuki, dissertatsiyangizni qaytadan ko'rib chiqing.|002_speaker_35
+chunks/002_0124_speaker_35.wav|Birinchidan|002_speaker_35
+chunks/002_0125_speaker_35.wav|ilmiy ishingizga O'rta Osiyo Rossiyaga o'z ixtiyori bilan qo'shilgan degan g'oyani kiritasiz.|002_speaker_35
+chunks/002_0135_speaker_35.wav|Ko'p yillardan beri amal qilib kelinayotgan g'oyalarga|002_speaker_35
+chunks/002_0136_speaker_35.wav|Qarshilik ko'rsatmaganingiz ma'qul.|002_speaker_35
+chunks/002_0137_speaker_35.wav|Negaki bu narsaning oqibati yaxshi bo'lmaydi.|002_speaker_35
+chunks/002_0139_speaker_35.wav|Olma tumanida.|002_speaker_35
+chunks/002_0140_speaker_35.wav|Yigirma yetti yasharlik yigit Qozog'istonning o'z ixtiyori bilan Rossiyaga qo'shilganligi mavzusida doktorlik dissertatsiyasini yoqlabdi, sizning yoshingizda.|002_speaker_35
+chunks/002_0142_speaker_37.wav|Siz Amerikadagi yangilikni eshitmabsiz. Uch yashar bola hindularning ona yerini o'z ixtiyori bilan bo'shatib, rezervatsiyaga chiqib ketishi mavzusida|002_speaker_37
+chunks/002_0146_speaker_37.wav|Men ahmoq bekorga vaqt o'tkazgan ekanman onamning qorinlarida.|002_speaker_37
+chunks/002_0149_speaker_35.wav|Siz hozir ham mutlaqo boshqa ishlar bilan shug'ullanib yuribsiz shekilli|002_speaker_35
+chunks/002_0165_speaker_35.wav|Mavzuni o'zgartiraman|002_speaker_35
+chunks/002_0176_speaker_35.wav|Institutda bo'layotgan gaplarni yetkazib turasiz.|002_speaker_35
+chunks/002_0177_speaker_35.wav|Yo'q, bu ish sotqinlikka kirmaydi.|002_speaker_35
+chunks/002_0178_speaker_35.wav|Balki chin vatanparvarlikdir,|002_speaker_35
+chunks/002_0179_speaker_39.wav|Jonim bilan, aka, jonim bilan. Lekin menga ish qolganmikin?|002_speaker_39
+chunks/002_0181_speaker_35.wav|Sizni ogohlantirib qo'yay|002_speaker_35
+chunks/002_0182_speaker_35.wav|Tilingiz sizni ko'p balolarga yo'liqtiradi.|002_speaker_35
+chunks/002_0185_speaker_36.wav|Tilxatniyam do'ndirdim|002_speaker_36
+chunks/002_0186_speaker_35.wav|Beraman ushbu tilxatni|002_speaker_35
+chunks/002_0210_speaker_43.wav|Inver, menimcha, ikki olima o'yin qilyapti.|002_speaker_43
+chunks/002_0211_speaker_44.wav|Oh, menga qara!|002_speaker_44
+chunks/002_0212_speaker_44.wav|Men seni nimaga yuborgandim?|002_speaker_44
+chunks/002_0213_speaker_44.wav|Menga latta chaynarlik qilmagin.|002_speaker_44
+chunks/002_0218_speaker_45.wav|Sen... sen nima qip bo'lganingni bilasanmi o'zi? Sen... o'zingga hukm chiqarib qo'yding!|002_speaker_45
+chunks/002_0228_speaker_45.wav|Yarim soat qoldi. Yo'qol.|002_speaker_45
+chunks/002_0234_speaker_48.wav|Zelixonag'a|002_speaker_48
+chunks/002_0235_speaker_48.wav|Hamma qilgan yaxshilaringizga rozi bo'ling.|002_speaker_48
+chunks/002_0236_speaker_48.wav|O'zbekistonga borganingizda,|002_speaker_48
+chunks/002_0237_speaker_48.wav|Men sizni qo'y so'yib emas, tuya so'yib kutib olaman, tuya!|002_speaker_48
+chunks/002_0259_speaker_52.wav|Bekorga nobud bo'ldi-da, bola bechora.|002_speaker_52
+chunks/002_0260_speaker_52.wav|Eshitmagan ekanman. Xudo rahmat qilsin.|002_speaker_52
+chunks/002_0267_speaker_51.wav|Bu yerga tushib qolganingizcha ezilyapsiz.|002_speaker_51
+chunks/002_0268_speaker_51.wav|Ko'p ezilavermang, ukam, ezilavermang. Bu yerni faqat nomi kun-u, xolos. Bo'lmasa, ja zo'r joy.|002_speaker_51
+chunks/002_0269_speaker_51.wav|Mana, Anvarjon, mana shu yerda,|002_speaker_51
+chunks/002_0276_speaker_51.wav|Bir kuni deng|002_speaker_51
+chunks/002_0277_speaker_51.wav|Oqshom payti ko'chaga chiqib tursang,|002_speaker_51
+chunks/002_0285_speaker_51.wav|Ha, endi... Xudo insof beribdi-da, dedim-u, ha, mayli, deb mashinasiga o'tirdim.|002_speaker_51
+chunks/002_0286_speaker_51.wav|Shu desang|002_speaker_51
+chunks/002_0287_speaker_51.wav|Bu qizig'ar moshinasiga o'tirishim bilan jar tarafga g'izillatib ketdi.|002_speaker_51
+chunks/002_0290_speaker_51.wav|Dada topmas, yerda mashinani to'xtatdi-da,|002_speaker_51
+chunks/002_0293_speaker_52.wav|Oldimda jar|002_speaker_52
+chunks/002_0299_speaker_52.wav|Ko'rpani tagidan sizga qarab yotibman, uka, gapni ochig'i, men sizga aytsam, soppa-sog'man, ha, ha, endi...|002_speaker_52
+chunks/002_0307_speaker_54.wav|Assalomu alaykum. Asadbek akam chaqirgan ekanlar.|002_speaker_54
+chunks/002_0311_speaker_53.wav|Nima sizga, shaharbek darvozami?|002_speaker_53
+chunks/002_0319_speaker_53.wav|Haydar akamni so'rab, haligi Botir degan qovoq bor-u, o'sha kelibdi. Qarz ekan, ishimni to'g'rilab bersin deyapti, kiraversinmi?|002_speaker_53
+chunks/002_0323_speaker_53.wav|Undan keyin anavi Vinzavodni chaqirgan ekansiz. Ko'zoynak-chi? U ham ketaversinmi?|002_speaker_53
+chunks/002_0324_speaker_3.wav|Sharif Namozovmi?|002_speaker_3
+chunks/002_0325_speaker_53.wav|Bilmayman, ko'zoynak-chi?|002_speaker_53
+chunks/002_0326_speaker_57.wav|Nega haydaysan? O'shani kutib turibmiz-ku! Chaqir!|002_speaker_57
+chunks/002_0338_speaker_3.wav|Shu zavod ila|002_speaker_3
+chunks/002_0345_speaker_59.wav|Yangicha vino olish usulini taklif qiluvdim.|002_speaker_59
+chunks/002_0346_speaker_59.wav|Portugaliyaliklar juda ham qiziqib qolishdi.|002_speaker_59
+chunks/002_0347_speaker_59.wav|Agar shu usulim qo'llanilsa, birinchidan, zavoddagi ishchilar soni uchdan ikkiga qisqarishi mumkin.|002_speaker_59
+chunks/002_0348_speaker_59.wav|Ikkinchidan, ishlab chiqarish hajmi uch barobarga oshib, mahsulot sifati jahon standarti darajasiga ko'tariladi.|002_speaker_59
+chunks/002_0349_speaker_4.wav|Biz zavodni sotib olamiz.|002_speaker_4
+chunks/002_0351_speaker_4.wav|Siz bilan men.|002_speaker_4
+chunks/002_0353_speaker_59.wav|Hazillashmang. Mening pulim yo'q. Undan keyin bu... davlat tuzavot-ku.|002_speaker_59
+chunks/002_0360_speaker_4.wav|Milliarder zavodlaram|002_speaker_4
+chunks/002_0364_speaker_0.wav|O'tiring|002_speaker_0
+chunks/002_0368_speaker_4.wav|Rejamiz ikki bosqichdan iborat bo'ladi. Birinchisida, siz chetda turasiz, boshqalar...|002_speaker_4
+chunks/002_0370_speaker_4.wav|Bu orada biz zavodni sotib olamiz.|002_speaker_4
+chunks/002_0378_speaker_4.wav|Kerak bo'lsa esa o'zimiz topvolamiz.|002_speaker_4
+chunks/002_0417_speaker_37.wav|Anavilarning hammasi meni jinni deyapti.|002_speaker_37
+chunks/002_0418_speaker_68.wav|Bekor aytishibdi. O'zlari, jinni ularning gapiga xafa bo'lmang.|002_speaker_68
+chunks/002_0419_speaker_68.wav|Menga qarang, bu kasalxonada|002_speaker_68
+chunks/002_0420_speaker_68.wav|Bemorlarni urishadi deyishyapti, shu to'g'rimi?|002_speaker_68
+chunks/002_0431_speaker_37.wav|Qo'rqmay hazillashdim|002_speaker_37
+chunks/002_0432_speaker_37.wav|Bularni olib olaman|002_speaker_37
+chunks/002_0435_speaker_37.wav|Qolganlarini opketavering|002_speaker_37
+chunks/002_0438_speaker_68.wav|Tan ketib qolmang|002_speaker_68
+chunks/002_0475_speaker_68.wav|Anvar aka|002_speaker_68
+chunks/002_0476_speaker_68.wav|Hadeb xafa bo'lib siqilavermang, xo'pmi? Yaqinda uyga chiqazvorishadi.|002_speaker_68
+chunks/002_0478_speaker_68.wav|Iye, u nima deganingiz?|002_speaker_68
+chunks/002_0499_speaker_3.wav|Haydar akang ko'rinmaydi. Tinchlimi?|002_speaker_3
+chunks/002_0501_speaker_3.wav|Anavi sharif namozi bor-u, o'shandan ko'z-quloq bo'ptirlaring, tag'in tunov kundek gapni biron joyda gullab qo'ymasin.|002_speaker_3
+chunks/002_0503_speaker_77.wav|Assalomu alaykum|002_speaker_77
+chunks/002_0506_speaker_3.wav|Nima ishi bor ekan|002_speaker_3
+chunks/002_0509_speaker_77.wav|Bizani bolalamas|002_speaker_77
+chunks/002_0529_speaker_3.wav|Qori, qanaqa shamol uchirdi?|002_speaker_3
+chunks/002_0543_speaker_3.wav|Gunohim bormi-yo'qmi, qiyomatda ma'lum bo'ladi. Shuning uchun gapi chaynamasdan, to'g'ri maqsadga o'tavering: siz Volgaizni yo'qotib, alamzada bo'p kelgan odamsiz.|002_speaker_3
+chunks/002_0547_speaker_3.wav|Nima g'irromlik?|002_speaker_3
+chunks/002_0548_speaker_3.wav|Qori avvalgi safar machitga sarflangan pullarini harom deb imomlikdan bosh tortgandingiz.|002_speaker_3
+chunks/002_0549_speaker_3.wav|Endi g'irromlik deysiz, o'ylab gapiryapsizmi?|002_speaker_3
+chunks/002_0550_speaker_3.wav|Siz kimsiz o'zi? To'rttagina surani ko'z yumib yodlab beradigan xorvachchasiz, xudoyimassiz!|002_speaker_3
+chunks/002_0551_speaker_3.wav|Sizlarning kitobinglarda tuhmatchini nima qilish kerak, deyishgan.|002_speaker_3
+chunks/002_0561_speaker_3.wav|Xo'p. Mening pullarim harom ekan.|002_speaker_3
+chunks/002_0565_speaker_86.wav|Meni otam|002_speaker_86
+chunks/002_0566_speaker_3.wav|Otangizni yaxshi bilaman. Andijonda mashhur telpayfurush. Telpayfurushlarning nayrangini ham yaxshi bilaman.|002_speaker_3
+chunks/002_0568_speaker_3.wav|Xudoyiga borib, Qur'onni o'qib turib, tugunning uchiga necha pul tugilarkin, deb kutib yurgan mo'ltan odamsan-u,|002_speaker_3
+chunks/002_0573_speaker_0.wav|Jirillama|002_speaker_0
+chunks/002_0578_speaker_0.wav|Volga ni topib berishadi.|002_speaker_0
+chunks/002_0587_speaker_88.wav|Qo'ying, unaqa demang! Yaqinda ham yana tuzalib ketasizlar.|002_speaker_88
+chunks/002_0588_speaker_37.wav|Hamma tuzalib ketsa, siz ishsiz qolasiz-da. Odamlargayam qiyin bo'ladi. Kim jinni, kim sov ajratolmay qiynalib yurishadi.|002_speaker_37
+chunks/002_0595_speaker_89.wav|Uning ustiga yangi dorilar berishibdi.|002_speaker_89
+chunks/002_0601_speaker_37.wav|Mayli, bo'lar ish bo'ldi. Menga qarang, shu dorini berdim deb daftaringizga yozib qo'yavering, xo'pmi? Men uning evaziga sizga chiroyli latifa aytib beraman, a?|002_speaker_37
+chunks/002_0604_speaker_88.wav|Yetar, rahmat.|002_speaker_88
+chunks/002_0632_speaker_97.wav|Sodiq|002_speaker_97
+chunks/002_0641_speaker_37.wav|Sekin yoniga kelib o'sha jinnidan: "Boshqalar qani?" deb so'rashsa, haligi jinni: "Mundoq qilib qarab, kishi topshirgani do'konga ketishdi", debdi.|002_speaker_37
+chunks/002_0643_speaker_37.wav|Dilobarxon, nega kulmadingiz?|002_speaker_37
+chunks/002_0644_speaker_37.wav|Tushunmadingiz shekilli|002_speaker_37
+chunks/002_0647_speaker_88.wav|Yana ustingizdan bosh vrachga shikoyat qilib yurishmasdan.|002_speaker_88
+chunks/002_0648_speaker_36.wav|Agar o'sha jinnilarga o'xshab,|002_speaker_36
+chunks/002_0650_speaker_36.wav|O'zimni tashlab borardim|002_speaker_36
+chunks/002_0651_speaker_36.wav|Do'kon ishlamayotgan bo'lsayam tashavorardim.|002_speaker_36
+chunks/002_0652_speaker_36.wav|Bu yerdan qutulishni|002_speaker_36
+chunks/002_0656_speaker_38.wav|Hovlining yomon nimasi ekan|002_speaker_38
+chunks/002_0660_speaker_30.wav|Onammiyam o'sha kunmda.|002_speaker_30
+chunks/002_0667_speaker_38.wav|Bo'ldi, qiz.|002_speaker_38
+chunks/002_0670_speaker_30.wav|O'shanda sizga hammasini aytmagandim,|002_speaker_30
+chunks/002_0672_speaker_30.wav|Taqdir taqozosi bilan mana ota-bola tutinib qoldik. Endi aytsam bo'ladi.|002_speaker_30
+chunks/002_0673_speaker_30.wav|Bu yerlarda|002_speaker_30
+chunks/002_0674_speaker_30.wav|Dong'i ketgan bir Asadbey degani bo'lardi.|002_speaker_30
+chunks/002_0678_speaker_30.wav|Shunaqami?|002_speaker_30
+chunks/002_0680_speaker_30.wav|U vaqtlarda men ham mashhur ashulachi edim.|002_speaker_30
+chunks/002_0681_speaker_30.wav|Bir kuni nima bo'ldi yu|002_speaker_30
+chunks/002_0682_speaker_30.wav|Bir shilimshiq degani bilan qarta o'ynaganim esimda.|002_speaker_30
+chunks/002_0683_speaker_30.wav|Hammasi shundan boshlandi.|002_speaker_30
+chunks/002_0712_speaker_96.wav|Endi nimani chalasiz, xofiz?|002_speaker_96
+chunks/002_0714_speaker_96.wav|Yo'q, yo'q, yo'q, unchalik past ketmang. Axir obro'li, xopishsiz.|002_speaker_96
+chunks/002_0715_speaker_96.wav|Yaxshi emas. Nima dedingiz?|002_speaker_96
+chunks/002_0722_speaker_109.wav|Ag'in, o'zingiz bilasiz,|002_speaker_109
+chunks/002_0724_speaker_109.wav|O'chir ovozingni, bor tashqariga chiq, hozir bir joyga o'tib kelishimiz kerak.|002_speaker_109
+chunks/002_0725_speaker_111.wav|Bo'lmasa bu o'yinni|002_speaker_111
+chunks/002_0744_speaker_114.wav|Uzr, meni kechirasizlar.|002_speaker_114
+chunks/002_0747_speaker_114.wav|Endi menga ruxsat. Rahmat sizlarga.|002_speaker_114
+chunks/002_0748_speaker_114.wav|Kalitni bersangiz.|002_speaker_114
+chunks/002_0750_speaker_109.wav|Qanaqa kalit? Nima deyapsiz?|002_speaker_109
+chunks/002_0751_speaker_109.wav|Moshinani yutqizganingiz esingizdan chiqdimi?|002_speaker_109
+chunks/002_0754_speaker_109.wav|Taqsir, qimorda hazil bo'lmaydi.|002_speaker_109
+chunks/002_0755_speaker_109.wav|Siz bolam bilan qittay tekib turing,|002_speaker_109
+chunks/002_0756_speaker_109.wav|Men bir joyga o'tib kelaman.|002_speaker_109
+chunks/002_0758_speaker_109.wav|Kelib yeyman|002_speaker_109
+chunks/002_0760_speaker_96.wav|Endi xo'piz|002_speaker_96
+chunks/002_0761_speaker_96.wav|Dunyoning ishi shunaqa. Xafa bo'lmaysiz. Hozir ikkalamiz o'tirib, kovob yeymiz. Teq-teq olamiz.|002_speaker_96
+chunks/002_0763_speaker_117.wav|Opga kabobingni!|002_speaker_117
+chunks/002_0764_speaker_96.wav|Bu o'yin shunaqa. Hali chikka, hali pikka.|002_speaker_96
+chunks/002_0765_speaker_96.wav|Mana undan oling.|002_speaker_96
+chunks/002_0766_speaker_96.wav|Bo'lar ish bo'ldi|002_speaker_96
+chunks/002_0767_speaker_96.wav|Kaupdan oling. Diqqat bo'lavermang, xofiz.|002_speaker_96
+chunks/002_0778_speaker_121.wav|Biz ham tug'ib|002_speaker_121
+chunks/002_0784_speaker_121.wav|Hayot baxtga egiz.|002_speaker_121
+chunks/002_0785_speaker_121.wav|Shuncha edi, bizni sen yaratding, zolimlik.|002_speaker_121
+chunks/002_0786_speaker_121.wav|Zulm cherigiga|002_speaker_121
+chunks/002_0788_speaker_121.wav|Qondagi isyonlar devga yem bo'ldi.|002_speaker_121
+chunks/002_0789_speaker_121.wav|Tillodek imkonlar xasga teng bo'ldi, bizni sen yaratding.|002_speaker_121
+chunks/002_0790_speaker_121.wav|Nohaqlik|002_speaker_121
+chunks/002_0799_speaker_121.wav|Atrofda na bir do'st,|002_speaker_121
+chunks/002_0800_speaker_121.wav|Nada bir sirdosh, bizni sen yaratding.|002_speaker_121
+chunks/002_0801_speaker_121.wav|Tuzg'oqli|002_speaker_121
+chunks/002_0806_speaker_121.wav|Qachondir bir bola|002_speaker_121
+chunks/002_0807_speaker_121.wav|Bor bo'lar|002_speaker_121
+chunks/002_0808_speaker_121.wav|Bizni sen yaratding, shal|002_speaker_121
+chunks/002_0809_speaker_121.wav|Bizni sen yaratding, shaytanat.|002_speaker_121

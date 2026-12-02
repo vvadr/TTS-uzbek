@@ -25,6 +25,8 @@ def venv(config, step):
     """The venv folder a step runs in."""
     if step in config.NEMO_STEPS:
         return config.ROOT / ".venv-nemo"
+    if step in config.DIARIZEN_STEPS:
+        return config.ROOT / ".venv-diarizen"
     return config.ROOT / ".venv-denoise"
 
 

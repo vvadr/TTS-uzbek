@@ -13,6 +13,7 @@ What the pipeline makes:
       Chunks that fail stay in dataset/, with the reasons written next to them.
 """
 
+import os
 from pathlib import Path
 
 
@@ -24,12 +25,17 @@ from pathlib import Path
 
 # Name of this run. Everything the pipeline makes goes into runs/<RUN>/.
 # None puts it in the project root instead.
-RUN = "test"
+#   "test"           the main dataset: Nemotron diarizes (02), DiariZen checks (08)
+#   "diarizen_main"  the same two recordings with the roles swapped (2026-12-01): DiariZen diarizes, Nemotron checks
+# To run another run without editing this file, put TTS_RUN=<name> before the command:
+#   TTS_RUN=diarizen_main scripts/run_pipeline.sh 07 08
+RUN = os.environ.get("TTS_RUN", "test")
 
 # The wav files of data/raw_audios/ to use. They are numbered 001, 002, ... in this sorted order.
 # None = every wav in the folder.
 AUDIOS = [
     "oziga_ishonchi_pastlar_bu_X8HMbORv14U.wav",
+    "shaytanat_qism_milliy_serial_AsthRnnwvD4.wav",
 ]
 
 # ----- Audio and execution -----
@@ -68,8 +74,36 @@ DATASET = BASE / "dataset"                    # 04-06: chunks/*.wav and metadata
 DATASET_TRAIN = BASE / "dataset_train"        # 07: the training set (clean chunks only) with train.txt / val.txt
 LOG_DIR = BASE / "logs"                       # scripts/run_pipeline.sh and full.ipynb write the log of each step here
 
-# Steps that must run in .venv-nemo (NeMo needs Python 3.12). Every other step runs in .venv-denoise.
-NEMO_STEPS = ["02", "07"]
+# ----- Which diarization model does what -----
+
+# DIARIZER:        who diarizes the recordings in 02; its speakers become the chunks' speakers.
+# SPEAKER_CHECKER: who checks every chunk of the training set for a second speaker in 08 (it only flags).
+# Each is "nemotron" or "diarizen". They follow the run, so that a run is always made the same way.
+if RUN == "diarizen_main":
+    DIARIZER = "diarizen"
+    SPEAKER_CHECKER = "nemotron"
+else:
+    DIARIZER = "nemotron"
+    SPEAKER_CHECKER = "diarizen"
+
+# ----- The venv of every step (made from the two choices above) -----
+
+# Steps that must run in .venv-nemo (NeMo needs Python 3.12): 07 (TitaNet), and 02 / 08 when Nemotron does them.
+NEMO_STEPS = ["07"]
+
+# Steps that must run in .venv-diarizen (DiariZen needs numpy 1.26 and its own pyannote-audio 3.1.1).
+# Every other step runs in .venv-denoise.
+DIARIZEN_STEPS = []
+
+if DIARIZER == "nemotron":
+    NEMO_STEPS.append("02")
+else:
+    DIARIZEN_STEPS.append("02")
+
+if SPEAKER_CHECKER == "nemotron":
+    NEMO_STEPS.append("08")
+else:
+    DIARIZEN_STEPS.append("08")
 
 
 # ======================================================================================================================
@@ -82,7 +116,8 @@ NEMO_STEPS = ["02", "07"]
 ISOLATOR_MODEL = "inworld/voice-isolator"
 
 # "auto" = bf16 on the GPU (the precision the model was trained in); "fp32" = full precision.
-ISOLATOR_PRECISION = "auto"
+# fp32 since 2026-12-01: the best quality the model can give, slower than bf16.
+ISOLATOR_PRECISION = "fp32"
 
 # ----- Processing windows -----
 
@@ -110,19 +145,24 @@ DIAR_ON_CLEAN = True
 
 # ----- Streaming -----
 
-# The model's streaming settings, counted in frames of 80 ms (the values of the model card, about 30 s of latency).
+# The model's streaming settings, counted in frames of 80 ms (12.5 frames = 1 second).
+# Since 2026-12-01 they are set for the best result, not for a short delay (the model card's values were
+# 340 / 40 / 40 / 300 / 264, about 30 s of latency). Bigger chunks give each decision more context and a bigger
+# speaker memory remembers more of every voice. Together they hold 600 + 40 + 80 + 500 = 1220 frames (98 s),
+# just under the 105 s sessions the model was trained on: going further would take it past what it has seen.
 DIAR_STREAMING = dict(
-    chunk_len=340,                # frames the model processes at once
-    chunk_right_context=40,       # frames it looks ahead after each chunk
-    fifo_len=40,                  # recent frames kept in a queue between chunks
-    spkcache_update_period=300,   # frames between updates of the speaker memory (NeMo uses at least chunk_len: 340)
-    spkcache_len=264,             # frames the speaker memory holds (the model's memory of every voice)
+    chunk_len=600,                # frames the model processes at once (48 s)
+    chunk_right_context=40,       # frames it looks ahead after each chunk (3.2 s)
+    fifo_len=80,                  # recent frames kept in a queue between chunks (6.4 s)
+    spkcache_update_period=600,   # frames moved into the speaker memory at a time: NeMo needs chunk_len..chunk_len + fifo_len
+    spkcache_len=500,             # frames the speaker memory holds, the model's memory of every voice (40 s)
 )
 
 # ----- Speaker detection -----
 
 # A speaker counts as talking in a frame when the model's probability is at least this.
-# Two speakers at once above it = "overlap".
+# Two speakers at once above it = "overlap". (DiariZen gives no probabilities: as the DIARIZER, its turns become
+# 1 where a speaker talks and 0 elsewhere, so any threshold counts its turns as they are.)
 DIAR_THRESHOLD = 0.8
 
 
@@ -271,6 +311,15 @@ SPEAKER_MODEL = "nvidia/speakerverification_en_titanet_large"
 # Chunks shorter than this don't count towards a speaker's average voice.
 MIN_EMB_SEC = 2.0
 
+# ----- Merging the speakers that are one voice -----
+
+# A diarizer can give one person two names, and 07 then joins them. Nemotron's name for the host of oziga changed
+# after an hour (speaker_0 became speaker_5); DiariZen split the voices of the serial into many fragments.
+# Two speakers of the same recording are joined when their average voices (TitaNet, chunks of at least MIN_EMB_SEC)
+# are at least this close (cosine); the one with more speech keeps its name. Measured on 2026-12-01: the two halves
+# of one speaker's chunks are 0.85-1.0 apart, different people up to 0.65. None = never join.
+MERGE_SPEAKERS_MIN_COSINE = 0.8
+
 # ----- Loudness -----
 
 # Every training chunk is brought to this loudness (ITU-R BS.1770)...
@@ -356,6 +405,76 @@ MIN_SPEAKER_CONF = 0.3
 
 # The overall confidence. None = not checked.
 MIN_CONFIDENCE = None
+
+
+# ======================================================================================================================
+# 08 speaker check, and DiariZen's settings
+# ======================================================================================================================
+#
+# 08: SPEAKER_CHECKER (above) listens to every chunk of dataset_train/ on its own and flags the chunks in which it
+# hears two or more speakers. A flagged chunk stays in train.txt / val.txt, gets a note in metadata.json and a line in
+# dataset_train/flagged_speakers.csv.
+#
+# The DIARIZEN_ settings below are used wherever DiariZen runs: in 02 when it is the DIARIZER (whole recordings), in
+# 08 when it is the SPEAKER_CHECKER (one chunk at a time). Nemotron's settings are in the 02 section.
+# DiariZen runs in .venv-diarizen: on the Spark that is torch 2.8.0+cu129, on the GPU (0.35 s per chunk). DiariZen's
+# own torch 2.1.1 only runs on the CPU there (about 5 s per chunk); that venv is kept as .venv-diarizen-cpu.
+
+# ----- DiariZen's models -----
+
+# The DiariZen model (WavLM-Large pruned to 20% + Conformer, then VBx clustering).
+# Its weights are CC BY-NC 4.0: research and academic use only.
+DIARIZEN_MODEL = "BUT-FIT/diarizen-wavlm-large-s80-md"
+
+# The voice-fingerprint model DiariZen uses to tell the voices apart.
+DIARIZEN_EMBEDDING = "pyannote/wespeaker-voxceleb-resnet34-LM"
+
+# ----- When a chunk is flagged -----
+
+# A speaker counts only when the SPEAKER_CHECKER hears them for at least this many seconds inside the chunk.
+# Two or more such speakers = flagged. (Shorter bits are often a breath or a click given to someone else.)
+SPEAKER_CHECK_MIN_SEC = 0.3
+
+# ----- DiariZen's settings (set for the best result, not for speed: 2026-12-01) -----
+
+# Seconds of audio DiariZen looks at in one window: the 16 s its model was made for.
+# A chunk (08) up to that long is one window (about 0.35 s on the Spark's GPU); a recording (02) is many.
+DIARIZEN_SEG_SEC = 16
+
+# How far the window moves each time, as a share of the window: 0.025 = every 0.4 s (DiariZen's default is 0.1).
+# Smaller = every moment is judged by more windows; only chunks longer than one window get slower.
+DIARIZEN_STEP = 0.025
+
+# How many windows are processed together. It changes speed and memory, not the result.
+DIARIZEN_BATCH = 32
+
+# True = smooth DiariZen's speech decisions over time, so very short flickers disappear.
+DIARIZEN_MEDIAN_FILTER = True
+
+# How the speakers of the windows are joined: "VBxClustering" (DiariZen's default) or "AgglomerativeClustering".
+DIARIZEN_CLUSTERING = "VBxClustering"
+
+# The fewest and the most speakers DiariZen may find in one recording (02) or one chunk (08).
+DIARIZEN_MIN_SPEAKERS = 1
+DIARIZEN_MAX_SPEAKERS = 20
+
+# How close two voices must be to start in the same group. Higher = fewer groups, so fewer speakers.
+# This and the three below are DiariZen's tuned values: changing them changes how many speakers it finds,
+# not how well it listens.
+DIARIZEN_AHC_THRESHOLD = 0.6
+
+# VBxClustering only: the first grouping rule, how much the voice evidence counts (Fa), how strongly the number of
+# speakers is held down (Fb), and the size each voice fingerprint is shrunk to before comparing.
+DIARIZEN_AHC_CRITERION = "distance"
+DIARIZEN_FA = 0.07
+DIARIZEN_FB = 0.8
+DIARIZEN_LDA_DIM = 128
+
+# VBxClustering only: the most refinement rounds VBx may run (DiariZen's default is 20).
+DIARIZEN_MAX_ITERS = 50
+
+# AgglomerativeClustering only: groups with fewer windows than this do not count as a speaker.
+DIARIZEN_MIN_CLUSTER_SIZE = 13
 
 
 # ======================================================================================================================

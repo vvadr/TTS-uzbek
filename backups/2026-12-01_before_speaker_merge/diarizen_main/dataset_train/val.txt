@@ -1,0 +1,11 @@
+chunks/001_0037_speaker_0.wav|Hozir o'zi aslida ishonchi past-u, lekin bilaman pozitsiyasida o'tirgan odam bor-da.|001_speaker_0
+chunks/001_0251_speaker_0.wav|Kim ertalab uyg'onganida boshi og'rib uyg'onadi. Ko'taraylik, ko'taraylik, kelinglar, necha kishi? Ertalab uyg'onganingizda boshingiz og'rib uyg'onadi. Olti kishi.|001_speaker_0
+chunks/001_0299_speaker_0.wav|Yaxshi. Biron marta menda bu holat bo'lmagan. Biron marta meni yuzimga telefon tushib ketmagan. Nimaga? Chunki men hech qachon bunaqasiga yotmayman. Balki telefonga yuzim bilan tushgan paytlarim bo'lgan.|001_speaker_0
+chunks/001_0364_speaker_0.wav|Bizni metodikamizda bor bu narsa, sof talaffuzga erishish uchun yong'oq va qalam mashqlari bor.|001_speaker_0
+chunks/001_0380_speaker_0.wav|Boya sezdinglarmi, mashq qilganimizda bitta nafas mashqini o'zida ovoz ham o'zgargan, o'zgardi. Kimda o'zgardi ovozingiz? Sinab ko'rdinglarmi? Men gapirib ko'rsatmadim-da sizlarga, gapiringlar demadim-da. Gapirganinglarda sezardinglar, ovozinglar ham o'zgarardi.|001_speaker_0
+chunks/001_0392_speaker_0.wav|Xo'p. Endi, ovozni jarangdor qilish uchun bugungi kunni oxirida mashq beraman sizlarga.|001_speaker_0
+chunks/001_0442_speaker_0.wav|To'qson besh foiz odammi?|001_speaker_0
+chunks/001_0447_speaker_0.wav|Xo'p, yaxshi. Terlash, sovuq ter bosadi. Ichdan qizish bo'ladi lekin.|001_speaker_0
+chunks/001_0464_speaker_0.wav|Lekin uni ishlata olish imkoniyatingizga bog'liq. Ishontira olasizmi avvalo o'zingizni?|001_speaker_0
+chunks/001_0703_speaker_0.wav|Kim o'qigan mana shu mo'jiza sodir bo'lmaydi kitobini? Bormi o'qiganlar?|001_speaker_0
+chunks/001_0765_speaker_0.wav|Tushunyapsizmi? Balki monotondir, bilmaysiz-ku. O'zingizni eshitib ko'ring, diktofonga yozing-da, eshiting. Shu odam sizni ishontira olyaptimi o'zi? O'zingiz ishonarmidingiz o'sha odamga? O'zingizga ya'ni.|001_speaker_0

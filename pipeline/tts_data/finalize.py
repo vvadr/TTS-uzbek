@@ -4,6 +4,9 @@
 What happens, in order:
 
     1. TitaNet makes a "voice fingerprint" (an embedding) of every chunk; they are kept in config.CACHE_DIR/speakers.npz.
+       Speakers of the same recording whose average voices are at least MERGE_SPEAKERS_MIN_COSINE close are joined into
+       one (merge_speakers(): a diarizer can give one person two names); a joined chunk keeps its old name in
+       "speaker_before_merge" (and its file name).
        A speaker's average voice = the duration-weighted mean of their chunks of at least MIN_EMB_SEC
        (without the chunk being scored: "leave one out").
        scores.speaker:  conf    = how close the chunk's voice is to its speaker's average voice (cosine, 0-1);
@@ -47,7 +50,7 @@ TWO_SPEAKERS = re.compile(r"(?:^|\s)[–—](?=\s|\w)")
 
 # What a low score of each stage means, in words (used in the reasons).
 MEANING = {
-    "diarization": "Nemotron unsure who speaks",
+    "diarization": "the diarization unsure who speaks",   # guardrails() names the model (config.DIARIZER)
     "speech": "SAVA unsure it is speech",
     "boundaries": "an edge cuts through speech",
     "denoise": "much noise or music under the speech",
@@ -82,7 +85,7 @@ def guardrails(config, chunk):
         reasons.append("no text: the ASR heard no words")
 
     if is_unknown:
-        reasons.append("speaker unknown: Nemotron gave this speech to nobody")
+        reasons.append(f"speaker unknown: {common.diarizer_name(config)} gave this speech to nobody")
 
     # ----- checks with a setting -----
     if config.MIN_TRAIN_SEC is not None and chunk["duration"] < config.MIN_TRAIN_SEC:
@@ -138,9 +141,14 @@ def guardrails(config, chunk):
         if is_unknown and stage in ("diarization", "speaker"):
             continue
 
+        # What a low score means, in words; the diarization's names the model that diarized.
+        meaning = MEANING[stage]
+        if stage == "diarization":
+            meaning = f"{common.diarizer_name(config)} unsure who speaks"
+
         conf = scores.get(stage, {}).get("conf")
         if conf is None or conf < minimum:
-            reasons.append(f"{MEANING[stage]}: {stage} {conf} < {minimum}")
+            reasons.append(f"{meaning}: {stage} {conf} < {minimum}")
 
     if config.MIN_CONFIDENCE is not None and (chunk.get("confidence") or 0.0) < config.MIN_CONFIDENCE:
         reasons.append(f"low confidence: {chunk.get('confidence')} < {config.MIN_CONFIDENCE}")
@@ -228,6 +236,98 @@ def cosine(embedding, average):
     if norm > 1e-6:
         return float(embedding @ average) / norm
     return None
+
+
+def average_voice(config, chunks, fingerprints, speaker):
+    """The duration-weighted sum of a speaker's fingerprints, over their chunks of at least MIN_EMB_SEC (or None)."""
+    total = None
+    for chunk in chunks:
+        if chunk["speaker"] == speaker and chunk["duration"] >= config.MIN_EMB_SEC:
+            weighted = fingerprints[common.chunk_key(chunk)] * chunk["duration"]
+            if total is None:
+                total = weighted
+            else:
+                total = total + weighted
+    return total
+
+
+def merge_speakers(config, chunks, fingerprints):
+    """
+    Joins the speakers of the same recording whose average voices are at least MERGE_SPEAKERS_MIN_COSINE close
+    (a diarizer gave one person two names). Changes chunk["speaker"] in place; the old name goes to
+    "speaker_before_merge". Returns the merges: [(recording, kept name, joined name, cosine), ...].
+    """
+    # Start from the diarizer's own names every time, so a changed setting gives a fresh result.
+    for chunk in chunks:
+        if "speaker_before_merge" in chunk:
+            chunk["speaker"] = chunk.pop("speaker_before_merge")
+
+    if config.MERGE_SPEAKERS_MIN_COSINE is None:
+        return []
+
+    # Every speaker that has an average voice ("unknown" is no one voice).
+    speakers = []
+    for chunk in chunks:
+        speaker = chunk["speaker"]
+        if speaker not in speakers and not speaker.endswith("_" + common.UNKNOWN):
+            speakers.append(speaker)
+
+    totals = {}
+    seconds = {}
+    for speaker in speakers:
+        total = average_voice(config, chunks, fingerprints, speaker)
+        if total is not None:
+            totals[speaker] = total
+            seconds[speaker] = sum(chunk["duration"] for chunk in chunks if chunk["speaker"] == speaker)
+
+    # Join the closest pair of the same recording, again and again, while it is close enough.
+    merges = []
+    new_name = {}
+    while True:
+        best = None
+        names = sorted(totals)
+        for i, first in enumerate(names):
+            for second in names[i + 1:]:
+                if first[:3] != second[:3]:          # "001_speaker_0"[:3] = the recording
+                    continue
+                closeness = cosine(totals[first] / np.linalg.norm(totals[first]), totals[second])
+                if best is None or closeness > best[0]:
+                    best = (closeness, first, second)
+
+        if best is None or best[0] < config.MERGE_SPEAKERS_MIN_COSINE:
+            break
+
+        # The speaker with more speech keeps its name.
+        closeness, first, second = best
+        if seconds[first] >= seconds[second]:
+            kept, joined = first, second
+        else:
+            kept, joined = second, first
+
+        totals[kept] = totals[kept] + totals.pop(joined)
+        seconds[kept] = seconds[kept] + seconds.pop(joined)
+        merges.append((kept[:3], kept, joined, round(closeness, 3)))
+
+        # Every name that pointed at the joined speaker now points at the kept one.
+        new_name[joined] = kept
+        for old, name in new_name.items():
+            if name == joined:
+                new_name[old] = kept
+
+    for chunk in chunks:
+        if chunk["speaker"] in new_name:
+            chunk["speaker_before_merge"] = chunk["speaker"]
+            chunk["speaker"] = new_name[chunk["speaker"]]
+
+    return merges
+
+
+def print_merges(merges, chunks):
+    """Which speakers were joined, and how many chunks changed name."""
+    changed = sum(1 for chunk in chunks if "speaker_before_merge" in chunk)
+    print(f"speakers joined as one voice: {len(merges)} merges, {changed} chunks renamed")
+    for recording, kept, joined, closeness in merges:
+        print(f"    {joined} -> {kept} (cosine {closeness})")
 
 
 def speaker_scores(config, chunks, fingerprints):
@@ -333,8 +433,11 @@ def run(config):
     if missing:
         print(f"WARNING: chunks without some stage scores (run 05 and 06 first?): {dict(missing)}")
 
-    # 1. Speaker scores.
-    speaker_scores(config, chunks, embeddings(config, chunks))
+    # 1. Voice fingerprints, the speakers that are one voice joined, then the speaker scores.
+    fingerprints = embeddings(config, chunks)
+    merges = merge_speakers(config, chunks, fingerprints)
+    print_merges(merges, chunks)
+    speaker_scores(config, chunks, fingerprints)
 
     # 2. and 3. Confidence and guardrails.
     for chunk in chunks:
@@ -379,6 +482,7 @@ def run(config):
         "VAL_SHARE": config.VAL_SHARE,
         "SEED": config.SEED,
         "MIN_EMB_SEC": config.MIN_EMB_SEC,
+        "MERGE_SPEAKERS_MIN_COSINE": config.MERGE_SPEAKERS_MIN_COSINE,
         "CONFIDENCE_PARTS": config.CONFIDENCE_PARTS,
     }
     for name in GUARDRAILS:

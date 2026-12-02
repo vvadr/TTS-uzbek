@@ -12,12 +12,13 @@ SAVA calls not speech (breaths, laughs, coughs, noise, music), as 03's "speech" 
 |---|---|---|---|---|
 | 00 | `00_video_to_wav` | `.venv-denoise` | ffmpeg | `data/raw_audios/*.wav` from `data/videos/` (optional) |
 | 01 | `01_denoise` | `.venv-denoise` | Inworld Voice Isolator (48 kHz) | `outputs/clean/<name>.wav`: the whole recording, denoised |
-| 02 | `02_diarize` | **`.venv-nemo`** | Nemotron 3 Diarization, on the denoised recording | `outputs/diarization/<name>.rttm`, `<name>.probs.npz` (speaker probabilities, 10 ms) |
+| 02 | `02_diarize` | **`.venv-nemo`** / **`.venv-diarizen`** | `DIARIZER`: Nemotron 3 Diarization or DiariZen, on the denoised recording | `outputs/diarization/<name>.rttm`, `<name>.probs.npz` (speaker probabilities, 10 ms) |
 | 03 | `03_speech` | `.venv-denoise` | Inworld SAVA | `outputs/speech/<name>.npz`: P(speech) and P(turn ended) every 40 ms |
 | 04 | `04_chunk` | `.venv-denoise` | — | `dataset/chunks/*.wav` cut from the clean recording at the quietest points of SAVA's pauses, what is not speech silenced; `dataset/metadata.json` |
 | 05 | `05_transcribe` | `.venv-denoise` | ASR servers (Whisper) | text and word probabilities |
 | 06 | `06_align` | `.venv-denoise` | MMS-1b-all, Vocal Burst Locator v2 | numbers as words, text/audio alignment, vocal bursts |
 | 07 | `07_finalize` | **`.venv-nemo`** | TitaNet | **`dataset_train/`**: only the chunks that pass the guardrails, one loudness, `train.txt` / `val.txt`, `confidence.csv`, `excluded.csv` |
+| 08 | `08_speaker_check` | **`.venv-diarizen`** / **`.venv-nemo`** | `SPEAKER_CHECKER`: the other model, on the GPU | flags the training chunks in which DiariZen hears 2+ speakers: `scores.speakers`, a note, `dataset_train/flagged_speakers.csv` (nothing is removed) |
 
 **48 kHz only:** the input wavs must be 48 kHz (the stages stop otherwise) and no stage resamples the audio it keeps;
 models that need 16 kHz get a copy. Get YouTube audio with `scripts/download_48k.py`.
@@ -34,12 +35,12 @@ checkpoint, 256 MB; `inworld/sava`, 51 MB) download on first use, without a logi
 
 ## Run
 
-In VS Code, either open **`full.ipynb`** and run all cells (each cell runs one step, 01 to 07, in that step's venv,
+In VS Code, either open **`full.ipynb`** and run all cells (each cell runs one step, 01 to 08, in that step's venv,
 shows its output as it comes and then its players; any kernel will do), or run the numbered notebooks in order, each
 with its own venv as the kernel. Headless on the Spark, inside tmux:
 
     cd ~/projects/tts && tmux new -s pipeline
-    scripts/run_pipeline.sh              # 01 to 07; or e.g. scripts/run_pipeline.sh 04 05 06 07
+    scripts/run_pipeline.sh              # 01 to 08; or e.g. scripts/run_pipeline.sh 04 05 06 07 08
     # logs: runs/<RUN>/logs/<step>.log
 
 Each stage skips what it has done (01-03 per recording; 05-07 per chunk, cached in `outputs/cache/`; 02 also redoes a
@@ -60,6 +61,7 @@ Every notebook (01–07) ends with a review cell that plays examples, at their r
 | 05 | chunks with their transcripts, the least sure first |
 | 06 | text before \| after numbers became words; chunk \| vocal burst; the worst alignments |
 | 07 | training chunks as cut \| at the training loudness; the least confident training chunks; chunks left out and why |
+| 08 | the training chunks where DiariZen hears two or more speakers, the most mixed first |
 
 They are embedded in the notebook as FLAC (a few MB per notebook), in VS Code and in a headless run
 (`scripts/run_notebook.py` puts them in), and also written to `outputs/review/<stage>/index.html`. `REVIEW_*` in

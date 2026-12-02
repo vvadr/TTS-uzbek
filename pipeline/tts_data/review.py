@@ -7,12 +7,13 @@ config.OUTPUTS/review/<stage>/, writes an index.html page that plays them, and s
 The players keep the real level (nothing is made louder or quieter), so before and after can be compared by ear.
 
     01 denoise     original | clean | removed, where the Voice Isolator removed the most
-    02 diarize     who is who: a piece of every speaker's longest turn (the audio Nemotron heard)
+    02 diarize     who is who: a piece of every speaker's longest turn (the audio config.DIARIZER heard)
     03 speech      clean | what SAVA calls speech | what it calls not speech, where most of the sound is not speech
     04 chunk       the recording around a chunk | the chunk (what is not speech silenced), for each kind of cut
     05 transcribe  a chunk and its transcript: the least sure ones, and some at random
     06 align       the text before | after numbers became words; chunks with a vocal burst | the burst; worst alignments
     07 finalize    training chunks: as cut | at the training loudness; the least confident ones; chunks left out and why
+    08 speakers    the training chunks where config.SPEAKER_CHECKER hears two or more speakers, the most mixed first
 """
 
 import base64
@@ -181,7 +182,8 @@ def short(config, chunks):
 # ======================================================================================================================
 
 def diarize(config, recs):
-    page = Page(config, "02_diarize", "Who is who: a piece of every speaker's longest turn (the audio Nemotron heard)")
+    page = Page(config, "02_diarize", f"Who is who: a piece of every speaker's longest turn (the audio "
+                                      f"{common.diarizer_name(config)} heard)")
 
     for number, path in recs.items():
         if config.DIAR_ON_CLEAN:
@@ -452,5 +454,38 @@ def finalize(config):
         page.add(f"{chunk['file']}: left out ({chunk['speaker']}, {chunk['duration']:.1f} s)",
                  [("as cut", chunk_audio(config.DATASET, chunk))],
                  text="; ".join(chunk["excluded"]) + f"\n{chunk.get('text', '')}")
+
+    page.show()
+
+
+# ======================================================================================================================
+# 08: the speaker check
+# ======================================================================================================================
+
+def speaker_check(config):
+    """The training chunks where the checker (config.SPEAKER_CHECKER) hears two or more speakers, most mixed first."""
+    chunks = common.load_metadata(config, path=config.DATASET_TRAIN / "metadata.json")["chunks"]
+
+    flagged = []
+    for chunk in short(config, chunks):
+        if chunk["scores"].get("speakers", {}).get("flagged"):
+            flagged.append(chunk)
+    flagged.sort(key=lambda chunk: chunk["scores"]["speakers"]["conf"])
+
+    page = Page(config, "08_speaker_check", f"Training chunks where {common.checker_name(config)} hears two or more "
+                                            "speakers, the most mixed first")
+
+    # Three times the usual number of examples: listening to them is the point of this step.
+    for chunk in flagged[:config.REVIEW_N * 3]:
+        speakers_score = chunk["scores"]["speakers"]
+
+        parts = []
+        for speaker, seconds in speakers_score["seconds"].items():
+            parts.append(f"{speaker} {seconds} s")
+
+        page.add(f"{chunk['file']}: {speakers_score.get('by', 'DiariZen')} hears {speakers_score['count']} speakers "
+                 f"({chunk['speaker']}, {chunk['duration']:.1f} s, main voice {speakers_score['conf']:.0%})",
+                 [("training", chunk_audio(config.DATASET_TRAIN, chunk))],
+                 text=", ".join(parts) + f"\n{chunk['text']}")
 
     page.show()

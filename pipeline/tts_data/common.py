@@ -24,6 +24,19 @@ FRAMES_PER_SECOND = 100
 # Its chunks are named <recording>_<number>_unknown.wav and their speaker is "<recording>_unknown".
 UNKNOWN = "unknown"
 
+# The diarization models by their config.py names (DIARIZER, SPEAKER_CHECKER), as texts call them.
+MODEL_NAMES = {"nemotron": "Nemotron", "diarizen": "DiariZen"}
+
+
+def diarizer_name(config):
+    """The model that diarized the recordings in 02 (config.DIARIZER), for texts: "Nemotron" or "DiariZen"."""
+    return MODEL_NAMES[config.DIARIZER]
+
+
+def checker_name(config):
+    """The model that checks the training chunks in 08 (config.SPEAKER_CHECKER), for texts."""
+    return MODEL_NAMES[config.SPEAKER_CHECKER]
+
 
 # ======================================================================================================================
 # Which recordings to process

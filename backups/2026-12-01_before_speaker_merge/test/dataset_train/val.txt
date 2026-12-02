@@ -1,0 +1,10 @@
+chunks/001_0020_speaker_0.wav|Va hamma ham uddalay olmaydigan ish go'yoki.|001_speaker_0
+chunks/001_0211_speaker_0.wav|Azob-uqubatlari, quvonch va shodlik kunlari ovozida aks etadi desam, ishonasizlarmi?|001_speaker_0
+chunks/001_0223_speaker_0.wav|Agar qizmasdan, tanani qizdirmasdan suvga tushadigan bo'lsa nima bo'ladi? Tomir tortishib qoladi. To'g'rimi? Ana shu tomir tortishmasligi uchun tanani qizdirib olish kerak bo'ladi. Xuddi shunaqa.|001_speaker_0
+chunks/001_0410_speaker_0.wav|Insonning tashqi ko'rinishi, libosi,|001_speaker_0
+chunks/001_0464_speaker_0.wav|O'zi anavi hayajonlanadiganlar o'zini bildirib qo'yadi-da, ko'zini olib qochadiganlar bor. Sizni ham chaqirsak bo'ladi ekan. Sizni ham chaqiramiz. To'rt kishi. Tayyorgarlik ko'rib turinglar, nutq chiqasizlar. Mikrofon beriladi, gapirib berishinglar kerak o'zinglar haqinglarda. Xo'p.|001_speaker_0
+chunks/001_0639_speaker_5.wav|Demak, ustoz to'xta desa, to'xtaysan, bor, u yursa yurasan. Ana o'shanda ko'p narsani hikmati ochiladi degan bir narsa ochilgan o'sha paytda.|001_speaker_5
+chunks/001_0695_speaker_0.wav|Tizim bilan, ishonch bilan,|001_speaker_0
+chunks/001_0740_speaker_5.wav|boshqacha, juda sifatli holatda chiqarilgan, elektron versiyasi bor va o'zi audio qilgan. O'sha uchta uchlikni besh yuz qanchadir ham dollardan sotishyapti.|001_speaker_5
+chunks/002_0404_speaker_7.wav|Qolganlarini opketavering|002_speaker_7
+chunks/002_0503_speaker_1.wav|Siz kimsiz o'zi? To'rttagina surani ko'z yumib yodlab beradigan xorvachchasiz, xudoyimassiz!|002_speaker_1

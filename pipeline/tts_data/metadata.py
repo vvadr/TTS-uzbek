@@ -21,11 +21,14 @@ from . import common
 
 
 # The order of the top-level fields of metadata.json.
-TOP_ORDER = ["about", "fields", "summary", "sample_rate", "recordings", "chunk_settings", "final_settings", "chunks"]
+TOP_ORDER = [
+    "about", "fields", "summary", "sample_rate", "recordings", "chunk_settings", "final_settings",
+    "speaker_check_settings", "chunks",
+]
 
 # The order of the fields of every chunk.
 CHUNK_ORDER = [
-    "file", "text", "speaker", "duration", "confidence", "weakest", "notes", "split", "excluded", "recording",
+    "file", "text", "speaker", "speaker_before_merge", "duration", "confidence", "weakest", "notes", "split", "excluded", "recording",
     "time", "start", "end", "cut", "gain_db", "text_asr", "scores",
 ]
 
@@ -97,9 +100,15 @@ def fields(config):
 
     guide["file"] = "the chunk's wav, relative to this folder: mono, 48 kHz"
     guide["text"] = "what is said, for training: the ASR transcript with numbers and symbols written as words (06)"
+    diarizer = common.diarizer_name(config)
     guide["speaker"] = (
-        "<recording>_speaker_<k>: a voice Nemotron told apart in that recording (the same person in two recordings "
-        "gets two names); <recording>_unknown: speech Nemotron gave to nobody"
+        f"<recording>_speaker_<k>: a voice {diarizer} (02) told apart in that recording (the same person in two "
+        f"recordings gets two names); <recording>_unknown: speech {diarizer} gave to nobody"
+    )
+    guide["speaker_before_merge"] = (
+        f"the name {diarizer} gave the speaker, when 07 joined it into another speaker of the recording because their "
+        f"average voices are at least {getattr(config, 'MERGE_SPEAKERS_MIN_COSINE', None)} close (one person, two "
+        "names); the chunk's file name keeps the old name"
     )
     guide["duration"] = "seconds"
     guide["confidence"] = (
@@ -133,7 +142,8 @@ def fields(config):
     guide["text_asr"] = "the transcript as the ASR wrote it (05), before numbers became words"
     guide["scores"] = "what every stage measured; each has a conf from 0 (unsure, a problem) to 1 (sure, fine)"
     guide["scores.diarization"] = (
-        "Nemotron, who speaks. conf: its mean probability that this speaker talks during the chunk's speech (0 for "
+        f"{diarizer} (02), who speaks. conf: its mean probability that this speaker talks during the chunk's speech "
+        "(DiariZen gives 1 or 0 per frame, so with it: the share of the speech it gives to this speaker; 0 for "
         "unknown); other: the same for the likeliest other speaker; overlap_sec: time two or more speakers talk at "
         f"once (probability >= {config.DIAR_THRESHOLD})"
     )
@@ -168,11 +178,20 @@ def fields(config):
         "TitaNet, does the voice match the speaker. conf: closeness (cosine) to the speaker's average voice (0 for "
         "unknown); other: closeness to the nearest other speaker of the recording; nearest: that speaker"
     )
+    guide["scores.speakers"] = (
+        f"{common.checker_name(config)} (08), listening to this chunk alone: how many people talk in it. by: the "
+        "model; count: speakers it hears for at "
+        f"least {getattr(config, 'SPEAKER_CHECK_MIN_SEC', 0.3)} s; seconds: each one's time (the checker's own names, not "
+        "the chunk's speaker); conf: the main voice's share of that time (1 = one voice); flagged: count of 2 or more "
+        "(the chunk stays in the training set; dataset_train/flagged_speakers.csv lists them). Not part of confidence"
+    )
     guide["recordings"] = (
         "every input recording: file, duration (seconds and minutes), speech_min (minutes SAVA calls speech), "
         "speech_level_db (median level of its speech, dBFS), speakers (minutes of chunks each)"
     )
-    guide["chunk_settings, final_settings"] = "the config.py values the chunks were made with (explained in config.py)"
+    guide["chunk_settings, final_settings, speaker_check_settings"] = (
+        "the config.py values the chunks were made and checked with (explained in config.py)"
+    )
 
     return guide
 
@@ -200,7 +219,7 @@ def notes(config, chunk):
     out = []
 
     if chunk["speaker"].endswith("_" + common.UNKNOWN):
-        out.append("speaker unknown: Nemotron gave this speech to nobody")
+        out.append(f"speaker unknown: {common.diarizer_name(config)} gave this speech to nobody")
 
     if "text" in chunk and not chunk["text"]:
         out.append("no text: the ASR heard no words")
@@ -233,6 +252,13 @@ def notes(config, chunk):
     burst_seconds = scores.get("bursts", {}).get("sec")
     if burst_seconds:
         out.append(f"vocal burst (laugh, cough, sigh, ...) for {burst_seconds} s")
+
+    speakers = scores.get("speakers", {})
+    if speakers.get("flagged"):
+        parts = []
+        for speaker, seconds in speakers["seconds"].items():
+            parts.append(f"{speaker} {seconds} s")
+        out.append(f"{speakers.get('by', 'DiariZen')} hears {speakers['count']} speakers: " + ", ".join(parts))
 
     return out
 

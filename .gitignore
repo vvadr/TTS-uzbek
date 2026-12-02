@@ -15,6 +15,7 @@ wheels/
 .venv-denoise
 
 # Downloaded and converted audio, and source videos
+data
 /data/raw_audios/
 /data/podcasts/
 /data/videos/

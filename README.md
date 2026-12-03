@@ -8,10 +8,10 @@ Builds a text-to-speech training set in Uzbek (Latin script) from YouTube podcas
 - **Docs:** `docs/pipeline.md` (each step), `docs/data.md` (folders and formats), `docs/environments.md` (venvs, models, the ASR server), `docs/history.md` (decisions), `docs/results.md` (what the runs produced), `docs/changes.md` (the latest changes, in short).
 
 ## Getting audio
-- **New YouTube audio at 48 kHz:** `scripts/download_48k.py` (run it with the `stt_data_collection` venv; see its header), then copy the wavs to `data/raw_audios/` on the Spark. The pipeline needs 48 kHz input.
+- **New YouTube audio at 48 kHz:** the pipeline needs 48 kHz input; copy the wavs to `data/raw_audios/` on the Spark. (`scripts/download_48k.py` did this; the user removed it on 2026-12-02, a copy is in `backups/2026-12-02_removed_scripts/ on the Mac`.)
 - Older audio was downloaded with the separate `stt_data_collection` project and moved to `data/raw_audios/` on the Spark.
 - The old download notebooks (`01_download_ytdlp.ipynb`, `01_download_pytubefix.ipynb`) were removed in commit `10a61e5`; they are still in the git history.
-- If you already have podcast folders in `data/podcasts/`, run `python scripts/move_podcast_audios.py` (add `--dry-run` to preview). It names each wav from the folder's YouTube id and the title in `data/podcasts.md`.
+- `scripts/move_podcast_audios.py` (podcast folders in `data/podcasts/` -> wavs) was removed on 2026-12-02; a copy is in `backups/2026-12-02_removed_scripts/ on the Mac`.
 
 ## Mac setup
 ```bash

@@ -6,71 +6,87 @@
 - An external T7 SSD is mounted by another user, and `intern` can't write to it.
 - `uv` is at `~/.local/bin/uv`. Long runs go inside `tmux`, so they survive a closed terminal.
 
-### `.venv-denoise` (Python 3.11): notebooks 00, 02, 03, 04, 05
-Made with:
-```
-uv venv .venv-denoise --python 3.11
-uv pip install --python .venv-denoise/bin/python --extra-index-url https://download.pytorch.org/whl/cu130 \
-  --index-strategy unsafe-best-match "torch==2.14.1+cu130" "torchaudio==2.11.0+cu130" "numpy<2" \
-  deepfilternet clearvoice "transformers<5" ipykernel matplotlib tqdm silero-vad librosa
-```
-- **numpy < 2**, because DeepFilterNet and ClearerVoice pin it. Pin torch, torchaudio and numpy whenever you add a package, for example with `uv pip freeze > constraints.txt` and `-c constraints.txt`. The full package list from 2026-11-26 is in `backups/2026-11-26_venv-denoise/freeze.txt`.
-- torch 2.5 doesn't support the GB10, so it's 2.14.1+cu130. torchaudio 2.11 no longer has `torchaudio.backend`; 03 stubs `torchaudio.backend.common` so that DeepFilterNet imports.
-- **No pip inside the venv.** After `source .venv-denoise/bin/activate`, `pip` is conda base's. Use `uv pip install --python .venv-denoise/bin/python ...`.
-- pyannote.audio 3.4 is installed but fails to import under torchaudio 2.11, so don't use it here.
+### `.venv`: the one venv (Python 3.12), since 2026-12-02
+Every pipeline step, `full.ipynb`, the test notebooks (`test/*.ipynb`) and the VS Code kernel run in `~/projects/tts/.venv`.
+Before, there were four (`.venv-denoise` 3.11, `.venv-nemo` 3.12, `.venv-diarizen` 3.10 with torch 2.8, and its CPU
+version); the user asked for one ("make it one .venv"). They are kept in `backups/2026-12-02_old_venvs/`.
 
-### `.venv-nemo` (Python 3.12): notebooks 01 and 06
-Made with:
+Made with (from the project folder; move an old `.venv` to `backups/` first):
 ```
-uv venv .venv-nemo --python 3.12
-uv pip install --python .venv-nemo/bin/python --extra-index-url https://download.pytorch.org/whl/cu130 \
-  --index-strategy unsafe-best-match "torch==2.14.1+cu130" "torchaudio==2.11.0+cu130" \
-  "nemo-toolkit[asr] @ git+https://github.com/NVIDIA/NeMo.git@f47ddde246380a250bd868b51b4a7f3a2f3770f3" \
-  ipykernel matplotlib soundfile
-uv pip install --python .venv-nemo/bin/python pyloudnorm dover-lap
+~/.local/bin/uv venv .venv --python 3.12
+~/.local/bin/uv pip install --python .venv/bin/python --extra-index-url https://download.pytorch.org/whl/cu130 \
+    --index-strategy unsafe-best-match -r requirements-spark.txt
+~/.local/bin/uv pip install --python .venv/bin/python --no-deps -e ~/projects/DiariZen -e ~/projects/DiariZen/pyannote-audio
 ```
-- NeMo needs Python ≥ 3.12, so it can't go into `.venv-denoise` (a dry run proved that). The commit is the same as the Mac's `pyproject.toml`.
-- This env also runs MMS (transformers 5.x), TitaNet, `torchaudio.functional.forced_align`, pyloudnorm and DOVER-Lap.
+The second line installs `requirements-spark.txt` (every package at its tested version; torch, torchaudio and
+torchcodec from PyTorch's cu130 index), the third DiariZen and its pyannote-audio 3.1.1 from `~/projects/DiariZen`
+(`git clone https://github.com/BUTSpeechFIT/DiariZen.git ~/projects/DiariZen` first). A test rebuild with these commands
+gave exactly the same package list. (They were `scripts/make_venv.sh`, which the user removed on 2026-12-02.)
 
-### `.venv-diarizen` (Python 3.10): notebook 08 (and `test/diarize.ipynb` on the Mac)
-DiariZen pins torch 2.1.1, numpy 1.26.4 and ships its own pyannote-audio 3.1.1, which clash with the other venvs.
+What is in it, and why these versions:
+- **Python 3.12**, because NeMo needs ≥ 3.12. **torch 2.14.1+cu130**: older torch (2.5) doesn't support the GB10.
+- **The packages of the old `.venv-nemo` at the same versions** (NeMo at git `f47ddde24`, the same commit as the Mac's
+  `pyproject.toml`; numpy 2.5.5; transformers 5.24.1; pyloudnorm, dover-lap), then everything else added with those
+  pinned: the Inworld Voice Isolator and SAVA 1.0.0, DiariZen's packages at the versions `.venv-diarizen` ran with
+  (pyannote.core 5.0.0, pyannote.database 5.1.3, pyannote.metrics 3.2.1, pyannote.pipeline 3.0.1, speechbrain 1.1.2,
+  accelerate 1.6.0, ...), torchcodec 0.17, and what StoRM / BUDDy import (pytorch-lightning, torch-ema, nara-wpe,
+  torchcde, hydra-core, pesq, pystoi, pydub, plotly, ninja, gdown).
+- **Proof that nothing changed:** before the switch, every model ran in its old venv and in `.venv` on the same 30 s
+  of 002 (300–330 s) through the pipeline's own code. Identical output (difference 0): Voice Isolator, SAVA (speech and
+  turn), Nemotron (turns and probabilities), DiariZen (turns, although its torch went from 2.8 to 2.14), TitaNet,
+  the burst locator, loudness. MMS (transformers 4.57 -> 5.24): on 40 real chunks the texts were identical and the
+  scores equal in 37–38 of 40, the others 0.001 apart (rounding).
+- **DiariZen in this venv** (both handled in `pipeline/scripts/diarize/diarizen.py`):
+  - pyannote 3.1.1 imports `torchaudio.AudioMetaData`, which torchaudio 2.9 removed; it is only used when pyannote
+    prepares training data, so a stand-in class with the same fields lets it import.
+  - torch ≥ 2.6 loads checkpoints with `weights_only=True`; the four plain classes pyannote's checkpoint stores
+    (TorchVersion, Specifications, Problem, Resolution) are put on the allow-list instead of turning that off.
+  - torchaudio 2.11 reads audio files only through torchcodec (installed; it uses the system's FFmpeg).
+  - On the CPU (not used), torch's oneDNN can't do DiariZen's Linear(25 -> 1) on the Spark's ARM CPU;
+    `TORCH_MKLDNN_MATMUL_MIN_DIM=2` sends those products to OpenBLAS.
+  - DiariZen imports matplotlib: a notebook kernel's `MPLBACKEND` (inline backend) makes it fail, so `MPLBACKEND=agg`
+    is set first.
+- **Adding a package:** `~/.local/bin/uv pip install --python .venv/bin/python -c requirements-spark.txt <package>`
+  (the constraints keep everything that is there), then `uv pip freeze --python .venv/bin/python` into
+  `requirements-spark.txt` (without the two `-e` lines). **No pip:** after `source .venv/bin/activate`, `pip` is conda
+  base's.
+- **Don't run `uv sync` or `uv run` on the Spark:** they would rebuild `.venv` from `pyproject.toml`, which describes
+  the Mac's venv (torch 2.15, MPS).
+- Models (downloaded on first use, no login): DiariZen `BUT-FIT/diarizen-wavlm-large-s80-md` (278 MB, **CC BY-NC 4.0**:
+  research only) and `pyannote/wespeaker-voxceleb-resnet34-LM` (27 MB); the Inworld weights; the rest in the table below.
 
-**On the Spark it runs on the GPU** (since 2026-12-01, 0.35 s per chunk) with **torch 2.8.0+cu129 + torchaudio 2.8.0**:
-- torch 2.1.1 has no GPU build for the Spark; torch 2.7.1+cu128 runs, but its CUDA 12.8 runtime compiler can't build
-  kernels for the GB10 (sm_121), so torchaudio's Kaldi fbank (the voice-fingerprint features) fails on the GPU.
-  CUDA 12.9 can. torch warns that the GB10 (12.1) is newer than its newest target (12.0); it works.
-- No CUDA build of torchaudio exists for aarch64; the plain torchaudio 2.8.0 of the same version works (DiariZen only
-  uses it to read wav files). torchaudio 2.9 removed `torchaudio.load`'s old backend, which pyannote 3.1.1 needs.
-- torch >= 2.6 loads checkpoints with `weights_only=True`; `speaker_check.py` allows exactly the four plain classes
-  pyannote's checkpoint stores (TorchVersion, Specifications, Problem, Resolution) instead of turning that off.
-- Made like the CPU version below, with: `uv pip install --python $PY --extra-index-url https://download.pytorch.org/whl/cu129
-  --index-strategy unsafe-best-match "torch==2.8.0+cu129" "torchaudio==2.8.0" "numpy==1.26.4"` and `-c constraints_gpu.txt`
-  (those three pins) instead of DiariZen's `constraints.txt`. The CPU version is kept as `.venv-diarizen-cpu`.
-
-The first (CPU) version:
-On the Spark torch 2.1.1 has no GPU build, so it runs on the CPU: about 5 s per 16 s window (under a second on the
-Mac). Its oneDNN can't do a matrix product with an output of size 1 on the Spark's ARM CPU ("could not create a primitive
-descriptor for a matmul primitive"); `tts_data/speaker_check.py` sets `TORCH_MKLDNN_MATMUL_MIN_DIM=2` so those go to
-OpenBLAS (`torch.backends.mkldnn.enabled = False` does not help). Made on 2026-12-01 with:
-```
-cd ~/projects && git clone https://github.com/BUTSpeechFIT/DiariZen.git && cd DiariZen
-uv venv --python 3.10 ~/projects/tts/.venv-diarizen
-PY=~/projects/tts/.venv-diarizen/bin/python
-uv pip install --python $PY torch==2.1.1 torchaudio==2.1.1 numpy==1.26.4
-grep -v -E "^(onnxruntime-gpu|jupyterlab|pre-commit)" requirements.txt > requirements_spark.txt   # not needed to run it
-uv pip install --python $PY -r requirements_spark.txt -c constraints.txt
-uv pip install --python $PY -e . && uv pip install --python $PY -e ./pyannote-audio -c constraints.txt
-uv pip install --python $PY ipykernel -c constraints.txt                                          # for VS Code
-```
-- Models (downloaded on first use, no login): `BUT-FIT/diarizen-wavlm-large-s80-md` (278 MB, **CC BY-NC 4.0**: research only) and `pyannote/wespeaker-voxceleb-resnet34-LM` (27 MB).
-- DiariZen imports matplotlib: a notebook kernel's `MPLBACKEND` (inline backend) makes it fail, so `tts_data/speaker_check.py` sets `MPLBACKEND=agg` first.
+### Dereverberation test (`test/denoise.ipynb`, 2026-12-02)
+StoRM and BUDDy (both Uni Hamburg, 16 kHz in and out) on a small part of a recording. Not part of the pipeline.
+- Code: `git clone https://github.com/sp-uhh/storm ~/projects/storm` (MIT) and
+  `git clone https://github.com/sp-uhh/buddy ~/projects/buddy` (no licence file). The notebook adds them to `sys.path`.
+- Checkpoints (Google Drive links in the READMEs), downloaded with `.venv/bin/gdown <file id> -O <path>`:
+  `~/projects/storm/checkpoints/storm_wsj0_reverb_epoch237.ckpt` (StoRM, WSJ0+Reverb, 1.08 GB, id
+  `1EMGSMANdHoxsxy4yBlru7_Rcyi57n2kF`) and `~/projects/buddy/checkpoints/VCTK_16k_4s_time-190000.pt` (BUDDy, VCTK,
+  444 MB, id `1j-BHDqiKxbEfpDUpc1GHZXeoHIA1nIal`).
+- Both repos compile a small CUDA op (`upfirdn2d`) on first import with the Spark's nvcc 13.0 (cached in
+  `~/.cache/torch_extensions`).
+- Speed on the GB10, 30 s of audio: StoRM 105 s (50 steps + corrector, up to 7 GB), BUDDy 465 s (201 steps, up to
+  36 GB of GPU memory).
+- The test notebooks were run with a real `.venv` kernel (nbclient) so that their players and figures were saved;
+  `scripts/run_notebook.py` keeps only printed text and the pipeline's review players.
 
 ### VS Code
-VS Code finds both venvs: Select Kernel → Python Environments. Each notebook's metadata names its kernel. When a script has rewritten a notebook (`run_notebook.py --save`), reload it with "File: Revert File" before you edit it, so you don't save the old copy over it.
+Select Kernel → Python Environments → `.venv (3.12.16)`. When a script has rewritten a notebook (`run_notebook.py
+--save`), reload it with "File: Revert File" before you edit it, so you don't save the old copy over it.
 
 ## Mac
-- The project `.venv` (`uv sync`): Python 3.12, NeMo at the same commit, torch 2.15 (MPS). It can run 01; the rest runs on the Spark.
-- New YouTube audio: `scripts/download_48k.py`, with the separate `stt_data_collection` project's venv, cookies and PO token server (`make pot-up`, Docker). It writes 48 kHz mono wavs; copy them to the Spark's `data/raw_audios/`. That project's own downloader writes 24 kHz, which this pipeline refuses.
+- **Since 2026-12-02 evening the pipeline runs on the Mac** (the Spark's GPU was busy). One `.venv`, made like the Spark's:
+  ```
+  uv venv .venv --python 3.12
+  grep -v -E '^(cuda-|nvidia-|triton==)' requirements-spark.txt | sed -E 's/\+cu130//' > /tmp/requirements-mac-input.txt
+  echo 'silero-vad==6.2.3' >> /tmp/requirements-mac-input.txt
+  uv pip install --python .venv/bin/python -r /tmp/requirements-mac-input.txt
+  uv pip install --python .venv/bin/python --no-deps -e ../DiariZen -e ../DiariZen/pyannote-audio
+  ```
+  The result is in `requirements-mac.txt` (torch 2.14.1 with MPS, transformers 5.24.1, NeMo `f47ddde24`, pyannote-audio 3.1.1 for DiariZen, Inworld Voice Isolator and SAVA, silero-vad 6.2.3, nbclient). `uv pip check`: no conflicts. Every pipeline module imports, and DiariZen v2 loads. The old `.venv-unified` (pyannote 4.1.1, transformers 4.57) and `.venv-diarizen` (Python 3.10) are in `backups/2026-12-02_old_venvs_mac/`. Don't run `uv sync`: `pyproject.toml` describes an older venv.
+- `pipeline/config.py` picks the device by itself (`best_device()`: `cuda`, else `mps`, else `cpu`).
+- Models copied from the Spark's cache on 12-02: vocal burst locator, MMS-1b-all, DiariZen v2, SAVA, TitaNet. Note: the Spark's cache keeps big files in the shared `~/.cache/huggingface/hub/blobs/<2 chars>/<hash>`, linked from `models--*/blobs/`; copying a model folder alone leaves broken links.
+- New YouTube audio must be 48 kHz mono wavs in the Spark's `data/raw_audios/`. `scripts/download_48k.py` did that (with the `stt_data_collection` project's venv, cookies and PO token server); the user removed it on 2026-12-02, a copy is in `backups/2026-12-02_removed_scripts/ on the Mac`. That project's own downloader writes 24 kHz, which this pipeline refuses.
 
 ## Models
 | Used in | Model | Where it comes from |
@@ -96,4 +112,4 @@ Two servers with the same API (FastAPI "Faster Whisper API" 1.6.0, 4 workers, `P
 **Known faults (2026-11-27):**
 - Jobs can fail with `parallel_for failed: cudaErrorInvalidDevice: invalid device ordinal` while `/health` still says `ready`: 8199 failed every job from 12:32 to 14:20, and 8201 failed 3 of 8 jobs at 14:32.
 - The two give almost the same text: on 12 test chunks, 7 were identical and 5 differed by a period or one word (8201 `Diqqat bering`, 8199 `Diqqat bering.`).
-- `scripts/wait_for_asr.sh` waits until one of them works.
+- (`scripts/wait_for_asr.sh`, which waited until one of them worked, was removed on 2026-12-02; a copy is in `backups/2026-12-02_removed_scripts/ on the Mac`.)

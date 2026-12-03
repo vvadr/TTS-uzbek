@@ -1,51 +1,74 @@
 # Pipeline: raw audio -> training dataset
 
-Every setting is in `config.py`, with a comment next to it. The code is in `tts_data/`, one module per stage; the
-notebooks only call it. Every stage adds its model scores to the chunks' metadata, each with a 0–1 `conf`, and 07
-combines them into one `confidence`.
+Every step has its own folder in `scripts/`: its code (`<step>.py`) and its settings (`config.py`, a comment next to
+each). The settings all steps share (run, recordings, folders, device, players) are in this folder's `config.py`. The
+notebooks only call the code.
+
+    scripts/video/          00  video.py          config.py: which files are videos
+    scripts/denoise/        01  denoise.py        config.py: the Inworld Voice Isolator
+    scripts/diarize/        02  diarize.py        config.py: Nemotron and DiariZen (08 uses them too)
+                                diarizen.py
+    scripts/speech/         03  speech.py         config.py: SAVA, SPEECH_THRESHOLD (also used by 04)
+    scripts/chunking/       04  chunking.py       config.py: where the recordings are cut
+    scripts/asr/            05  asr.py            config.py: the ASR servers
+    scripts/align/          06  align.py          config.py: MMS, the Vocal Burst Locator
+    scripts/finalize/       07  finalize.py       config.py: TitaNet, loudness, train / val, the guardrails
+    scripts/speaker_check/  08  speaker_check.py  config.py: when a chunk is flagged
+    scripts/                    common.py, text.py, review.py, metadata.py, steps.py (shared by the steps)
+
+Every stage adds its model scores to the chunks' metadata, each with a 0–1 `conf`, and 07 combines them into one
+`confidence`.
 
 **The training set is clean speech only** (the user's rule, 2026-11-30): 04 silences everything inside a chunk that
 SAVA calls not speech (breaths, laughs, coughs, noise, music), as 03's "speech" player plays it; 07 lets into
 `dataset_train/` only the chunks that pass every guardrail (below). The others stay in `dataset/` with their reasons.
 
-| # | notebook | venv | model | makes (in `runs/<RUN>/`) |
-|---|---|---|---|---|
-| 00 | `00_video_to_wav` | `.venv-denoise` | ffmpeg | `data/raw_audios/*.wav` from `data/videos/` (optional) |
-| 01 | `01_denoise` | `.venv-denoise` | Inworld Voice Isolator (48 kHz) | `outputs/clean/<name>.wav`: the whole recording, denoised |
-| 02 | `02_diarize` | **`.venv-nemo`** / **`.venv-diarizen`** | `DIARIZER`: Nemotron 3 Diarization or DiariZen, on the denoised recording | `outputs/diarization/<name>.rttm`, `<name>.probs.npz` (speaker probabilities, 10 ms) |
-| 03 | `03_speech` | `.venv-denoise` | Inworld SAVA | `outputs/speech/<name>.npz`: P(speech) and P(turn ended) every 40 ms |
-| 04 | `04_chunk` | `.venv-denoise` | — | `dataset/chunks/*.wav` cut from the clean recording at the quietest points of SAVA's pauses, what is not speech silenced; `dataset/metadata.json` |
-| 05 | `05_transcribe` | `.venv-denoise` | ASR servers (Whisper) | text and word probabilities |
-| 06 | `06_align` | `.venv-denoise` | MMS-1b-all, Vocal Burst Locator v2 | numbers as words, text/audio alignment, vocal bursts |
-| 07 | `07_finalize` | **`.venv-nemo`** | TitaNet | **`dataset_train/`**: only the chunks that pass the guardrails, one loudness, `train.txt` / `val.txt`, `confidence.csv`, `excluded.csv` |
-| 08 | `08_speaker_check` | **`.venv-diarizen`** / **`.venv-nemo`** | `SPEAKER_CHECKER`: the other model, on the GPU | flags the training chunks in which DiariZen hears 2+ speakers: `scores.speakers`, a note, `dataset_train/flagged_speakers.csv` (nothing is removed) |
+Every step runs in the project's one venv, `.venv` (see `docs/environments.md`).
+
+| # | Notebook | What it does |
+|---|---|---|
+| 00 | `00_video_to_wav` | the audio of the videos as wav files (optional) |
+| 01 | `01_denoise` | Inworld Voice Isolator on the whole recordings (48 kHz) -> `outputs/denoised/` |
+| 02 | `02_diarize` | DiariZen v2: who speaks when -> `outputs/diarization/<name>.rttm` |
+| 03 | `03_sounds` | every laugh, breath, sigh, cough... (burst locator, Silero, AST) and its tag -> `outputs/sounds/<name>.json` |
+| 04 | `04_turns` | not written yet: the recordings cut at every change of speaker, in pieces for the ASR |
+| 05 | `05_transcribe` | old code: the text, from the ASR servers |
+| 06 | `06_align` | old code: MMS, when each word is said, numbers as words |
+| 07 | `07_chunk` | old code (cuts at silence): to become the final chunks, cut around the words and the sounds |
+| 08 | `08_speech` | old code (SAVA): to become the speech check that drops chunks without speech |
+| 09 | `09_finalize` | old code: TitaNet, guardrails, loudness, `train.txt` / `val.txt` |
+| 10 | `10_speaker_check` | old code: Nemotron flags chunks with 2+ speakers |
+
+**The order since 2026-12-02 evening** (see `AGENTS.md`). The rest of this file still describes the old order (v2).
 
 **48 kHz only:** the input wavs must be 48 kHz (the stages stop otherwise) and no stage resamples the audio it keeps;
-models that need 16 kHz get a copy. Get YouTube audio with `scripts/download_48k.py`.
+models that need 16 kHz get a copy. YouTube's Opus audio is 48 kHz: decode it without resampling.
 
-## Install (done on the Spark on 2026-11-30, with the weights; to redo it)
+## Install (on the Spark)
 
     cd ~/projects/tts
-    ~/.local/bin/uv pip install --python .venv-denoise/bin/python --no-deps inworld-voice-isolation==1.0.0 inworld-sava==1.0.0
+    ~/.local/bin/uv venv .venv --python 3.12
+    ~/.local/bin/uv pip install --python .venv/bin/python --extra-index-url https://download.pytorch.org/whl/cu130 \
+        --index-strategy unsafe-best-match -r requirements-spark.txt
+    ~/.local/bin/uv pip install --python .venv/bin/python --no-deps -e ~/projects/DiariZen -e ~/projects/DiariZen/pyannote-audio
 
-Their other dependencies (torch, torchaudio, numpy, soundfile, soxr, safetensors, huggingface-hub) are already in
-`.venv-denoise`; `--no-deps` keeps the pinned torch and numpy. The weights (`inworld/voice-isolator` offline
-checkpoint, 256 MB; `inworld/sava`, 51 MB) download on first use, without a login. Check: `.venv-denoise/bin/voice-isolate-doctor` and
-`.venv-denoise/bin/sava-doctor`.
+It makes `.venv` with every package at its tested version (`requirements-spark.txt`), the Inworld packages included
+(details: `docs/environments.md`).
+Their weights (`inworld/voice-isolator` offline checkpoint, 256 MB; `inworld/sava`, 51 MB) download on first use,
+without a login. Check: `.venv/bin/voice-isolate-doctor` and `.venv/bin/sava-doctor`.
 
 ## Run
 
-In VS Code, either open **`full.ipynb`** and run all cells (each cell runs one step, 01 to 08, in that step's venv,
-shows its output as it comes and then its players; any kernel will do), or run the numbered notebooks in order, each
-with its own venv as the kernel. Headless on the Spark, inside tmux:
+In VS Code (kernel: `.venv`), either open **`full.ipynb`** and run all cells (each cell runs one step, 01 to 08, as its
+own program, shows its output as it comes and then its players), or run the numbered notebooks in order. Headless on
+the Spark, inside tmux, one notebook at a time (`--save` writes what it prints into the notebook):
 
     cd ~/projects/tts && tmux new -s pipeline
-    scripts/run_pipeline.sh              # 01 to 08; or e.g. scripts/run_pipeline.sh 04 05 06 07 08
-    # logs: runs/<RUN>/logs/<step>.log
+    .venv/bin/python scripts/run_notebook.py --save pipeline/04_chunk.ipynb
 
 Each stage skips what it has done (01-03 per recording; 05-07 per chunk, cached in `outputs/cache/`; 02 also redoes a
 recording diarized from the other audio when `DIAR_ON_CLEAN` changes). Set
-`FORCE = True` in `config.py` to redo the stage you run. 04 always cuts anew (it takes seconds); after it, run
+`FORCE = True` in `pipeline/config.py` to redo the stage you run. 04 always cuts anew (it takes seconds); after it, run
 05, 06 and 07 again: chunks whose bounds did not change come from the cache.
 
 ## Before / after players
@@ -65,7 +88,7 @@ Every notebook (01–07) ends with a review cell that plays examples, at their r
 
 They are embedded in the notebook as FLAC (a few MB per notebook), in VS Code and in a headless run
 (`scripts/run_notebook.py` puts them in), and also written to `outputs/review/<stage>/index.html`. `REVIEW_*` in
-`config.py` sets how many and how long.
+`pipeline/config.py` sets how many and how long.
 
 ## Chunks (04)
 
@@ -89,7 +112,7 @@ They are embedded in the notebook as FLAC (a few MB per notebook), in VS Code an
 A chunk goes into `dataset_train/` (and `train.txt` / `val.txt`) only when it passes every check. Always: it has text,
 its speaker is known (not `unknown`), no Whisper loop, no filler words in the text, no characters a TTS front end
 can't read, no second speaker in the transcript (Whisper's dash), and its voice is not closer to another speaker than to
-its own. With limits in `config.py` (`None` turns one off): at least `MIN_TRAIN_SEC` long; at most `MAX_OVERLAP_SEC` of
+its own. With limits in `scripts/finalize/config.py` (`None` turns one off): at least `MIN_TRAIN_SEC` long; at most `MAX_OVERLAP_SEC` of
 two speakers at once; `MIN_DIAR_CONF`, `MIN_SPEECH_CONF`, `MIN_BOUNDARY_CONF` (no edge cuts through speech),
 `MIN_DENOISE_CONF` (no music or noise under the speech), `MIN_ASR_CONF`, `MIN_ALIGN_CONF` (the text matches the audio),
 `MAX_BURST_PROB` (no laugh or cough left inside the speech), `MIN_SPEAKER_CONF`, `MIN_CONFIDENCE`.
@@ -127,7 +150,8 @@ own: a guide to every field (`fields`) and a summary come first, and every chunk
           "bursts":      {"conf", "max", "sec", "regions": [{"start", "end", "probability"}]},  # 06
           "speaker":     {"conf", "other", "nearest"}}}]}                     # 07, TitaNet
 
-Small lists and objects stay on one line. The layout is made by `tts_data/metadata.py` at every save.
-What each score means is in the docstring of its module (`tts_data/chunking.py`, `asr.py`, `align.py`, `finalize.py`).
+Small lists and objects stay on one line. The layout is made by `scripts/metadata.py` at every save.
+What each score means is in the docstring of its module (`scripts/chunking/chunking.py`, `asr/asr.py`, `align/align.py`,
+`finalize/finalize.py`).
 
 `old/` has the notebooks of the previous pipeline (until 2026-11-30), for reference; they are not run.

@@ -6,14 +6,14 @@ Runs the code cells of a notebook in order, without Jupyter (for example on the 
 
 --save   writes what every cell prints into the notebook, as that cell's output, after every cell. So the notebook
          shows the run when you open it (the code itself is not changed; reload the notebook in VS Code if it is open).
-         The before / after players of tts_data/review.py go in too: while a cell runs, the folder in the environment
-         variable RUN_NOTEBOOK_HTML collects them.
+         The before / after players of pipeline/scripts/review.py go in too: while a cell runs, the folder in the
+         environment variable RUN_NOTEBOOK_HTML collects them.
 
 --set NAME=VALUE   replaces a line `NAME = ...` inside a notebook cell. (The pipeline's settings are in
                    pipeline/config.py instead: edit that file before a run. The pipeline notebooks have no such lines.)
 
 The notebook runs in its own folder, like in Jupyter, and that folder is on sys.path, so the notebook can import the
-files next to it (config.py, tts_data/). Figures are saved, not shown (MPLBACKEND=Agg).
+files next to it (config.py, scripts/). Figures are saved, not shown (MPLBACKEND=Agg).
 """
 
 import argparse

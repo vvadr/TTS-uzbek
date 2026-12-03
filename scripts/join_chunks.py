@@ -2,15 +2,16 @@
 Joins consecutive training chunks of the same speaker into longer clips. A joined clip longer than MAX_SEC is split at
 its long pauses; a joined clip longer than MAX_SEC without a long pause is left as it is.
 
-Run it from the project folder, with a venv that has numpy and soundfile (for example .venv-denoise):
+Run it from the project folder, with the project's venv:
 
-    .venv-denoise/bin/python scripts/join_chunks.py --dry-run          # only shows what it would do
-    .venv-denoise/bin/python scripts/join_chunks.py                    # the run of config.py (runs/test)
-    TTS_RUN=diarizen_main .venv-denoise/bin/python scripts/join_chunks.py
+    .venv/bin/python scripts/join_chunks.py --dry-run          # only shows what it would do
+    .venv/bin/python scripts/join_chunks.py                    # the run of config.py (runs/test)
+    TTS_RUN=diarizen_main .venv/bin/python scripts/join_chunks.py
 
 Options:
     --max-sec 30           a joined clip longer than this is split at its long pauses (if it has any)
-    --long-pause-sec 1.0   a gap between two chunks longer than this is a long pause (default: config.MAX_PAUSE_SEC,
+    --long-pause-sec 1.0   a gap between two chunks longer than this is a long pause (default: MAX_PAUSE_SEC of
+                           pipeline/scripts/chunking/config.py,
                            the pipeline's own "long pause": 04 always ends a chunk there, so there is never a pause
                            this long inside a chunk; long pauses are only the gaps between chunks)
     --max-gap-sec          never join across a gap longer than this (default: no limit). Without it, two chunks with
@@ -44,11 +45,12 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-# The pipeline's settings and helpers (pipeline/config.py, pipeline/tts_data/).
+# The pipeline's settings and helpers (pipeline/config.py, pipeline/scripts/).
 PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT / "pipeline"))
 import config as C                      # noqa: E402
-from tts_data import common             # noqa: E402
+from scripts import common              # noqa: E402
+from scripts.chunking import config as chunking_config   # noqa: E402  (04's settings: MAX_PAUSE_SEC)
 
 
 # ======================================================================================================================
@@ -269,7 +271,7 @@ def summary(groups, records, max_sec):
 def main():
     parser = argparse.ArgumentParser(description="Join consecutive training chunks of the same speaker.")
     parser.add_argument("--max-sec", type=float, default=30.0)
-    parser.add_argument("--long-pause-sec", type=float, default=C.MAX_PAUSE_SEC)
+    parser.add_argument("--long-pause-sec", type=float, default=chunking_config.MAX_PAUSE_SEC)
     parser.add_argument("--max-gap-sec", type=float, default=None)
     parser.add_argument("--dry-run", action="store_true")
     arguments = parser.parse_args()

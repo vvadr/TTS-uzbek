@@ -21,6 +21,7 @@ data
 /data/videos/
 /dataset
 /dataset_clean
+/run
 /runs
 /outputs
 *wav

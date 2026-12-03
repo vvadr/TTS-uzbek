@@ -1,8 +1,0 @@
-file,speaker,duration,split,speakers heard,main voice share,seconds per speaker,text
-chunks/001_0264_speaker_0.wav,001_speaker_0,12.36,train,2,0.68,"speaker_1 6.0 s, speaker_0 2.82 s","Suv kelganday bo'ladi. Ehtiyot bo'linglar, suv toshqini bo'lmasin. Suv kelganday bo'ladi va nafas olishingiz yengil bo'lib qoladi. Kimda hozir yengillik his qilindi? Yengil bo'lib qoldinglarmi?"
-chunks/002_0459_speaker_4.wav,002_speaker_4,4.24,train,2,0.74,"speaker_1 2.74 s, speaker_0 0.96 s","Assalomu alaykum. Vaalaykum assalom. Bey aka, imom kelibdilar."
-chunks/001_0003_speaker_0.wav,001_speaker_0,17.78,train,2,0.755,"speaker_1 11.44 s, speaker_0 3.7 s","Narkomaniyasi-da bu. Bu giyohvandlik asr vabosi deydi-yu. Notiqni nutq apparati joyida toza bo'lishi kerak. Insonning o'ziga bo'lgan ishonchi, o'ziga bo'lgan ishonchdan boshlanadi. Millat umidi. Biz bilan xalqaro inson bo'ling."
-chunks/002_0559_speaker_1.wav,002_speaker_1,2.83,train,2,0.799,"speaker_0 2.3 s, speaker_1 0.58 s","Ha, yaxshi, unda Jamshid aka, endi kutgin. Xo'p bo'ladi."
-chunks/002_0117_speaker_7.wav,002_speaker_7,3.92,train,2,0.803,"speaker_1 2.62 s, speaker_0 0.64 s","Ikkinchidan, bosmachilik harakatini salbiy kechirasiz."
-chunks/002_0418_speaker_7.wav,002_speaker_7,7.33,train,2,0.847,"speaker_1 5.74 s, speaker_0 1.04 s","Bittasi bor. Mana bunaqa to'nkani ko'rdim deguncha, ustiga o'tirib, haykalga o'xshab, mana bunday qotib qoladi, qarang."
-chunks/002_0419_speaker_7.wav,002_speaker_7,12.89,train,2,0.924,"speaker_1 8.7 s, speaker_0 0.72 s","Mana shunday. Bittasi esa dumaymunga o'xshab nuqul daraxtga sakraydi, keyin barglarini uzib olib, yelpig'ich qilib yelpishga tushadimi-ye, yoki qush qilib uchiradimi?"

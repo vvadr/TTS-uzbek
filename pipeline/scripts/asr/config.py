@@ -34,6 +34,15 @@ ASR_LANGUAGE = "uz"
 # Whisper picks one language for the whole piece, so a few Russian words inside Uzbek speech are not flagged this way.
 DETECT_LANGUAGE = True
 
+# ----- What is saved -----
+
+# True: every piece keeps "words", every word with Whisper's start, end and probability. False: they are dropped when
+# the results are saved; the text, text_piece and the scores (made from the words before they are dropped) stay.
+# False since 2026-12-03 evening (the user: "delete the words key after transcription"): the word times are needed only
+# to cut chunks inside a piece, and the forced alignment (06) finds them again from the text and the audio.
+# Setting it back to True sends again every piece saved without its words.
+KEEP_WORDS = False
+
 # ----- Loops -----
 
 # A word or phrase said more than this many times in a row counts as a Whisper loop ("shu shu shu shu").

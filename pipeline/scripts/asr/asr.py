@@ -22,7 +22,8 @@ The results, config.ASR_DIR/<name>.json:
                              the denoised recording from start to end; 05's cell before the players writes it)
                text          the transcript of everything the ASR heard (the piece and its context)
                words         [[word, start, end, probability], ...]: every word of "text", with its start and end in
-                             seconds of the recording (Whisper's times: 06 makes them exact)
+                             seconds of the recording (Whisper's times: 06 makes them exact). Only with KEEP_WORDS:
+                             otherwise save drops it (text_piece and scores are made from it before)
                text_piece    the words whose middle is inside start..end: the piece's own text, before 06 and 07
                language      the language the text is written in (ASR_LANGUAGE)
                detected      what Whisper heard with "auto": {"language", "probability"}; null without DETECT_LANGUAGE
@@ -326,6 +327,10 @@ def save(json_path, recording, number, pieces, results, failed, servers):
         if result is not None:
             result["index"] = piece["index"]          # 04 may have numbered the pieces anew
             result["file"] = piece_file(Path(recording).stem, number, piece)
+
+            # Without KEEP_WORDS the words (Whisper's time and probability of every word) are not saved.
+            if not asr_config.KEEP_WORDS:
+                result.pop("words", None)
             ordered.append(result)
 
     common.save_json(json_path, {

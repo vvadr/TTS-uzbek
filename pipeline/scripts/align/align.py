@@ -1,5 +1,5 @@
 """
-06: numbers as words, how well the text matches the audio, and vocal bursts. It needs the text of step 05.
+07: numbers as words, how well the text matches the audio, and vocal bursts. It needs the text of step 06.
 
 For every chunk (the models get a 16 kHz copy; the chunk itself is not changed):
 

@@ -1,7 +1,7 @@
 """
-The settings of 10 speaker check (scripts/speaker_check/speaker_check.py).
+The settings of 11 speaker check (scripts/speaker_check/speaker_check.py).
 
-10: pipeline/config.py's SPEAKER_CHECKER listens to every chunk of dataset_train/ on its own and flags the chunks in
+11: pipeline/config.py's SPEAKER_CHECKER listens to every chunk of dataset_train/ on its own and flags the chunks in
 which it hears two or more speakers. A flagged chunk stays in train.txt / val.txt, gets a note in metadata.json and a
 line in dataset_train/flagged_speakers.csv.
 

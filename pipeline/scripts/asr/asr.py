@@ -1,5 +1,5 @@
 """
-05 transcribe: the text of every piece of 04, from your fine-tuned Whisper on the ASR servers, with the time and the
+06 transcribe: the text of every piece of 05, from your fine-tuned Whisper on the ASR servers, with the time and the
 probability of every word.
 
 How it talks to a server (its API, faster-whisper 1.6):
@@ -8,23 +8,23 @@ How it talks to a server (its API, faster-whisper 1.6):
     3. the finished job holds the text, every word with its start, end and probability, and the language with its
        probability ("auto": the language Whisper heard)
 
-How a piece is sent (send_all, transcribe): its audio with its context (04: context_start..context_end), as a 16 kHz
-copy of the denoised recording. With DETECT_LANGUAGE, first with "auto"; when Whisper hears another language than
+How a piece is sent (send_all, transcribe): its audio with its context (05: context_start..context_end), as a 16 kHz
+copy of the speech-only recording. With DETECT_LANGUAGE, first with "auto"; when Whisper hears another language than
 ASR_LANGUAGE, again with ASR_LANGUAGE (the text is always written in ASR_LANGUAGE). A piece that fails is tried
 ASR_TRIES times on each server, in the order of ASR_SERVERS.
 
 The results, config.ASR_DIR/<name>.json:
     settings   the settings of asr/config.py they were made with
     servers    what every server said about itself when the run started (/health: its model, ...)
-    pieces     one entry per piece of 04, in time order:
-               index, speaker, start, end, context_start, context_end    as in 04
+    pieces     one entry per piece of 05, in time order:
+               index, speaker, start, end, context_start, context_end    as in 05
                file          the piece's audio, inside config.ASR_DIR: <name>/<number>_<index>_<speaker>.wav (48 kHz,
-                             the denoised recording from start to end; 05's cell before the players writes it)
+                             the speech-only recording from start to end; 06's cell before the players writes it)
                text          the transcript of everything the ASR heard (the piece and its context)
                words         [[word, start, end, probability], ...]: every word of "text", with its start and end in
-                             seconds of the recording (Whisper's times: 06 makes them exact). Only with KEEP_WORDS:
+                             seconds of the recording (Whisper's times: 07 makes them exact). Only with KEEP_WORDS:
                              otherwise save drops it (text_piece and scores are made from it before)
-               text_piece    the words whose middle is inside start..end: the piece's own text, before 06 and 07
+               text_piece    the words whose middle is inside start..end: the piece's own text, before 07 and 08
                language      the language the text is written in (ASR_LANGUAGE)
                detected      what Whisper heard with "auto": {"language", "probability"}; null without DETECT_LANGUAGE
                flagged       True when Whisper heard another language than ASR_LANGUAGE
@@ -189,7 +189,7 @@ def transcribe(servers, wav):
 
 def send_all(servers, audio_16k, pieces):
     """
-    Sends the pieces (04's, with their context) ASR_WORKERS at a time. Yields (piece, server, job, detected, error) as
+    Sends the pieces (05's, with their context) ASR_WORKERS at a time. Yields (piece, server, job, detected, error) as
     they finish; for a piece that failed, server, job and detected are None and error says why.
     """
     pool = ThreadPoolExecutor(asr_config.ASR_WORKERS)
@@ -222,7 +222,7 @@ def words_of(answer, offset):
     Every word of a finished job: [[word, start, end, probability], ...], the times in seconds of the recording
     (offset = where the audio sent starts). A word that starts with an apostrophe or a hyphen and then a letter is joined
     to the word before it: the ASR writes "bo 'ladi", "2021 -yildan" and "turasiz -da" as two words each, and the text
-    needs "bo'ladi", "2021-yildan" (06 reads it "ikki ming yigirma birinchi yildan") and "turasiz-da".
+    needs "bo'ladi", "2021-yildan" (07 reads it "ikki ming yigirma birinchi yildan") and "turasiz-da".
     (An en dash "–" stays a word of its own: Whisper starts a second speaker's line with it.)
     """
     words = []
@@ -252,7 +252,7 @@ def words_of(answer, offset):
 
 
 def piece_result(piece, url, answer, detected):
-    """Everything 05 keeps of one piece (see the top of this file)."""
+    """Everything 06 keeps of one piece (see the top of this file)."""
     words = words_of(answer, piece["context_start"])
 
     # The text: the words in a row (the same words the server's text has). Without words: the server's own text.
@@ -311,21 +311,21 @@ def piece_result(piece, url, answer, detected):
 
 
 def piece_key(piece):
-    """The name a piece's result is kept under: its speaker and times. A piece that 04 makes again unchanged keeps it."""
+    """The name a piece's result is kept under: its speaker and times. A piece that 05 makes again unchanged keeps it."""
     return (f"{piece['speaker']}@{piece['start']:.3f}-{piece['end']:.3f}"
             f"|{piece['context_start']:.3f}-{piece['context_end']:.3f}")
 
 
 def save(json_path, recording, number, pieces, results, failed, servers):
     """
-    Writes config.ASR_DIR/<name>.json (see the top of this file): the results in the order of 04's pieces.
+    Writes config.ASR_DIR/<name>.json (see the top of this file): the results in the order of 05's pieces.
     results: {piece_key: result}; failed: [{"index", "error"}, ...]; servers: {url: its /health answer}.
     """
     ordered = []
     for piece in pieces:
         result = results.get(piece_key(piece))
         if result is not None:
-            result["index"] = piece["index"]          # 04 may have numbered the pieces anew
+            result["index"] = piece["index"]          # 05 may have numbered the pieces anew
             result["file"] = piece_file(Path(recording).stem, number, piece)
 
             # Without KEEP_WORDS the words (Whisper's time and probability of every word) are not saved.
@@ -348,7 +348,7 @@ def save(json_path, recording, number, pieces, results, failed, servers):
 # ======================================================================================================================
 
 def piece_file(recording_stem, number, piece):
-    """Where a piece's audio is, inside config.ASR_DIR: <name>/<number>_<index>_<speaker>.wav (named like 02's)."""
+    """Where a piece's audio is, inside config.ASR_DIR: <name>/<number>_<index>_<speaker>.wav (named like 03's)."""
     return f"{recording_stem}/{number}_{piece['index']:04d}_{piece['speaker']}.wav"
 
 
@@ -369,21 +369,21 @@ def piece_audio_is_written(wav_path, start, end):
     return info.frames == end_sample - first_sample
 
 
-def write_piece_audio(denoised_path, start, end, wav_path):
+def write_piece_audio(recording_path, start, end, wav_path):
     """
-    Writes one piece as its own wav: the denoised recording from start to end (seconds), as it is: the same sample rate
+    Writes one piece as its own wav: the recording (02's speech-only one) from start to end (seconds), as it is: the same sample rate
     (48 kHz) and sample format, not resampled, not made louder.
     """
-    info = sf.info(denoised_path)
+    info = sf.info(recording_path)
     first_sample, end_sample = sample_range(start, end, info.samplerate)
 
-    samples, sample_rate = sf.read(denoised_path, start=first_sample, stop=end_sample, dtype="float32")
+    samples, sample_rate = sf.read(recording_path, start=first_sample, stop=end_sample, dtype="float32")
     sf.write(wav_path, samples, sample_rate, subtype=info.subtype)
 
 
 def settings():
     """
-    The settings that change the text (asr/config.py), saved next to it: other values make 05 send everything again.
+    The settings that change the text (asr/config.py), saved next to it: other values make 06 send everything again.
     (MAX_REPEATS only marks loops: it is used when a piece's result is made.)
     """
     names = ["ASR_LANGUAGE", "DETECT_LANGUAGE"]
@@ -392,3 +392,61 @@ def settings():
     for name in names:
         values[name] = getattr(asr_config, name)
     return values
+
+
+# ======================================================================================================================
+# What 06 leaves out (the "left out" cell at the end of 06_transcribe, scripts/dropped.py)
+# ======================================================================================================================
+
+def what_06_left_out(pieces, saved, is_speech):
+    """
+    Where 06 has no text for the audio of 05's pieces.
+
+    pieces:    05's pieces (config.TURNS_DIR/<name>.json)
+    saved:     06's results (config.ASR_DIR/<name>.json)
+    is_speech: True for every 10 ms of Silero's speech (dropped.speech_and_level(...)["is_speech"])
+
+    Returns {reason: mask}, True for every 10 ms:
+        "no result (failed or not sent yet)"   a piece of 05 with no result in saved
+        "no word in the piece"                 the ASR wrote no word of the piece (scores.words is 0)
+        "speech between the words"             only when the words are saved (KEEP_WORDS): Silero speech inside a
+                                               piece that no word's time covers (most of it is Whisper's word times
+                                               being a little short; the long stretches are words Whisper skipped)
+    """
+    from ..dropped import mask_of
+
+    n_frames = len(is_speech)
+
+    # The results, found by their piece's start and end.
+    result_of = {}
+    for result in saved["pieces"]:
+        result_of[(round(result["start"], 3), round(result["end"], 3))] = result
+
+    no_result_spans = []
+    no_word_spans = []
+    with_words_spans = []
+    word_spans = []
+
+    for piece in pieces:
+        result = result_of.get((round(piece["start"], 3), round(piece["end"], 3)))
+
+        if result is None:
+            no_result_spans.append((piece["start"], piece["end"]))
+        elif result["scores"]["words"] == 0:
+            no_word_spans.append((piece["start"], piece["end"]))
+        else:
+            with_words_spans.append((piece["start"], piece["end"]))
+            for word in result.get("words") or []:
+                word_spans.append((word[1], word[2]))
+
+    reasons = {
+        "no result (failed or not sent yet)": mask_of(no_result_spans, n_frames),
+        "no word in the piece": mask_of(no_word_spans, n_frames),
+    }
+
+    # The speech between the words, only when the words were saved.
+    if word_spans:
+        in_a_word = mask_of(word_spans, n_frames)
+        reasons["speech between the words"] = mask_of(with_words_spans, n_frames) & is_speech & ~in_a_word
+
+    return reasons

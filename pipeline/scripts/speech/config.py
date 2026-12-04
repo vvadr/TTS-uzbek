@@ -1,5 +1,5 @@
 """
-The settings of 08 speech, the last stage (scripts/speech/speech.py): Inworld SAVA, where the speech is.
+The settings of 09 speech, the last stage (scripts/speech/speech.py): Inworld SAVA, where the speech is.
 
 SPEECH_THRESHOLD is read by 08 (its report) and the players. Chunking (07) no longer reads it.
 """

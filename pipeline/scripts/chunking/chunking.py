@@ -1,6 +1,6 @@
 """
-07: cut the recordings into chunks. (The old logic of 2026-11-30, until 07 is rewritten to cut around the
-    words of 06 and the sounds of 03.)
+08: cut the recordings into chunks. (The old logic of 2026-11-30, until 08 is rewritten to cut around the
+    words of 07 and the sounds of 04.)
 
     DiariZen (step 02) says WHO speaks WHEN: its turns are the speech.
     The chunks are cut out of the denoised recording (step 01), at its quietest moments.

@@ -1,8 +1,8 @@
 """
-03 sounds: every laugh, breath, sigh, cough... in a recording, where it is and what it is.
+04 sounds: every laugh, breath, sigh, cough... in a recording, where it is and what it is.
 
 Why: the TTS should learn these sounds together with a tag in the text ([laughs], [breathes], ...). So the chunks must
-keep them, and the text must say where they are. This stage finds them once, in the whole denoised recording (step 01),
+keep them, and the text must say where they are. This stage finds them once, in the whole speech-only recording (step 02),
 and saves them; the later stages look them up by time.
 
 How, step by step (one function each; the notebook calls them in this order):
@@ -33,7 +33,7 @@ The results, config.SOUNDS_DIR/<name>.json:
              kind              laugh, breath, sigh, ... or "unknown"
              kind_prob         AST's probability for that kind (for "unknown": for its best guess)
              conf              how sure the stage is of the sound and its tag, 0 to 1: the same number as kind_prob
-                               (a tag needs at least KIND_MIN_PROB); 07 writes it next to the tag in the chunk
+                               (a tag needs at least KIND_MIN_PROB); 08 writes it next to the tag in the chunk
              guess             AST's best kind, even when it is under KIND_MIN_PROB
              tag               the text tag (TAGS), or null when the sound gets none (see tag_for)
              no_tag_because    null when it has a tag; else why not: "kind not sure", "kind has no tag",

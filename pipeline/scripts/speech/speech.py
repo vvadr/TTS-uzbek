@@ -1,5 +1,5 @@
 """
-08 (the last stage): where someone speaks, by Inworld SAVA, on the denoised recording (a 16 kHz copy, because the model needs it).
+09 (the last stage): where someone speaks, by Inworld SAVA, on the denoised recording (a 16 kHz copy, because the model needs it).
 
 What it writes for every recording: config.SPEECH_DIR/<name>.npz with
     speech      the probability of speech in every 40 ms frame (music, laughs, coughs and typing count as not speech)

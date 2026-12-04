@@ -1,5 +1,5 @@
 """
-10: config.SPEAKER_CHECKER (Nemotron or DiariZen) listens to every chunk of the training set on its own, and flags the
+11: config.SPEAKER_CHECKER (Nemotron or DiariZen) listens to every chunk of the training set on its own, and flags the
 chunks in which it hears two or more speakers. It changes no audio and no manifest: a flagged chunk stays in
 train.txt / val.txt. Deciding what to do with the flagged chunks is up to you.
 

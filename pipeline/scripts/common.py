@@ -29,12 +29,12 @@ MODEL_NAMES = {"nemotron": "Nemotron", "diarizen": "DiariZen"}
 
 
 def diarizer_name(config):
-    """The model that diarized the recordings in 02 (config.DIARIZER), for texts: "Nemotron" or "DiariZen"."""
+    """The model that diarized the recordings in 03 (config.DIARIZER), for texts: "Nemotron" or "DiariZen"."""
     return MODEL_NAMES[config.DIARIZER]
 
 
 def checker_name(config):
-    """The model that checks the training chunks in 10 (config.SPEAKER_CHECKER), for texts."""
+    """The model that checks the training chunks in 11 (config.SPEAKER_CHECKER), for texts."""
     return MODEL_NAMES[config.SPEAKER_CHECKER]
 
 
@@ -196,7 +196,7 @@ def load_metadata(config, path=None):
         path = config.DATASET / "metadata.json"
 
     meta = load_json(path)
-    assert meta is not None, f"no {path}: run 07_chunk first"
+    assert meta is not None, f"no {path}: run 08_chunk first"
 
     for chunk in meta["chunks"]:
         upgrade(chunk)
@@ -220,7 +220,7 @@ def save_metadata(config, meta, path=None):
 def chunk_key(chunk):
     """
     The name a cached model result is stored under: the chunk's file and where it is in the recording.
-    If 04 cuts again and a chunk keeps its name but gets other start / end times, it gets a new key,
+    If 05 cuts again and a chunk keeps its name but gets other start / end times, it gets a new key,
     so the later stages process it again.
     """
     return f"{chunk['file']}@{chunk['start']:.3f}-{chunk['end']:.3f}"
@@ -297,10 +297,13 @@ def read_rttm(path):
         parts = line.split()
 
         # A turn line looks like: SPEAKER <file> 1 <start> <duration> <NA> <NA> <speaker> <NA> <NA>
-        if len(parts) >= 8 and parts[0] == "SPEAKER":
-            start = float(parts[3])
-            duration = float(parts[4])
-            speaker = parts[7]
+        # <file> is the recording's name, and a name can hold spaces ("ICHKARIDA 1 QISM O'ZBEK TILIDA"), so the
+        # numbers are counted from the END of the line, where the 7 fields after the name always are
+        # (fixed 2026-12-04: counted from the start, a name with spaces put "QISM" where the start time should be).
+        if len(parts) >= 10 and parts[0] == "SPEAKER":
+            start = float(parts[-7])
+            duration = float(parts[-6])
+            speaker = parts[-3]
             turns.append((start, start + duration, speaker))
 
     return sorted(turns)

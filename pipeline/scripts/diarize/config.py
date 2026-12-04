@@ -1,7 +1,9 @@
 """
-The settings of 02 diarize (scripts/diarize/diarize.py): DiariZen (BUT-FIT), who speaks when.
+The settings of 03 diarize (scripts/diarize/diarize.py): DiariZen (BUT-FIT), who speaks when.
 
-02 diarizes 01's denoised recordings: without the music and noise, the voices are easier to tell apart.
+03 diarizes 02's speech-only recordings (01's denoised recording with the parts without speech cut out): without the
+music, the noise and the long silences, the voices are easier to tell apart. All its times are the speech-only
+recording's (02's <name>.json maps them back to the original).
 Nemotron does not diarize any more: it only flags suspicious chunks at the end of the pipeline.
 The settings that all steps share (folders, RUN, SAMPLE_RATE, FORCE) are in pipeline/config.py.
 
@@ -71,15 +73,15 @@ DIARIZEN_MAX_SPEAKERS = 20
 # ----- Joining the speakers that are one voice (TitaNet, right after DiariZen) -----
 # DiariZen can give one person two names (in 001 on 2026-12-03: speaker_0 talks 101 min, 13 others 8 s to 2.2 min each,
 # and 64 of their pieces sit between two pieces of speaker_0). Every switch between two names of one person would be a
-# false cut later (04, 07), so the names are joined here, before anything is cut:
+# false cut later (05, 08), so the names are joined here, before anything is cut:
 #   1. every speaker's voice is measured (TitaNet) where they talk alone, and averaged;
 #   2. the two speakers of the recording with the closest average voices are joined, when they are at least
 #      MERGE_SPEAKERS_MIN_COSINE close; again and again, until no pair is that close;
 #   3. the speakers are numbered again by how much they talk (speaker_0 the most).
-# DiariZen's own turns stay in <name>.diarizen.rttm; <name>.rttm gets the joined speakers (what 03 and 07 read), and
+# DiariZen's own turns stay in <name>.diarizen.rttm; <name>.rttm gets the joined speakers (what 04 and 08 read), and
 # <name>.merges.json what was joined, how close, and the closest pairs that were not joined (to check by ear).
 
-# The voice model: NVIDIA TitaNet (the one 09 uses), a voice fingerprint of 16 kHz speech.
+# The voice model: NVIDIA TitaNet (the one 10 uses), a voice fingerprint of 16 kHz speech.
 SPEAKER_MODEL = "nvidia/speakerverification_en_titanet_large"
 
 # Two speakers are joined when their average voices are at least this close (cosine, 1 = the same voice).
@@ -94,8 +96,8 @@ VOICE_MIN_SEC = 1.0
 # A longer stretch of talking alone is measured in pieces of at most this many seconds (equal parts).
 VOICE_MAX_SEC = 10.0
 
-# ----- The diarized audio: one file per speaker turn (the last cells of 02_diarize) -----
-# The turns are cut out of 01's denoised recording, in the order the speakers talk, and numbered in that order:
+# ----- The diarized audio: one file per speaker turn (the last cells of 03_diarize) -----
+# The turns are cut out of 02's speech-only recording, in the order the speakers talk, and numbered in that order:
 # <number>_<index>_<speaker>.wav. Two or more turns of the same speaker in a row are joined into one file.
 
 # Two turns of the same speaker in a row are joined (with the pause between them) when that pause is at most this many
@@ -108,7 +110,7 @@ JOIN_MAX_GAP_SEC = None
 INSIDE_TURN_SPLITS = False
 
 # ----- Trimming the diarized audio with Silero VAD (before the files are written) -----
-# Silero hears the whole denoised recording once, with the settings of 03 (SILERO_* in scripts/sounds/config.py), so
+# Silero hears the whole speech-only recording once, with the settings of 04 (SILERO_* in scripts/sounds/config.py), so
 # both steps hear the same speech. Each file is trimmed to its speech: the silence before its first speech and after
 # its last speech is cut off. The pauses INSIDE a file stay (cutting them out would glue speech together).
 # Changing a setting here makes the next run of the cell write the files again.

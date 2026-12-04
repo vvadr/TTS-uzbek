@@ -1,11 +1,11 @@
 """
-02: who speaks when, by DiariZen (BUT-FIT), on 01's denoised recordings.
+03: who speaks when, by DiariZen (BUT-FIT), on 02's speech-only recordings (their times, not the original's).
 
 What it writes for every recording, in config.DIAR_DIR:
     <name>.diarizen.rttm   DiariZen's turns, one line per speaker turn:
                            SPEAKER <name> 1 <start seconds> <duration seconds> <NA> <NA> speaker_<k> <NA> <NA>
     <name>.rttm            the same turns after the speakers that are one voice were joined (join_same_voices):
-                           what every later step reads (03, 07)
+                           what every later step reads (04, 08)
     <name>.merges.json     what was joined: every DiariZen speaker and its final name, the joins with their cosine,
                            and the closest pairs that were not joined (to check by ear)
 The speakers are numbered by how much they talk: speaker_0 the most, then speaker_1, speaker_2, ...
@@ -16,7 +16,7 @@ Joining the speakers that are one voice (MERGE_SPEAKERS_MIN_COSINE, VOICE_MIN_SE
     (solo_pieces, voice_totals); the closest two speakers are joined while they are close enough (join_same_voices).
 
 Its last cells also write the turns as audio (join_turns), config.DIARIZED_DIR:
-    <name>/<number>_<index>_<speaker>.wav   one file per piece, cut out of the denoised recording (48 kHz), numbered
+    <name>/<number>_<index>_<speaker>.wav   one file per piece, cut out of the speech-only recording (48 kHz), numbered
                                            in the order the speakers talk; the same speaker's turns in a row are
                                            joined into one piece (JOIN_MAX_GAP_SEC, INSIDE_TURN_SPLITS)
     <name>.json                            the list of the pieces: file, start, end, duration, speaker, turns,
@@ -33,7 +33,7 @@ How DiariZen works:
     3. Clustering (AHC first, then VBx) joins the voices of all the windows into the speakers of the whole recording.
     4. Every moment gets the speakers of the windows that cover it, and the moments become turns.
 
-The model works at 16 kHz: it gets a 16 kHz copy of the denoised recording (not kept). The 48 kHz audio is not changed.
+The model works at 16 kHz: it gets a 16 kHz copy of the speech-only recording (not kept). The 48 kHz audio is not changed.
 DiariZen's weights are CC BY-NC 4.0: research and non-commercial use only.
 """
 
@@ -508,7 +508,7 @@ def join_same_voices(turns, totals, diarize_config):
 
 
 # ======================================================================================================================
-# The diarized audio: the speaker turns, in order, with the same speaker in a row joined (the last cells of 02)
+# The diarized audio: the speaker turns, in order, with the same speaker in a row joined (the last cells of 03)
 # ======================================================================================================================
 
 def join_turns(turns, diarize_config):
@@ -702,3 +702,50 @@ def trim_to_speech(pieces, speech, level, diarize_config):
         kept.append(piece)
 
     return kept, dropped
+
+
+# ======================================================================================================================
+# What 03 leaves out (the "left out" cell at the end of 03_diarize, scripts/dropped.py)
+# ======================================================================================================================
+
+def what_03_left_out(saved, n_frames):
+    """
+    Where 03's files leave the recording out, and why. saved: config.DIARIZED_DIR/<name>.json (the files' list).
+
+    Returns {reason: mask}, True for every 10 ms (n_frames of them) that is in no file, for one of three reasons:
+        "nobody talks (DiariZen)"   no DiariZen turn there
+        "trimmed off an edge"       inside a turn of DiariZen, but trim_to_speech cut it off (next to Silero's speech)
+        "piece with no speech"      a whole piece dropped because Silero hears no speech in it (DROP_NO_SPEECH)
+    """
+    from ..dropped import mask_of
+
+    # What the files hold.
+    file_spans = []
+    for piece in saved["pieces"]:
+        file_spans.append((piece["start"], piece["end"]))
+    in_a_file = mask_of(file_spans, n_frames)
+
+    # The pieces before trim_to_speech cut their edges (a file made without trimming has no cut_at_*).
+    spans_before_trim = []
+    for piece in saved["pieces"]:
+        spans_before_trim.append((piece["start"] - piece.get("cut_at_start", 0.0),
+                                  piece["end"] + piece.get("cut_at_end", 0.0)))
+    in_a_piece_before_trim = mask_of(spans_before_trim, n_frames)
+
+    # The pieces dropped whole.
+    dropped_spans = []
+    for piece in saved.get("dropped", []):
+        dropped_spans.append((piece["start"], piece["end"]))
+    in_a_dropped_piece = mask_of(dropped_spans, n_frames)
+
+    # Every left-out 10 ms gets one reason: trimmed first, then dropped, else nobody talks there.
+    left_out = ~in_a_file
+    trimmed = left_out & in_a_piece_before_trim
+    dropped_whole = left_out & in_a_dropped_piece & ~trimmed
+    nobody_talks = left_out & ~trimmed & ~dropped_whole
+
+    return {
+        "nobody talks (DiariZen)": nobody_talks,
+        "trimmed off an edge": trimmed,
+        "piece with no speech": dropped_whole,
+    }

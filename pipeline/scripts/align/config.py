@@ -1,5 +1,5 @@
 """
-The settings of 06 text and alignment (scripts/align/align.py): MMS and the Vocal Burst Locator.
+The settings of 07 text and alignment (scripts/align/align.py): MMS and the Vocal Burst Locator.
 """
 
 

@@ -1,5 +1,5 @@
 """
-The settings of 07 chunking (scripts/chunking/chunking.py): where the recordings are cut.
+The settings of 08 chunking (scripts/chunking/chunking.py): where the recordings are cut.
 
 The speech is DiariZen's turns (02). Silencing what is not speech (breaths, laughs, noise) is not done here any more:
 it belongs to the speech stage (SAVA), which is now the last stage of the pipeline (08).

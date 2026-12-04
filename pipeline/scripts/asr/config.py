@@ -1,7 +1,7 @@
 """
-The settings of 05 transcribe (scripts/asr/asr.py): the ASR servers (your fine-tuned Whisper, faster-whisper 1.6).
+The settings of 06 transcribe (scripts/asr/asr.py): the ASR servers (your fine-tuned Whisper, faster-whisper 1.6).
 
-05 sends every piece of 04 (the piece with its context) to the servers, and keeps the text and every word with its time
+06 sends every piece of 05 (the piece with its context) to the servers, and keeps the text and every word with its time
 and its probability. The settings that all steps share (folders, FORCE) are in pipeline/config.py.
 """
 
@@ -39,7 +39,7 @@ DETECT_LANGUAGE = True
 # True: every piece keeps "words", every word with Whisper's start, end and probability. False: they are dropped when
 # the results are saved; the text, text_piece and the scores (made from the words before they are dropped) stay.
 # False since 2026-12-03 evening (the user: "delete the words key after transcription"): the word times are needed only
-# to cut chunks inside a piece, and the forced alignment (06) finds them again from the text and the audio.
+# to cut chunks inside a piece, and the forced alignment (07) finds them again from the text and the audio.
 # Setting it back to True sends again every piece saved without its words.
 KEEP_WORDS = False
 

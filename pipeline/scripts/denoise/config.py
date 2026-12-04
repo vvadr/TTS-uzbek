@@ -20,7 +20,7 @@ ISOLATOR_PRECISION = "fp32"
 
 # How many times the model runs: 2 runs it again over its own output, and so on. Each run costs one more full pass.
 # 1, the released model's own count: a second pass removes more, also the breaths, sighs and coughs that the dataset
-# now keeps (03 sounds), and it denoises audio that is already clean, which the model was not trained on.
+# now keeps (04 sounds), and it denoises audio that is already clean, which the model was not trained on.
 ISOLATOR_PASSES = 1
 
 # ----- Processing windows -----

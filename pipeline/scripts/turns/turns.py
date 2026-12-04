@@ -1,33 +1,33 @@
 """
-04 turns: the pieces the ASR hears. One speaker each, cut only in pauses, with CONTEXT_SEC on each side (0: none).
+05 turns: the pieces the ASR hears. One speaker each, cut only in pauses, with CONTEXT_SEC on each side (0: none).
 
-Why: 07 cuts the final chunks around the words, so the words must be known first (05 the ASR, 06 the alignment).
-The ASR hears one speaker's turn at a time (02, DiariZen), and Whisper hears at most 30 s: a longer turn is cut.
+Why: 08 cuts the final chunks around the words, so the words must be known first (06 the ASR, 07 the alignment).
+The ASR hears one speaker's turn at a time (03, DiariZen), and Whisper hears at most 30 s: a longer turn is cut.
 
-How, step by step (one function each; the notebook 04_turns calls make_pieces, which calls them in this order):
+How, step by step (one function each; the notebook 05_turns calls make_pieces, which calls them in this order):
 
-    1. (02)              02's diarized pieces (config.DIARIZED_DIR/<name>.json): one speaker each, in speaking order,
+    1. (03)              03's diarized pieces (config.DIARIZED_DIR/<name>.json): one speaker each, in speaking order,
                          the same speaker's turns in a row joined, trimmed to Silero's speech.
-    2. pauses_inside     Silero's pauses inside a piece (03 saved Silero's speech: config.SOUNDS_DIR/<name>.json),
+    2. pauses_inside     Silero's pauses inside a piece (04 saved Silero's speech: config.SOUNDS_DIR/<name>.json),
                          at least MIN_PAUSE_SEC long.
     3. split_piece       A piece longer than MAX_PIECE_SEC is cut, from its start, only in pauses: in the longest pause
                          that leaves the part MIN_PIECE_SEC to MAX_PIECE_SEC long (and at least MIN_PIECE_SEC after it),
                          at the pause's quietest 10 ms; with none, in the first pause after that; with no pause left,
                          the rest stays whole (longer than MAX_PIECE_SEC).
     4. add_context       Every piece gets CONTEXT_SEC of the recording on each side (never past its start or end).
-    5. overlap_seconds   How long another speaker also talks inside the piece (DiariZen's turns, 02's RTTM).
+    5. overlap_seconds   How long another speaker also talks inside the piece (DiariZen's turns, 03's RTTM).
 
 The result, config.TURNS_DIR/<name>.json:
     settings   the settings of turns/config.py it was made with
     pieces     one entry per piece, in time order:
                index                        its number in the recording: 0, 1, 2, ...
-               speaker                      02's speaker
+               speaker                      03's speaker
                start, end                   the piece in the recording (seconds): the words inside belong to it
                context_start, context_end   what the ASR hears: the piece and up to CONTEXT_SEC on each side
-               cut_start, cut_end           how each edge was made: "turn" (02's edge: another speaker talks, or the
+               cut_start, cut_end           how each edge was made: "turn" (03's edge: another speaker talks, or the
                                             recording starts / ends) or "pause" (cut in a pause of a longer turn)
-               from_file                    02's diarized file the piece comes from
-               inside                       True for a short turn inside another speaker's speech (02)
+               from_file                    03's diarized file the piece comes from
+               inside                       True for a short turn inside another speaker's speech (03)
                overlap_sec                  seconds another speaker also talks inside the piece (DiariZen)
 """
 
@@ -64,7 +64,7 @@ def pauses_inside(piece_start, piece_end, speech):
 
 
 def quietest_moment(level, start, end):
-    """The middle of the quietest 10 ms between start and end (seconds). level: the dB of every 10 ms (03's levels_db)."""
+    """The middle of the quietest 10 ms between start and end (seconds). level: the dB of every 10 ms (04's levels_db)."""
     first_frame = int(np.ceil(start * FRAMES_PER_SECOND))
     end_frame = min(len(level), int(np.floor(end * FRAMES_PER_SECOND)))
 
@@ -128,7 +128,7 @@ def add_context(start, end, duration):
 
 
 def overlap_seconds(start, end, speaker, turns):
-    """Step 5: seconds in which another speaker also talks between start and end (DiariZen's turns, as in 02)."""
+    """Step 5: seconds in which another speaker also talks between start and end (DiariZen's turns, as in 03)."""
     overlap = 0.0
     for turn_start, turn_end, turn_speaker in turns:
         if turn_speaker != speaker and turn_start < end and turn_end > start:
@@ -144,10 +144,10 @@ def make_pieces(diarized_pieces, speech, level, turns, duration):
     """
     The pieces of one recording, in time order (steps 2-5; see the top of this file for their fields).
 
-    diarized_pieces:  02's pieces (the "pieces" of config.DIARIZED_DIR/<name>.json)
+    diarized_pieces:  03's pieces (the "pieces" of config.DIARIZED_DIR/<name>.json)
     speech:           Silero's speech in the whole recording (the "speech" of config.SOUNDS_DIR/<name>.json)
-    level:            the dB of every 10 ms of the denoised recording (sounds.levels_db)
-    turns:            DiariZen's turns (02's RTTM)
+    level:            the dB of every 10 ms of the speech-only recording (sounds.levels_db)
+    turns:            DiariZen's turns (03's RTTM)
     duration:         the recording's length in seconds
     """
     pieces = []
@@ -189,3 +189,28 @@ def settings():
     for name in names:
         values[name] = getattr(turns_config, name)
     return values
+
+
+# ======================================================================================================================
+# What 05 leaves out (the "left out" cell at the end of 05_turns, scripts/dropped.py)
+# ======================================================================================================================
+
+def what_05_left_out(diarized_pieces, pieces, n_frames):
+    """
+    Where 05's pieces leave out audio that 03's files hold. 05 only cuts 03's pieces in pauses, so this should be
+    nowhere; the cell checks it.
+
+    diarized_pieces: 03's pieces (config.DIARIZED_DIR/<name>.json); pieces: 05's (config.TURNS_DIR/<name>.json).
+    Returns {reason: mask}, True for every 10 ms (n_frames of them) in a file of 03 and in no piece of 05.
+    """
+    from ..dropped import mask_of
+
+    spans_03 = []
+    for piece in diarized_pieces:
+        spans_03.append((piece["start"], piece["end"]))
+
+    spans_05 = []
+    for piece in pieces:
+        spans_05.append((piece["start"], piece["end"]))
+
+    return {"in 03's files, in no piece of 05": mask_of(spans_03, n_frames) & ~mask_of(spans_05, n_frames)}

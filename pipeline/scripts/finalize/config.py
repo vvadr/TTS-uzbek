@@ -1,5 +1,5 @@
 """
-The settings of 09 finalize (scripts/finalize/finalize.py): TitaNet, the guardrails, loudness, train / val.
+The settings of 10 finalize (scripts/finalize/finalize.py): TitaNet, the guardrails, loudness, train / val.
 """
 
 

@@ -2,9 +2,9 @@
 01: the voice of every whole recording, by the Inworld Voice Isolator (offline checkpoint, 48 kHz in and out).
 
 What it writes for every recording: config.CLEAN_DIR/<name>.wav, float32, the same length and sample rate as the
-original. Step 02 diarizes it, and the chunks of step 07 are cut from it.
+original. Step 03 diarizes it, and the chunks of step 08 are cut from it.
 
-What the isolator removed (original - clean) is not saved: step 07 measures it per chunk (the denoise score).
+What the isolator removed (original - clean) is not saved: step 08 measures it per chunk (the denoise score).
 """
 
 import time
@@ -64,3 +64,27 @@ def run(config, recs):
         print(f"{number} {path.name}: {audio_seconds / 60:.1f} min in {seconds_taken:.0f} s "
               f"({audio_seconds / max(seconds_taken, 1e-9):.0f}x real time); "
               f"voice share of the energy {voice_share(original, clean):.3f}")
+
+
+def what_01_removed(original_heard, clean_heard):
+    """
+    Where the isolator took something away completely, for the "left out" cell of 01 (scripts/dropped.py).
+    original_heard, clean_heard: dropped.speech_and_level() of the original recording and of 01's denoised one.
+
+    Returns {reason: mask}, True for every 10 ms:
+        "speech before, no speech after"   Silero hears speech in the original, but not in the denoised recording
+        "sound before, silent after"       audible in the original (not speech), silent in the denoised recording
+    Sound that was only made quieter is not in it: lowering the noise everywhere is the isolator's job.
+    """
+    # Both recordings have the same length (01 checks it); a last 10 ms may differ.
+    n_frames = min(len(original_heard["level"]), len(clean_heard["level"]))
+
+    speech_before = original_heard["is_speech"][:n_frames]
+    speech_after = clean_heard["is_speech"][:n_frames]
+    audible_before = original_heard["is_audible"][:n_frames]
+    audible_after = clean_heard["is_audible"][:n_frames]
+
+    return {
+        "speech before, no speech after": speech_before & ~speech_after,
+        "sound before, silent after": audible_before & ~audible_after & ~speech_before,
+    }

@@ -1,5 +1,5 @@
 """
-The settings of 03 sounds (scripts/sounds/sounds.py): every laugh, breath, sigh, cough... in the recordings,
+The settings of 04 sounds (scripts/sounds/sounds.py): every laugh, breath, sigh, cough... in the recordings,
 where it is and what it is, so that the chunks can keep it and the text can get a tag for it ([laughs], [breathes]).
 
 Everything the stage decides is set here: change a tag, a kind or a threshold in this file, then run the notebook again.
@@ -71,7 +71,7 @@ TAG_MIN_LOUDEST_DB = -20.0
 TAG_MIN_SEC = 0.2
 
 # Not a word: AST's probability for "Speech" at most this. Above it, the sound is probably a short word or a filler,
-# and a tag there would sit on top of speech. (07 also gives the words priority over the sounds.)
+# and a tag there would sit on top of speech. (08 also gives the words priority over the sounds.)
 TAG_MAX_SPEECH_PROB = 0.5
 
 # ----- Where to look: the Vocal Burst Locator -----
@@ -108,7 +108,7 @@ SILERO_MIN_SILENCE_MS = 100
 SILERO_PAD_MS = 30
 
 # In a pause, a 10 ms frame is "audible" when it is less than this many dB under the recording's speech level.
-# Breaths are often 20-40 dB under speech; the denoised audio is near silence elsewhere.
+# Breaths are often 20-40 dB under speech; the speech-only audio is near silence elsewhere.
 AUDIBLE_DB = 40.0
 
 # ----- Shaping the places that may hold a sound -----
